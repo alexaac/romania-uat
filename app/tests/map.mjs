@@ -154,6 +154,7 @@ const done = async (p, name) => { check(`${name}: no console error, no failed re
   await done(p, "inputs run");
 }
 
+const sectors6 = ["179141", "179150", "179169", "179178", "179187", "179196"];
 // ---- 9. special units: Bucharest as six sectors, a sector, the edge of the country, a single neighbor ----
 {
   const p = await open({ reducedMotion: "reduce" }, "#/?siruta=179132&step=2");
@@ -215,6 +216,36 @@ const done = async (p, name) => { check(`${name}: no console error, no failed re
   await p.evaluate(() => { location.hash = "#/?siruta=179150&step=0"; });
   await selected(p, "179150");
   check("a sector draws the lines between the sectors again", (await p.evaluate(() => window.__uatMap.map.getFilter("uat-line"))) == null);
+  // ---- a click in Bucharest asks: the whole municipality or the sector under the pointer ----
+  await p.evaluate(() => { location.hash = "#/?siruta=179132&step=0"; });
+  await selected(p, "179132");
+  const sector3 = () => p.evaluate(() => { const m = window.__uatMap.map, c = m.getCanvas().getBoundingClientRect(), q = m.project([26.17, 44.43]); return { x: c.left + q.x, y: c.top + q.y, s: m.queryRenderedFeatures([q.x, q.y], { layers: ["uat-fill"] })[0]?.properties.s }; });
+  const dialog = () => p.evaluate(() => { const d = document.querySelector(".ring-choose"); return { open: !d.hidden, role: d.getAttribute("role"), label: d.getAttribute("aria-label"), modal: d.getAttribute("aria-modal"),
+    opts: [...d.querySelectorAll("button")].map((b) => `${b.dataset.siruta}${b.hasAttribute("aria-current") ? "*" : ""}`).join(" "), focus: document.activeElement?.dataset?.siruta ?? document.activeElement?.className, hash: location.hash, len: history.length, code: window.__uatMap.state().code }; });
+  let pt3 = await sector3();
+  await p.mouse.click(pt3.x, pt3.y);
+  const d1 = await dialog();
+  check("a click on Sector 3 opens a non-modal dialog with the whole city (current) and Sector 3, focus on the first button, nothing selected yet",
+    pt3.s === "179169" && d1.open && d1.role === "dialog" && d1.label === "Choose in Bucharest" && d1.modal === null && d1.opts === "179132* 179169" && d1.focus === "179132" && d1.code === "179132" && d1.hash === "#/?siruta=179132&step=0", JSON.stringify(d1));
+  await p.keyboard.press("Tab"); const f1 = (await dialog()).focus;
+  await p.keyboard.press("Tab"); const f2 = (await dialog()).focus;
+  await p.keyboard.press("Escape");
+  const d2 = await dialog();
+  check("Tab stays in the dialog; Escape closes it, returns the focus to the map and changes nothing", f1 === "179169" && f2 === "179132" && !d2.open && d2.focus === "maplibregl-canvas" && d2.code === "179132" && d2.hash === d1.hash && d2.len === d1.len, JSON.stringify([f1, f2, d2]));
+  pt3 = await sector3();
+  await p.mouse.click(pt3.x, pt3.y);
+  await p.click(".ring-choose button[data-siruta='179169']");
+  await selected(p, "179169");
+  const d3 = await dialog();
+  check("Sector 3 in the dialog selects the sector, as a new history entry, and the table links to all of Bucharest",
+    !d3.open && d3.hash === "#/?siruta=179169&step=0" && d3.len === d1.len + 1 && (await txt(p, ".ring-buc-links")) === "See all of Bucharest." && (await p.getAttribute(".ring-buc-links a", "href")) === "#/?siruta=179132", JSON.stringify(d3));
+  pt3 = await sector3();
+  await p.mouse.click(pt3.x, pt3.y);
+  const d4 = await dialog();
+  await p.click(".ring-choose button[data-siruta='179132']");
+  await selected(p, "179132");
+  check("from a sector the dialog marks the sector as current, and the whole municipality selects 179132; its table lists the six sectors as links",
+    d4.opts === "179132 179169*" && (await p.$$eval(".ring-buc-links a", (a) => a.map((x) => x.getAttribute("href")).join(" "))) === sectors6.map((c) => `#/?siruta=${c}`).join(" "), JSON.stringify(d4));
   await p.evaluate(() => { location.hash = "#/?siruta=179141&step=7"; });
   await selected(p, "179141");
   check("a sector has the other sectors in its ring and Bucharest as its county step", (await p.$$eval(".ring-alt tbody th", (c) => c.some((x) => x.textContent.includes("Sectorul")))) && (await txt(p, "#ring-step-text")).startsWith("Bucharest is the union of its six sectors"));

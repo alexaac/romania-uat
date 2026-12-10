@@ -196,6 +196,13 @@ main .ring-dots li, main .ring-multiples li { max-width: none; }
 .ring-mapbox { position: relative; }
 #map.ring-map { height: 58vh; min-height: 300px; border: 0; border-radius: 0; }
 .ring-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* the choice in Bucharest: whole municipality or sector, next to the pointer */
+.ring-choose { position: absolute; z-index: 3; display: flex; flex-direction: column; gap: .3rem; padding: .4rem; background: var(--ring-paper);
+  color: var(--ring-ink); border: 1.5px solid var(--ring-ink); border-radius: 6px; box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
+.ring-choose[hidden] { display: none; }
+.ring-choose-opt { min-height: 36px; padding: .3rem .7rem; text-align: left; font: inherit; color: var(--ring-ink); background: var(--ring-paper);
+  border: 1px solid var(--ring-ink); border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.ring-choose-opt[aria-current] { cursor: default; font-weight: 600; border-style: dashed; }
 /* names on the map: ink serif with a paper halo, no box (neighbors in italics, cities upright) */
 .ring-name, .ring-city { position: absolute; left: 0; top: 0; color: var(--ring-ink); white-space: nowrap;
   text-shadow: 0 0 2px var(--ring-paper), 1.5px 0 0 var(--ring-paper), -1.5px 0 0 var(--ring-paper), 0 1.5px 0 var(--ring-paper), 0 -1.5px 0 var(--ring-paper),

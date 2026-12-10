@@ -79,6 +79,10 @@ export default async function (root, params) {
 
   const mapEl = el("div", { id: "map", class: "ring-map", role: "region", "aria-label": t("map.region") });
   const labelsEl = el("div", { class: "ring-labels", "aria-hidden": "true" });
+  // A click in Bucharest asks which unit is meant: the whole municipality or the sector under the pointer.
+  // A small non-modal dialog next to the pointer: focus on its first button, Tab stays in it, Escape closes it and
+  // returns to the map, a click elsewhere closes it; it never closes on a timer.
+  const chooser = el("div", { class: "ring-choose", role: "dialog", "aria-label": t("map.choose.label"), hidden: true });
   const title = el("h2", { id: "ring-step-title" }), text = el("p", { id: "ring-step-text" });
   const tryEl = el("p", { class: "ring-try" }), coming = el("p", { class: "ring-coming", hidden: true }, t("map.coming"));
   const story = el("div", { class: "ring-zone ring-story" }, title, text, tryEl, coming);
@@ -93,7 +97,7 @@ export default async function (root, params) {
   const altInfo = el("p", { class: "note" }, t("map.alt.none"));
   const altBody = el("div");
   sect.append(el("div", { class: "ring-head" }, el("p", { class: "ring-intro" }, t("map.lead")), el("div", { class: "controls ring-search" }, box)), msg, bar,
-    el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, citiesEl, labelsEl), story, figure, chart), perfNote, keys);
+    el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, citiesEl, labelsEl, chooser), story, figure, chart), perfNote, keys);
   const alt = el("section", { class: "ring-alt", "aria-labelledby": "ring-alt-title" }, altHead, altInfo, altBody,
     el("div", { class: "ring-notes" }, el("p", { class: "note" }, t("map.note.names")), el("p", { class: "note" }, t("map.note.length")), el("p", { class: "note" }, t("map.note.pop")),
       el("p", { class: "note" }, t("map.note.urb", { year: urb.year })),
@@ -170,9 +174,54 @@ export default async function (root, params) {
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   scheme.addEventListener("change", repaint);
   map.getCanvas().setAttribute("aria-label", t("map.region"));
-  map.on("click", "uat-fill", (e) => { const s = e.features?.[0]?.properties.s; if (s && byCode.has(s) && s !== ring?.code) { msg.replaceChildren(); select(s, { push: true }); } });
+  map.on("click", "uat-fill", (e) => {
+    const s = e.features?.[0]?.properties.s;
+    if (!s || !byCode.has(s)) return;
+    if (sectors.includes(s)) { openChooser(s, e.lngLat); return; }
+    closeChooser();
+    if (s !== ring?.code) { msg.replaceChildren(); select(s, { push: true }); }
+  });
   map.on("mouseenter", "uat-fill", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "uat-fill", () => (map.getCanvas().style.cursor = ""));
+
+  // ---------- the choice in Bucharest: the whole municipality or one sector ----------
+  let chooserAt = null;
+  const placeChooser = () => {
+    if (!chooserAt) return;
+    const q = map.project(chooserAt), w = chooser.offsetWidth, h = chooser.offsetHeight, W = mapEl.clientWidth, H = mapEl.clientHeight;
+    chooser.style.left = `${Math.max(4, Math.min(W - w - 4, q.x + 10))}px`;
+    chooser.style.top = `${Math.max(4, Math.min(H - h - 4, q.y + 10))}px`;
+  };
+  function closeChooser(focusMap = false) {
+    if (chooser.hidden) return;
+    chooser.hidden = true; chooserAt = null; chooser.replaceChildren();
+    if (focusMap) map.getCanvas().focus({ preventScroll: true });
+  }
+  function openChooser(sector, lngLat) {
+    const num = byCode.get(sector).name.replace(/^.*\D(\d+)$/, "$1");
+    const option = (code, label) => {
+      const current = ring?.code === code;
+      return el("button", { type: "button", class: "ring-choose-opt", "data-siruta": code, ...(current ? { "aria-current": "true", "aria-disabled": "true" } : {}),
+        onclick: () => { closeChooser(); if (!current) { msg.replaceChildren(); select(code, { push: true }); } } },
+        label, current ? el("span", { class: "ring-choose-cur" }, ` (${t("map.choose.current")})`) : null);
+    };
+    chooser.replaceChildren(option(BUCHAREST, t("map.choose.whole")), option(sector, t("map.choose.sector", { n: num })));
+    chooser.hidden = false; chooserAt = lngLat;
+    placeChooser();
+    chooser.querySelector("button").focus();
+  }
+  chooser.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeChooser(true); return; }
+    if (e.key === "Tab") {
+      const b = [...chooser.querySelectorAll("button")], i = b.indexOf(document.activeElement);
+      e.preventDefault();
+      b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+  });
+  const outside = (e) => { if (!chooser.hidden && !chooser.contains(e.target) && !mapEl.contains(e.target)) closeChooser(); };
+  document.addEventListener("pointerdown", outside);
+  map.on("click", (e) => { if (!chooser.hidden && !map.queryRenderedFeatures(e.point, { layers: ["uat-fill"] }).some((f) => sectors.includes(f.properties.s))) closeChooser(); });
+  map.on("move", placeChooser);
 
   // ---------- the ring, built in a worker (main thread when module workers are missing) ----------
   let worker = null, workerOk = !!window.Worker, seq = 0;
@@ -250,6 +299,7 @@ export default async function (root, params) {
   // A new city: one worker call, then the data of four small sources and six filters. Nothing is created.
   async function select(code, { step, play, push = false } = {}) {
     const my = ++token;
+    closeChooser();
     stop();
     const meta = describe(code);
     const cityRings = meta.codes.flatMap((c) => ringsOf(feat.get(c).geometry));
@@ -295,7 +345,7 @@ export default async function (root, params) {
     map.fitBounds(COUNTRY, { padding: wide() ? { top: 16, left: 16, right: 16, bottom: Math.min(story.offsetHeight + 56, mapEl.clientHeight * 0.4) } : 16, duration: 0 });
   }
   function deselect() {
-    token++; stop();
+    token++; stop(); closeChooser();
     ring = null; camKey = "";
     map.removeFeatureState({ source: "uat" }); states.clear();
     for (const s of ["ring-bands", "ring-borders", "ring-lines", "ring-trace"]) map.getSource(s).setData(EMPTY);
@@ -515,7 +565,11 @@ export default async function (root, params) {
       contact: t(`contact.${n.line ? "line" : "point"}`), km: n.km, share: n.line && ring.sharedKm ? (100 * n.km) / ring.sharedKm : null,
       pop: n.pop, density: n.density, urb: t(`map.degurba.${n.degurba ?? "none"}`), fua: n.fuaName, exclave: n.exclave ? t("yes") : t("no"), status: n.status, changed: n.changed ? t("yes") : t("no") }));
     const pts = pointsText(ring, t, fmt);
-    altBody.replaceChildren(
+    // the same choice as the click in Bucharest, without a mouse: the whole city from a sector, the sectors from the whole
+    const bucLinks = ring.whole
+      ? [el("p", { class: "ring-buc-links" }, t("map.alt.sectors"), " ", ...sectors.flatMap((c, i) => [i ? ", " : "", el("a", { href: `#/?siruta=${c}` }, byCode.get(c).name)]), ".")]
+      : ring.capital ? [el("p", { class: "ring-buc-links" }, el("a", { href: `#/?siruta=${BUCHAREST}` }, t("map.alt.whole.link")), ".")] : [];
+    altBody.replaceChildren(...bucLinks,
       table(`${t("col.neighbors")}: ${ring.name}`, [
         { key: "name", label: t("col.name"), format: (v, r) => el("a", { href: `#/?siruta=${r.siruta}` }, v) },
         { key: "siruta", label: t("col.siruta") }, { key: "county", label: t("col.county") }, { key: "type", label: t("col.type") },
@@ -534,7 +588,7 @@ export default async function (root, params) {
 
   // ---------- keyboard ----------
   sect.addEventListener("keydown", (e) => {
-    if (!ring || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".combo")) return;
+    if (!ring || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".combo") || e.target.closest(".ring-choose")) return;
     const inBar = e.target.closest(".ring-bar") && e.target.type !== "checkbox", onMap = e.target.closest(".maplibregl-canvas");
     const dot = e.target.classList.contains("ring-dot");
     const to = (i) => { e.preventDefault(); go(i); if (dot) dots[stepIdx].focus(); };
@@ -588,6 +642,7 @@ export default async function (root, params) {
     destroy() {
       alive = false; token++; stop();
       scheme.removeEventListener("change", repaint);
+      document.removeEventListener("pointerdown", outside);
       worker?.terminate();
       map.remove();
       delete window.__uatMap;

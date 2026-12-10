@@ -26,6 +26,12 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
 - App, home map: the selected unit is filled without antialiasing, so the edges between the six sectors no longer
   show as darker lines inside Bucharest as a whole; `map.mjs` checks that nothing is rendered along a border between
   two sectors.
+- App, home map: a click in Bucharest asks which unit is meant, in a small dialog next to the pointer: "Bucharest
+  (whole municipality)" or the sector under the pointer (the unit already selected is marked and does nothing). Focus
+  goes to its first button, Tab stays in it, Escape closes it and returns to the map; it is not modal and never closes
+  on its own. Nothing is selected, and no history entry is added, until a button is pressed. Clicks outside Bucharest
+  work as before. Without a mouse, the table of a sector links to all of Bucharest, and the table of Bucharest lists
+  the six sectors as links. `map.mjs` and `a11y.mjs` (axe with the dialog open) check it.
 
 ## 2026-07-09 (published 2026-12-10)
 

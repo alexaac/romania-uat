@@ -17,6 +17,12 @@ const mapReady = async (p, r) => {
 const actions = {
   "": async (p) => { await p.fill("#map-pick", "54975"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.waitForSelector(".ring-alt table"); await p.click(".ring-next"); },
   lookup: async (p) => { await p.fill("#lk-pick", "179132"); await p.keyboard.press("Enter"); await p.waitForSelector("dl.card"); },
+  // the choice dialog of a click in Bucharest, left open for axe
+  "?siruta=179132&step=7": async (p) => {
+    const pt = await p.evaluate(() => { const m = window.__uatMap.map; m.getCanvas().scrollIntoView({ block: "center" }); const c = m.getCanvas().getBoundingClientRect(); m.jumpTo({ center: [26.1, 44.43], zoom: 10 }); const q = m.project([26.17, 44.43]); return { x: c.left + q.x, y: c.top + q.y }; });
+    await p.mouse.click(pt.x, pt.y);
+    await p.waitForSelector(".ring-choose:not([hidden])", { timeout: 5000 });
+  },
   join: async (p) => { await p.click("text=/^(Match|Potrivește)$/"); await p.waitForSelector("[role=status]"); },
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });

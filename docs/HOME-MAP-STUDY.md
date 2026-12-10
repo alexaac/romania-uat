@@ -114,6 +114,8 @@ scale); and the local metric plane is equirectangular, not Stereo 70 (the distan
 
 The neighbors lit on the map (shared edges of the simplified polygons, computed in the browser) are compared with
 `adjacency.csv` (boundary intersections in EPSG:3844, computed in the pipeline): the same 9,293 pairs, both ways. The
+A click in Bucharest is ambiguous (the whole municipality or the sector under the pointer), so it opens a small
+non-modal dialog with both choices instead of guessing; the table below the map offers the same choice as links.
 Bucharest as a whole is checked the same way: its neighbors, summed over the six
 sectors, give the 103.535 km of official border between the sectors and the units outside them, and the borders
 drawn for them cover the whole outline of the six sectors. The
