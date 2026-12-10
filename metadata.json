@@ -1,0 +1,656 @@
+{
+  "title": "romania-uat: Romanian administrative units (UAT) keyed on SIRUTA",
+  "edition": "2026-07-09",
+  "generated": "2026-12-09",
+  "key": "siruta (text); natcode = alias; gisco_id = RO_<siruta>",
+  "crs": {
+    "measure": "EPSG:3844 (Stereo70) for lengths and areas",
+    "delivery": "EPSG:4326 for geometries"
+  },
+  "previous_edition": {
+    "version": "2025-03-24",
+    "published_as": [
+      "data/cc-by-4.0/adjacency_changes.csv",
+      "data/cc-by-4.0/uat_changes.csv"
+    ]
+  },
+  "border_status_version": "ANCPI 2025-03-24 (geo-spatial.org ro_admin_lau_line, Last-Modified Mon, 18 Aug 2025 09:34:41 GMT)",
+  "sources": {
+    "ancpi_uat": {
+      "version": "2026-07-09",
+      "url": "https://services-eu1.arcgis.com/tt6hwS9xmcvnRjQC/arcgis/rest/services/AUAdministrativeUnitRomania/FeatureServer/1/query",
+      "licence": "CC BY 4.0 (as stated on data.gov.ro and on the ArcGIS item, checked 2026-12-07)",
+      "downloaded": "2026-12-07",
+      "files": {
+        "ancpi_uat_2026-07-09_p0.geojson": "8405e7e74a790a5d432419db97457812fb96e83d83291111b84f963ed6fd88d5",
+        "ancpi_uat_2026-07-09_p1.geojson": "ec3062372d6adb039d0dfa0c2a5056e393b5014acd3f6a53237e4cfdd803d106"
+      }
+    },
+    "siruta": {
+      "version": "S1 2026",
+      "url": "https://data.gov.ro/dataset/721c9059-5f87-4c79-9854-a1d5c18f58d5/resource/dac903f0-32b5-489a-89e7-2c80d96cf68d/download/siruta_s1_2026.csv",
+      "licence": "CC BY 4.0",
+      "downloaded": "2026-10-15",
+      "files": {
+        "siruta_s1_2026.csv": "f443e49af2f9c9dce8ea515ae53090a18fb476547466b6cd804051424eaf72c6"
+      }
+    },
+    "gso_lau_line": {
+      "version": "",
+      "url": "https://services.geo-spatial.org/data/administrative_boundaries/lau/ro_admin_lau_line.gpkg",
+      "licence": "no licence stated on the dataset; geo-spatial.org site footer: CC BY-SA 4.0, so treated as CC BY-SA 4.0",
+      "downloaded": "2026-10-15",
+      "files": {
+        "ro_admin_lau_line.gpkg": "d8b1d06d6fcaf3be8eb960cceabfba381cb8cc9429cf21eff6ac06456caa3755"
+      }
+    },
+    "gso_localitati": {
+      "version": "",
+      "url": "https://geo-spatial.org/vechi/file_download/29542",
+      "licence": "no licence stated on the dataset; geo-spatial.org site footer: CC BY-SA 4.0, so treated as CC BY-SA 4.0 (older site: CC BY-SA 3.0)",
+      "downloaded": "2026-10-15",
+      "files": {
+        "ro_localitati_punct.gpkg": "3a6017e6579344eba094ffdd416b3a4a125d2560613bafe92cc72da5bf252e7f"
+      }
+    },
+    "osm": {
+      "version": "",
+      "url": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+      "licence": "ODbL 1.0",
+      "downloaded": "2026-10-15",
+      "files": {
+        "romania-latest.osm.pbf": "9f0b1b62f00495380016bbcb89c2d0b7943f621a199a34f0182b5dae48974f2e"
+      }
+    },
+    "ancpi_uat_2025": {
+      "version": "2025-03-24",
+      "url": "https://open-data-ancpi.hub.arcgis.com/api/download/v1/items/466b7199c19f4904831e14bc7f407af9/shapefile?layers=1",
+      "licence": "CC BY 4.0",
+      "downloaded": "2026-10-15",
+      "files": {
+        "ancpi_uat.zip": "4fe4be27ba06372932fade074b29ece1605d9a5539d401482ca033a2e3c7f216"
+      }
+    },
+    "tempo_pop107d": {
+      "version": "POP107D, 1 January 2026",
+      "url": "http://statistici.insse.ro:8077/tempo-ins/matrix/dataSet/POP107D",
+      "licence": "CC BY 4.0 (data.gov.ro dataset 'Baza de date statistice TEMPO', published by INS: license_id CC-BY-4.0, schema:license https://creativecommons.org/licenses/by/4.0/, checked 2026-12-07)",
+      "downloaded": "2026-12-07",
+      "files": {
+        "tempo_pop107d_meta.json": "77b24054ade60fc871c995d64300ae8b05fe068038cc4953c1d47f444b1be0af",
+        "tempo_pop107d_2026.json": "65437e1f03ba23989945e99838e9213bca35177575fd0690b41b00d37128f990"
+      }
+    },
+    "ins_bucharest_sectors_2026": {
+      "version": "1 January 2026, final data (date definitive)",
+      "url": "https://www.bucuresti.insse.ro/",
+      "licence": "reuse authorized by DRSMB provided the source is clearly and precisely indicated (DRSMB email of 2026-12-08: 'utilizarea datelor statistice este autorizata numai cu indicarea clara si precisa a sursei'); see docs/SOURCES-AND-LICENSES.md",
+      "downloaded": "",
+      "received": "2026-12-08",
+      "original": {
+        "Populatia-dupa-domiciliu la 1 ianuarie 2026_Mun.-Buc.xls": "2f34ff890e68e52cbcf6cda261e99f42c3e2514cab96324418281afb9d674758"
+      },
+      "files": {
+        "ins_bucharest_sectors_2026-01-01.csv": "f3bf99b8ba78606579beb636735e584091982fc045e07625bffc5209301507c0"
+      }
+    },
+    "eurostat_lau_2024": {
+      "version": "LAU 2024 (NUTS 2024), sheet RO",
+      "url": "https://ec.europa.eu/eurostat/documents/345175/501971/EU-27-LAU-2024-NUTS-2024.xlsx",
+      "licence": "CC BY 4.0 (Eurostat copyright notice, https://ec.europa.eu/eurostat/help/copyright-notice, checked 2026-12-09): reuse authorized provided the source is acknowledged and changes are stated",
+      "downloaded": "2026-12-09",
+      "files": {
+        "EU-27-LAU-2024-NUTS-2024.xlsx": "893ba7c907c2dc493bb083ab5c8ec92fa0cf4925886564d716bdb5a5b90869d0"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "data/cc-by-4.0/uat.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI (UAT boundaries) + INS (SIRUTA)",
+      "bytes": 360200,
+      "sha256": "2de27e1a40e7c03ec540d52c6335c82b3da05657267b338027d4ed125482d9e0",
+      "rows": 3186,
+      "columns": [
+        "siruta",
+        "natcode",
+        "gisco_id",
+        "name",
+        "name_siruta",
+        "name_ancpi",
+        "county",
+        "county_code",
+        "county_siruta",
+        "siruta_parent",
+        "level",
+        "tip_siruta",
+        "ancpi_level",
+        "area_km2",
+        "n_parts",
+        "ancpi_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/uat.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI (UAT boundaries) + INS (SIRUTA)",
+      "bytes": 188231,
+      "sha256": "548fe6145122088fe043c111e03ad5e17b9d9cdac5d579427a06a58c1b00547d",
+      "rows": 3186,
+      "columns": [
+        "siruta",
+        "natcode",
+        "gisco_id",
+        "name",
+        "name_siruta",
+        "name_ancpi",
+        "county",
+        "county_code",
+        "county_siruta",
+        "siruta_parent",
+        "level",
+        "tip_siruta",
+        "ancpi_level",
+        "area_km2",
+        "n_parts",
+        "ancpi_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/adjacency.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI + INS SIRUTA",
+      "bytes": 986913,
+      "sha256": "ec0dd17a8d7eb57833f7ba9d12f2b3b390032d2f394f6b50d71c7a8c08cdb5c8",
+      "rows": 9362,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "same_county",
+        "contact",
+        "border_km",
+        "via_exclave",
+        "year",
+        "source_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/adjacency.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI + INS SIRUTA",
+      "bytes": 187352,
+      "sha256": "782b7d94fc97514c63d82678521fd599a51f13e3247a4f53d81c3c7721431d56",
+      "rows": 9362,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "same_county",
+        "contact",
+        "border_km",
+        "via_exclave",
+        "year",
+        "source_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/adjacency_changes.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI 2025-03-24 and 2026-07-09 + INS SIRUTA",
+      "bytes": 11937,
+      "sha256": "2fed84fe478b2bd91f03e85fd0abbfdc609668a08d18418427e02cdf9fd05eab",
+      "rows": 88,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "change",
+        "uat_geometry_changed",
+        "contact_prev",
+        "contact_new",
+        "border_km_prev",
+        "border_km_new",
+        "d_km",
+        "via_exclave_prev",
+        "via_exclave_new",
+        "edition_prev",
+        "edition_new"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/adjacency_changes.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI 2025-03-24 and 2026-07-09 + INS SIRUTA",
+      "bytes": 15978,
+      "sha256": "1b9e5596b06a756576ddabdbb7c1f91325ceabfc034a437518ef0a04e928ca41",
+      "rows": 88,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "change",
+        "uat_geometry_changed",
+        "contact_prev",
+        "contact_new",
+        "border_km_prev",
+        "border_km_new",
+        "d_km",
+        "via_exclave_prev",
+        "via_exclave_new",
+        "edition_prev",
+        "edition_new"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/uat_changes.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI 2025-03-24 and 2026-07-09 + INS SIRUTA",
+      "bytes": 6855,
+      "sha256": "6e2576a403342e134b031d824468cd28ae09ca56a3cfcad6778bcb704604d5a7",
+      "rows": 57,
+      "columns": [
+        "siruta",
+        "change",
+        "name",
+        "county",
+        "name_prev",
+        "name_new",
+        "area_prev_km2",
+        "area_new_km2",
+        "d_area_m2",
+        "d_area_rel",
+        "d_perimeter_m",
+        "edition_prev",
+        "edition_new"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/uat_changes.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI 2025-03-24 and 2026-07-09 + INS SIRUTA",
+      "bytes": 12677,
+      "sha256": "65715b516b12f2306604da0de12bd1e2fbf7ae650993dcee25444e84b99b40b8",
+      "rows": 57,
+      "columns": [
+        "siruta",
+        "change",
+        "name",
+        "county",
+        "name_prev",
+        "name_new",
+        "area_prev_km2",
+        "area_new_km2",
+        "d_area_m2",
+        "d_area_rel",
+        "d_perimeter_m",
+        "edition_prev",
+        "edition_new"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/shared_borders_cluj.geoparquet",
+      "licence": "CC BY 4.0",
+      "provenance": "ANCPI + INS SIRUTA",
+      "bytes": 3304881,
+      "sha256": "9677099c18eb6981dbf5a7ff86836800da5f545ca0eb6ae6f2ee8688c58af730",
+      "rows": 288,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "natcode_a",
+        "natcode_b",
+        "name_a",
+        "name_b",
+        "both_in_cluj",
+        "contact",
+        "border_km",
+        "via_exclave"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "file": "data/cc-by-sa-4.0/border_status.csv",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "geo-spatial.org ro_admin_lau_line (ANCPI 2025-03-24 topology) + ANCPI + INS SIRUTA",
+      "bytes": 1360205,
+      "sha256": "ed9b90cfd491b59dc751d648a39031bc76047e310cea0be438cfb2e3c036e545",
+      "rows": 9362,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "contact",
+        "border_status",
+        "notagreed_km",
+        "gso_km",
+        "gso_segments",
+        "in_gso_line",
+        "geometry_changed_since_status",
+        "status_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/border_status.parquet",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "geo-spatial.org ro_admin_lau_line (ANCPI 2025-03-24 topology) + ANCPI + INS SIRUTA",
+      "bytes": 121877,
+      "sha256": "af756e22bf92dbe5fc50e1e13c90862a0fb8f0777904f594df565d962687855a",
+      "rows": 9362,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "contact",
+        "border_status",
+        "notagreed_km",
+        "gso_km",
+        "gso_segments",
+        "in_gso_line",
+        "geometry_changed_since_status",
+        "status_version"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/missing_in_gso_line.csv",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "comparison of ANCPI with geo-spatial.org ro_admin_lau_line",
+      "bytes": 908,
+      "sha256": "14868ac04e8a1b106bab589320e900e4593266afb59958de375d4f3106db7223",
+      "rows": 14,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "border_km",
+        "via_exclave"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/missing_in_gso_line.parquet",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "comparison of ANCPI with geo-spatial.org ro_admin_lau_line",
+      "bytes": 5832,
+      "sha256": "1611338f80f38dc41e09a1667ef1a9722f3948196931186de2bbe3ae96ab061b",
+      "rows": 14,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "county_a",
+        "county_b",
+        "border_km",
+        "via_exclave"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/gso_segments_cluj.geoparquet",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "geo-spatial.org ro_admin_lau_line",
+      "bytes": 2719596,
+      "sha256": "0b77673883748b1791f71bcedb7014c047271d594133297cd08586af745ee825",
+      "rows": 288,
+      "columns": [
+        "siruta_a",
+        "siruta_b",
+        "name_a",
+        "name_b",
+        "legal_stat",
+        "len_km"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "file": "data/cc-by-sa-4.0/qa_report.md",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "the report quotes figures from the geo-spatial.org line",
+      "bytes": 13775,
+      "sha256": "4c162c9b97a9a639d502bde3a74bf8b36c0bc30d4ecf3ea3d442705144bdd3b6"
+    },
+    {
+      "file": "data/odbl-1.0/seats.csv",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap (points) + INS SIRUTA (seat localities)",
+      "bytes": 386210,
+      "sha256": "6a53102a75d955542ac228fa5cc14fb0538924c560aab5e22ec8ccfb9a17f328",
+      "rows": 3186,
+      "columns": [
+        "siruta_uat",
+        "uat_name",
+        "county",
+        "level",
+        "tip_uat",
+        "siruta_seat",
+        "seat_name",
+        "lon",
+        "lat",
+        "source",
+        "osm_node_id",
+        "manual_ref",
+        "osm_dup",
+        "in_polygon",
+        "licence_coord"
+      ]
+    },
+    {
+      "file": "data/odbl-1.0/seats.parquet",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap (points) + INS SIRUTA (seat localities)",
+      "bytes": 205682,
+      "sha256": "ce1bec76cc59cb535f7beac7b3125eedcaaf6759678fab2fb7bc89059d1ebf1e",
+      "rows": 3186,
+      "columns": [
+        "siruta_uat",
+        "uat_name",
+        "county",
+        "level",
+        "tip_uat",
+        "siruta_seat",
+        "seat_name",
+        "lon",
+        "lat",
+        "source",
+        "osm_node_id",
+        "manual_ref",
+        "osm_dup",
+        "in_polygon",
+        "licence_coord"
+      ]
+    },
+    {
+      "file": "data/odbl-1.0/travel_times_cluj_sample.csv",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM",
+      "bytes": 30712,
+      "sha256": "e5b4b5053e614cb00d8686638d540608496282c98f5c6b8b65f3ab9c28c0c086",
+      "rows": 161,
+      "columns": [
+        "siruta_from",
+        "name_from",
+        "seat_from",
+        "siruta_to",
+        "name_to",
+        "county_to",
+        "target_type",
+        "km",
+        "straight_km",
+        "detour_ratio",
+        "min_freeflow",
+        "min_calibrated",
+        "avg_kmh",
+        "snap_from_m",
+        "snap_to_m",
+        "profile_version",
+        "osm_date"
+      ]
+    },
+    {
+      "file": "data/odbl-1.0/travel_times_cluj_sample.parquet",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM",
+      "bytes": 17459,
+      "sha256": "4893a00b676a8cd979b4c4cb29099eb56b966cfe9bf3d60f1d4da469231c69f6",
+      "rows": 161,
+      "columns": [
+        "siruta_from",
+        "name_from",
+        "seat_from",
+        "siruta_to",
+        "name_to",
+        "county_to",
+        "target_type",
+        "km",
+        "straight_km",
+        "detour_ratio",
+        "min_freeflow",
+        "min_calibrated",
+        "avg_kmh",
+        "snap_from_m",
+        "snap_to_m",
+        "profile_version",
+        "osm_date"
+      ]
+    },
+    {
+      "file": "data/odbl-1.0/travel_routes_cluj_sample.geojson",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM",
+      "bytes": 208264,
+      "sha256": "a14d404baeb2c0c6b0b493911a6892450f9a48f5c65d8017a8d91711cab949b2",
+      "rows": 161,
+      "columns": [
+        "siruta_from",
+        "name_from",
+        "seat_from",
+        "siruta_to",
+        "name_to",
+        "county_to",
+        "target_type",
+        "km",
+        "straight_km",
+        "detour_ratio",
+        "min_freeflow",
+        "min_calibrated",
+        "avg_kmh",
+        "snap_from_m",
+        "snap_to_m",
+        "osm_date"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "file": "data/odbl-1.0/travel_routes_cluj_sample.geoparquet",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM",
+      "bytes": 68121,
+      "sha256": "6a439a45e81ef62d32134e4574cbfae74c89c01169aefebc4f2786e9536f4d72",
+      "rows": 161,
+      "columns": [
+        "siruta_from",
+        "name_from",
+        "seat_from",
+        "siruta_to",
+        "name_to",
+        "county_to",
+        "target_type",
+        "km",
+        "straight_km",
+        "detour_ratio",
+        "min_freeflow",
+        "min_calibrated",
+        "avg_kmh",
+        "snap_from_m",
+        "snap_to_m",
+        "osm_date"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "file": "data/cc-by-4.0/population.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "INS TEMPO-Online POP107D (population by domicile on 1 January) + INS SIRUTA; the six Bucharest sectors from INS DRSMB (www.bucuresti.insse.ro, table provided on request on 2026-12-08)",
+      "bytes": 302721,
+      "sha256": "de853af41f71e5a176be04efa54933012b5a81f34c44d636730e92b8b8cd6806",
+      "rows": 3187,
+      "columns": [
+        "siruta",
+        "population",
+        "population_year",
+        "reference_date",
+        "definition",
+        "source_url",
+        "note"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/population.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "INS TEMPO-Online POP107D (population by domicile on 1 January) + INS SIRUTA; the six Bucharest sectors from INS DRSMB (www.bucuresti.insse.ro, table provided on request on 2026-12-08)",
+      "bytes": 42529,
+      "sha256": "a7858d72a56b5c071858b20ed6045365cd7a9a6362b6a9331025e814bd009b49",
+      "rows": 3187,
+      "columns": [
+        "siruta",
+        "population",
+        "population_year",
+        "reference_date",
+        "definition",
+        "source_url",
+        "note"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/urbanisation.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "Eurostat, Local Administrative Units (LAU) 2024: degree of urbanisation (DEGURBA), city and functional urban area (FUA) of each LAU, joined on SIRUTA; names respelled with comma below",
+      "bytes": 121626,
+      "sha256": "b5dabf4aa720b54864175e2c83a61da9f686d55839f32db38b7ce9c44d389cc2",
+      "rows": 3187,
+      "columns": [
+        "siruta",
+        "degurba",
+        "degurba_label_en",
+        "city_id",
+        "city_name",
+        "fua_id",
+        "fua_name",
+        "source_year",
+        "note"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/urbanisation.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "Eurostat, Local Administrative Units (LAU) 2024: degree of urbanisation (DEGURBA), city and functional urban area (FUA) of each LAU, joined on SIRUTA; names respelled with comma below",
+      "bytes": 31628,
+      "sha256": "5adf15c9863f668a6bc7fa77089960d711876dc71667207a41d5c30d475b9abe",
+      "rows": 3187,
+      "columns": [
+        "siruta",
+        "degurba",
+        "degurba_label_en",
+        "city_id",
+        "city_name",
+        "fua_id",
+        "fua_name",
+        "source_year",
+        "note"
+      ]
+    }
+  ]
+}

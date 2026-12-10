@@ -1,0 +1,8 @@
+siruta_uat,osm_type,osm_id,osm_name,method
+179141,way,156815213,Primăria Sectorului 1,centroid of the OSM amenity=townhall building
+179150,way,23705737,Primăria Sectorului 2,centroid of the OSM amenity=townhall building
+179169,way,76650867,Primăria Sectorului 3,centroid of the OSM amenity=townhall building
+179178,way,95101790,Primăria Sectorului 4,centroid of the OSM amenity=townhall building
+179187,way,610656824,Primăria Sectorului 5,centroid of the OSM amenity=townhall building
+179196,way,243438246,Primăria Sectorului 6,centroid of the OSM amenity=townhall building
+19560,way,1469401023,Primăria Ungheni,"centroid of the OSM amenity=townhall building (the seat village Ungheni, 19579, has no OSM place node)"

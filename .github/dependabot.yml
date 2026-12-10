@@ -1,0 +1,8 @@
+# Keeps the pinned GitHub Actions up to date. Python packages stay pinned in pipeline/requirements.txt, so that a
+# rebuild of the data does not change because a library changed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

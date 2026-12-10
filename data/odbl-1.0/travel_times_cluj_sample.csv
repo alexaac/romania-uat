@@ -1,0 +1,162 @@
+siruta_from,name_from,seat_from,siruta_to,name_to,county_to,target_type,km,straight_km,detour_ratio,min_freeflow,min_calibrated,avg_kmh,snap_from_m,snap_to_m,profile_version,osm_date
+58311,Luna,Luna,55357,Câmpia Turzii,Cluj,oras_sau_municipiu_cel_mai_apropiat,5.61,5.12,1.1,8.3,,40.8,38,35,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58311,Luna,Luna,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,47.65,38.56,1.24,46.2,,61.8,38,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55357,Câmpia Turzii,Câmpia Turzii,55259,Turda,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,10.14,8.14,1.25,14.8,,41.1,35,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55357,Câmpia Turzii,Câmpia Turzii,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,47.64,33.56,1.42,46.7,,61.3,35,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58008,Iara,Iara,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,30.07,20.69,1.45,34.4,,52.4,70,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58008,Iara,Iara,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,40.13,24.39,1.64,47.0,,51.3,70,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58357,Măguri-Răcătău,Măguri-Răcătău,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,38.72,33.36,1.16,49.0,,47.4,100,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58357,Măguri-Răcătău,Măguri-Răcătău,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,38.72,33.36,1.16,49.0,,47.4,100,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56844,Ceanu Mare,Ceanu Mare,55357,Câmpia Turzii,Cluj,oras_sau_municipiu_cel_mai_apropiat,19.66,13.9,1.41,25.0,,47.2,56,35,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56844,Ceanu Mare,Ceanu Mare,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,43.18,30.7,1.41,50.9,,50.9,56,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56014,Beliș,Beliș,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,26.42,20.47,1.29,33.7,,47.1,34,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56014,Beliș,Beliș,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,54.7,43.8,1.25,64.3,,51.0,34,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57225,Ciurila,Ciurila,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,18.23,13.84,1.32,25.0,,43.7,24,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57225,Ciurila,Ciurila,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,18.23,13.84,1.32,25.0,,43.7,24,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58534,Mărișel,Mărișel,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,44.98,21.44,2.1,58.4,,46.2,88,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58534,Mărișel,Mărișel,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,50.7,37.51,1.35,61.1,,49.8,88,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59327,Săvădisla,Săvădisla,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,22.03,14.72,1.5,29.3,,45.2,53,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59327,Săvădisla,Săvădisla,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,22.03,14.72,1.5,29.3,,45.2,53,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57742,Frata,Frata,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,12.89,9.69,1.33,22.5,,34.4,11,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57742,Frata,Frata,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,49.22,36.41,1.35,64.0,,46.1,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59238,Rișca,Rișca,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,24.74,16.49,1.5,27.9,,53.2,11,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59238,Rișca,Rișca,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,45.61,36.96,1.23,53.8,,50.9,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57706,Florești,Florești,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,8.77,8.52,1.03,12.8,,41.1,12,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57706,Florești,Florești,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,8.77,8.52,1.03,12.8,,41.1,12,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59657,Suatu,Suatu,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,20.62,14.77,1.4,34.7,,35.6,1,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59657,Suatu,Suatu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,38.22,28.92,1.32,47.0,,48.8,1,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57902,Gilău,Gilău,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,16.4,15.45,1.06,22.3,,44.2,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57902,Gilău,Gilău,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,16.4,15.45,1.06,22.3,,44.2,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58464,Mărgău,Mărgău,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,15.82,13.51,1.17,18.1,,52.4,13,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58464,Mărgău,Mărgău,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,62.12,48.21,1.29,69.9,,53.4,13,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56461,Călățele,Călățele,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.08,11.33,1.24,15.4,,55.0,16,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56461,Călățele,Călățele,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,60.38,44.31,1.36,67.1,,54.0,16,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56522,Cămărașu,Cămărașu,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,11.85,5.16,2.3,14.2,,49.9,84,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56522,Cămărașu,Cămărașu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,52.48,42.33,1.24,63.2,,49.9,84,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58393,Mănăstireni,Mănăstireni,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,17.64,10.4,1.7,19.5,,54.4,81,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58393,Mănăstireni,Mănăstireni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,45.91,38.57,1.19,51.4,,53.6,81,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58623,Mociu,Mociu,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,19.08,11.52,1.66,24.8,,46.2,55,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58623,Mociu,Mociu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,40.95,33.06,1.24,50.7,,48.5,55,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56568,Căpușu Mare,Căpușu Mare,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,25.1,22.28,1.13,23.8,,63.2,100,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56568,Căpușu Mare,Căpușu Mare,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,24.7,22.73,1.09,31.3,,47.3,100,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56354,Căianu,Căianu,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,29.32,18.77,1.56,36.6,,48.1,27,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56354,Căianu,Căianu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,33.14,25.14,1.32,42.7,,46.6,27,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59283,Săcuieu,Săcuieu,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.67,11.42,1.28,17.8,,49.3,62,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59283,Săcuieu,Săcuieu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,63.68,53.9,1.18,71.6,,53.4,62,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59434,Sâncraiu,Sâncraiu,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,6.18,4.97,1.25,7.3,,50.7,5,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59434,Sâncraiu,Sâncraiu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,55.2,46.64,1.18,61.0,,54.3,5,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58259,Jucu,Jucu de Sus,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,23.81,18.19,1.31,28.9,,49.4,10,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58259,Jucu,Jucu de Sus,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,23.81,18.19,1.31,28.9,,49.4,10,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58204,Izvoru Crișului,Izvoru Crișului,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,7.53,6.9,1.09,8.7,,52.2,6,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58204,Izvoru Crișului,Izvoru Crișului,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,42.79,37.73,1.13,47.4,,54.1,6,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56773,Cătina,Cătina,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,18.75,10.19,1.84,22.0,,51.1,9,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56773,Cătina,Cătina,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,59.49,44.56,1.34,70.3,,50.8,9,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58794,Pălatca,Pălatca,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,30.86,16.3,1.89,38.3,,48.4,12,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58794,Pălatca,Pălatca,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,40.79,31.45,1.3,50.2,,48.7,12,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57831,Geaca,Geaca,119242,Sărmașu,Mureș,oras_sau_municipiu_cel_mai_apropiat,19.37,12.16,1.59,22.7,,51.2,4,41,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57831,Geaca,Geaca,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,51.36,39.44,1.3,61.3,,50.3,4,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57948,Gârbău,Gârbău,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,23.92,19.45,1.23,29.6,,48.5,13,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57948,Gârbău,Gârbău,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,23.92,19.45,1.23,29.6,,48.5,13,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55446,Huedin,Huedin,54975,Cluj-Napoca,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,49.81,44.44,1.12,55.3,,54.1,71,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55446,Huedin,Huedin,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,49.81,44.44,1.12,55.3,,54.1,71,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56210,Bonțida,Bonțida,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,19.79,14.74,1.34,21.7,,54.8,26,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56210,Bonțida,Bonțida,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,31.35,23.41,1.34,37.5,,50.2,26,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56265,Borșa,Borșa,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,28.97,21.47,1.35,31.9,,54.5,60,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56265,Borșa,Borșa,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,29.92,19.01,1.57,37.8,,47.5,60,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59041,Poieni,Poieni,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,15.52,13.8,1.12,14.0,,66.3,22,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59041,Poieni,Poieni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,65.13,58.06,1.12,68.8,,56.8,22,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59586,Sânpaul,Sânpaul,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,23.76,17.1,1.39,30.2,,47.1,25,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59586,Sânpaul,Sânpaul,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,23.76,17.1,1.39,30.2,,47.1,25,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59416,Sic,Sic,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,15.4,10.88,1.42,18.3,,50.5,7,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59416,Sic,Sic,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,41.48,29.49,1.41,49.4,,50.4,7,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55473,Aghireșu,Aghireșu,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,22.89,16.25,1.41,25.9,,53.0,69,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55473,Aghireșu,Aghireșu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,34.51,29.21,1.18,42.1,,49.2,69,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60099,Vultureni,Vultureni,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,30.09,21.42,1.4,37.8,,47.8,19,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60099,Vultureni,Vultureni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,30.09,21.42,1.4,37.8,,47.8,19,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60169,Negreni,Negreni,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,27.07,22.74,1.19,27.0,,60.1,12,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60169,Negreni,Negreni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,76.68,66.83,1.15,81.8,,56.2,12,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57546,Dăbâca,Dăbâca,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,25.18,18.9,1.33,26.8,,56.4,46,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57546,Dăbâca,Dăbâca,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,40.23,23.2,1.73,46.8,,51.6,46,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55776,Așchileu,Așchileu Mare,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,34.14,24.86,1.37,42.3,,48.4,60,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55776,Așchileu,Așchileu Mare,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,34.14,24.86,1.37,42.3,,48.4,60,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55384,Gherla,Gherla,55008,Dej,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,14.23,12.89,1.1,17.7,,48.2,46,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55384,Gherla,Gherla,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,44.7,37.65,1.19,50.6,,53.0,46,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57644,Fizeșu Gherlii,Fizeșu Gherlii,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,6.94,6.14,1.13,10.6,,39.5,44,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57644,Fizeșu Gherlii,Fizeșu Gherlii,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,51.46,41.41,1.24,61.0,,50.6,44,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59498,Sânmărtin,Sânmărtin,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,16.75,13.01,1.29,21.9,,45.8,2,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59498,Sânmărtin,Sânmărtin,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,61.27,45.66,1.34,72.4,,50.8,2,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55623,Aluniș,Aluniș,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,18.18,12.34,1.47,20.9,,52.2,57,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55623,Aluniș,Aluniș,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,44.43,32.5,1.37,49.5,,53.8,57,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58856,Panticeu,Panticeu,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,39.02,26.67,1.46,42.2,,55.5,10,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58856,Panticeu,Panticeu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,39.87,30.44,1.31,47.4,,50.4,10,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58552,Mintiu Gherlii,Mintiu Gherlii,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,4.39,3.98,1.1,6.8,,39.0,20,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58552,Mintiu Gherlii,Mintiu Gherlii,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,50.87,41.62,1.22,57.1,,53.4,20,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56096,Bobâlna,Bobâlna,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,19.6,17.66,1.11,22.9,,51.3,37,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56096,Bobâlna,Bobâlna,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,60.6,41.52,1.46,73.0,,49.8,37,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59130,Recea-Cristur,Recea-Cristur,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,34.74,27.84,1.25,41.8,,49.9,51,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59130,Recea-Cristur,Recea-Cristur,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,45.4,34.89,1.3,54.1,,50.3,51,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55062,Cuzdrioara,Cuzdrioara,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,5.65,4.34,1.3,9.3,,36.5,19,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55062,Cuzdrioara,Cuzdrioara,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,62.46,50.9,1.23,72.9,,51.4,19,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59942,Vad,Vad,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,15.74,12.97,1.21,18.5,,51.1,44,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59942,Vad,Vad,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,72.55,51.55,1.41,82.1,,53.0,44,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57314,Câțcău,Câțcău,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,12.34,10.6,1.16,15.3,,48.4,11,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57314,Câțcău,Câțcău,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,69.15,52.09,1.33,78.9,,52.6,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56666,Cășeiu,Cășeiu,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,6.64,6.26,1.06,8.6,,46.3,13,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56666,Cășeiu,Cășeiu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,63.45,51.59,1.23,72.2,,52.7,13,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57083,Chiuiești,Chiuiești,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,18.57,17.0,1.09,21.4,,52.2,6,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57083,Chiuiești,Chiuiești,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,75.38,62.37,1.21,85.0,,53.2,6,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55838,Baciu,Baciu,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,7.08,5.27,1.34,11.3,,37.7,1,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55838,Baciu,Baciu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,7.08,5.27,1.34,11.3,,37.7,1,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56988,Chinteni,Chinteni,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.22,10.94,1.3,18.1,,47.2,27,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56988,Chinteni,Chinteni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,14.22,10.94,1.3,18.1,,47.2,27,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56327,Buza,Buza,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,27.31,22.54,1.21,35.1,,46.7,12,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56327,Buza,Buza,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,71.83,45.3,1.59,85.6,,50.4,12,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59826,Țaga,Țaga,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,18.86,14.48,1.3,24.1,,47.0,98,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59826,Țaga,Țaga,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,58.36,40.15,1.45,70.5,,49.7,98,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59880,Unguraș,Unguraș,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,17.24,13.72,1.26,24.8,,41.7,45,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59880,Unguraș,Unguraș,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,69.24,51.81,1.34,80.1,,51.9,45,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55160,Mica,Mica,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,6.81,3.85,1.77,10.5,,39.0,13,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55160,Mica,Mica,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,58.8,49.17,1.2,65.8,,53.6,13,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55687,Apahida,Apahida,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,16.66,13.09,1.27,22.7,,43.9,2,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55687,Apahida,Apahida,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,16.66,13.09,1.27,22.7,,43.9,2,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57350,Cojocna,Cojocna,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,25.12,18.59,1.35,30.3,,49.7,26,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57350,Cojocna,Cojocna,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,25.12,18.59,1.35,30.3,,49.7,26,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58990,Ploscoș,Ploscoș,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.12,9.57,1.48,22.8,,37.1,32,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58990,Ploscoș,Ploscoș,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,43.1,24.14,1.79,56.2,,46.0,32,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58142,Iclod,Iclod,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,10.07,9.27,1.09,11.8,,51.2,9,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58142,Iclod,Iclod,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,34.63,28.81,1.2,39.1,,53.2,9,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57449,Cornești,Cornești,55384,Gherla,Cluj,oras_sau_municipiu_cel_mai_apropiat,27.87,17.41,1.6,30.2,,55.4,85,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57449,Cornești,Cornești,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,46.45,30.41,1.53,53.0,,52.6,85,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57582,Feleacu,Feleacu,54975,Cluj-Napoca,Cluj,oras_sau_municipiu_cel_mai_apropiat,8.67,6.45,1.34,13.2,,39.5,94,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57582,Feleacu,Feleacu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,8.67,6.45,1.34,13.2,,39.5,94,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55598,Aiton,Aiton,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,17.17,13.26,1.3,20.3,,50.8,70,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55598,Aiton,Aiton,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,18.8,15.06,1.25,24.6,,45.8,70,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56425,Călărași,Călărași,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.31,10.88,1.32,16.6,,51.7,7,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+56425,Călărași,Călărași,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,48.5,37.73,1.29,51.0,,57.1,7,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58918,Petreștii de Jos,Petreștii de Jos,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.99,10.29,1.46,17.5,,51.5,9,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58918,Petreștii de Jos,Petreștii de Jos,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,29.33,21.55,1.36,36.7,,48.0,9,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55311,Săndulești,Săndulești,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,6.9,4.65,1.48,8.7,,47.6,16,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55311,Săndulești,Săndulești,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,29.26,23.4,1.25,35.8,,49.1,16,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59764,Tureni,Tureni,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,11.59,8.86,1.31,14.5,,48.0,44,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59764,Tureni,Tureni,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,22.02,18.39,1.2,28.1,,47.0,44,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55106,Jichișu de Jos,Jichișu de Jos,55008,Dej,Cluj,oras_sau_municipiu_cel_mai_apropiat,7.96,6.82,1.17,11.1,,43.1,17,47,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55106,Jichișu de Jos,Jichișu de Jos,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,63.94,42.72,1.5,73.3,,52.3,17,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55008,Dej,Dej,55384,Gherla,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,13.88,12.89,1.08,17.0,,49.0,47,46,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55008,Dej,Dej,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,56.81,46.86,1.21,63.6,,53.6,47,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55277,Mihai Viteazu,Mihai Viteazu,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,5.8,4.36,1.33,8.1,,43.0,9,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55277,Mihai Viteazu,Mihai Viteazu,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,41.65,28.11,1.48,44.6,,56.0,9,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55259,Turda,Turda,55357,Câmpia Turzii,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,10.3,8.14,1.26,15.2,,40.6,23,35,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55259,Turda,Turda,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,31.45,26.87,1.17,38.6,,48.9,23,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58721,Moldovenești,Moldovenești,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.13,11.96,1.18,17.8,,47.6,5,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+58721,Moldovenești,Moldovenești,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,43.05,30.42,1.42,50.3,,51.3,5,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57163,Ciucea,Ciucea,55446,Huedin,Cluj,oras_sau_municipiu_cel_mai_apropiat,22.13,18.92,1.17,21.0,,63.3,87,71,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+57163,Ciucea,Ciucea,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,71.74,62.72,1.14,75.7,,56.8,87,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60026,Valea Ierii,Valea Ierii,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,49.38,34.94,1.41,54.5,,54.3,29,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60026,Valea Ierii,Valea Ierii,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,49.0,23.2,2.11,57.8,,50.9,29,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55918,Băișoara,Băișoara,55259,Turda,Cluj,oras_sau_municipiu_cel_mai_apropiat,35.07,24.74,1.42,38.9,,54.1,24,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+55918,Băișoara,Băișoara,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,35.52,23.4,1.52,43.3,,49.2,24,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60062,Viișoara,Viișoara,55357,Câmpia Turzii,Cluj,oras_sau_municipiu_cel_mai_apropiat,2.21,2.02,1.09,2.9,,46.0,47,35,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+60062,Viișoara,Viișoara,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,49.85,33.73,1.48,49.5,,60.4,47,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59693,Tritenii de Jos,Tritenii de Jos,55357,Câmpia Turzii,Cluj,oras_sau_municipiu_cel_mai_apropiat,14.04,9.73,1.44,17.1,,49.1,11,35,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+59693,Tritenii de Jos,Tritenii de Jos,54975,Cluj-Napoca,Cluj,resedinta_cluj_napoca,61.67,37.55,1.64,63.8,,58.0,11,53,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z
+54975,Cluj-Napoca,Cluj-Napoca,55259,Turda,Cluj,alt_oras_sau_municipiu_cel_mai_apropiat,36.07,26.87,1.34,40.8,,53.1,53,23,"osrm-backend v6.0.0, car.lua original (md5 6b124d59), MLD",2026-10-08T20:21:06Z

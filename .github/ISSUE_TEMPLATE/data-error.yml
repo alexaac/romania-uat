@@ -1,0 +1,63 @@
+name: Data error
+description: A SIRUTA code, name, neighbor pair or figure that looks wrong
+title: "Data error: "
+labels: ["data error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please write SIRUTA codes as text (for example 54975) and report one problem per issue.
+  - type: input
+    id: siruta
+    attributes:
+      label: SIRUTA code(s)
+      description: For a neighbor pair, both codes, separated by a comma.
+      placeholder: "54975, 57582"
+    validations:
+      required: true
+  - type: dropdown
+    id: file
+    attributes:
+      label: File
+      options:
+        - uat
+        - adjacency
+        - population
+        - border_status
+        - seats
+        - travel_times_cluj_sample
+        - adjacency_changes or uat_changes
+        - the app
+        - the API (api/v1)
+        - other
+    validations:
+      required: true
+  - type: input
+    id: column
+    attributes:
+      label: Column
+      placeholder: "border_km"
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the file says
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Your source
+      description: An official document, an ANCPI or INS page, or a link to the OpenStreetMap object.
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition
+      value: "2026-07-09"

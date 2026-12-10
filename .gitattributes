@@ -1,0 +1,14 @@
+# Data and reference files are kept byte for byte: metadata.json and pipeline/sources.json hold their SHA-256.
+data/** -text
+app/data/** -text
+pipeline/reference/** -text
+metadata.json -text
+*.parquet binary
+*.geoparquet binary
+*.ico binary
+*.sh text eol=lf
+
+# Language statistics count the code, not the data or the vendored libraries.
+data/** linguist-generated
+app/data/** linguist-generated
+app/vendor/** linguist-vendored

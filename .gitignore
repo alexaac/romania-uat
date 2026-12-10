@@ -1,0 +1,12 @@
+# pipeline: sources, intermediate files and build output are not versioned
+pipeline/raw/
+pipeline/work/
+pipeline/build/
+pipeline/.venv/
+__pycache__/
+*.pyc
+# example output
+examples/*_joined.csv
+# app tooling (optional, only for tests)
+node_modules/
+.DS_Store

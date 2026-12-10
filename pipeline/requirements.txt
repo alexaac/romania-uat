@@ -1,0 +1,9 @@
+geopandas==1.2.0
+libpysal==4.15.0
+pyogrio==0.13.0
+shapely==2.2.0
+pandas==3.0.6
+scipy==1.18.1
+osmium==4.3.1
+requests==2.34.2
+pyarrow==26.0.1

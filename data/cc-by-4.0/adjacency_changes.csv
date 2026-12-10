@@ -1,0 +1,89 @@
+siruta_a,siruta_b,name_a,name_b,county_a,county_b,change,uat_geometry_changed,contact_prev,contact_new,border_km_prev,border_km_new,d_km,via_exclave_prev,via_exclave_new,edition_prev,edition_new
+1696,88261,Cugir,Beriu,Alba,Hunedoara,border_km schimbat > 50 m,0,line,line,14.803,14.977,0.174,0,0,2025-03-24,2026-07-09
+5700,7384,Mihalț,Sântimbru,Alba,Alba,border_km schimbat > 50 m,1,line,line,11.66,11.441,-0.219,0,0,2025-03-24,2026-07-09
+5700,8096,Mihalț,Teiuș,Alba,Alba,border_km schimbat > 50 m,1,line,line,13.95,14.166,0.216,0,0,2025-03-24,2026-07-09
+7384,8096,Sântimbru,Teiuș,Alba,Alba,border_km schimbat > 50 m,1,line,line,0.13,1.851,1.721,0,0,2025-03-24,2026-07-09
+9459,12812,Chișineu-Criș,Zărand,Arad,Arad,border_km schimbat > 50 m,1,line,line,14.697,15.138,0.441,1,1,2025-03-24,2026-07-09
+10827,11584,Felnac,Pecica,Arad,Arad,border_km schimbat > 50 m,0,line,line,8.063,8.18,0.117,0,0,2025-03-24,2026-07-09
+11584,12938,Pecica,Zădăreni,Arad,Arad,border_km schimbat > 50 m,0,line,line,0.583,0.755,0.172,0,0,2025-03-24,2026-07-09
+20563,20607,Onești,Gura Văii,Bacău,Bacău,border_km schimbat > 50 m,1,line,line,10.637,10.705,0.068,0,0,2025-03-24,2026-07-09
+21098,24338,Ardeoani,Pârjol,Bacău,Bacău,border_km schimbat > 50 m,0,line,line,6.664,6.715,0.051,0,0,2025-03-24,2026-07-09
+33275,33765,Galații Bistriței,Mărișelu,Bistrița-Năsăud,Bistrița-Năsăud,border_km schimbat > 50 m,1,line,line,17.66,13.497,-4.163,0,0,2025-03-24,2026-07-09
+36532,38321,Concești,Mileanca,Botoșani,Botoșani,border_km schimbat > 50 m,0,line,line,0.927,0.978,0.051,0,0,2025-03-24,2026-07-09
+42682,42708,Brăila,Chiscani,Brăila,Brăila,border_km schimbat > 50 m,0,line,line,5.917,6.077,0.16,0,0,2025-03-24,2026-07-09
+42708,43493,Chiscani,Mărașu,Brăila,Brăila,border_km schimbat > 50 m,0,line,line,12.256,12.585,0.329,1,1,2025-03-24,2026-07-09
+43313,44300,Gropeni,Tufești,Brăila,Brăila,border_km schimbat > 50 m,0,line,line,9.358,9.815,0.457,0,0,2025-03-24,2026-07-09
+44060,44300,Stăncuța,Tufești,Brăila,Brăila,border_km schimbat > 50 m,0,line,line,14.819,15.545,0.726,0,0,2025-03-24,2026-07-09
+50790,52758,Reșița,Ezeriș,Caraș-Severin,Caraș-Severin,border_km schimbat > 50 m,1,line,line,11.635,11.826,0.191,0,0,2025-03-24,2026-07-09
+52570,53103,Dalboșeț,Lăpușnicu Mare,Caraș-Severin,Caraș-Severin,border_km schimbat > 50 m,1,line,line,15.242,15.383,0.141,0,0,2025-03-24,2026-07-09
+61167,61210,Cerchezu,Chirnogeni,Constanța,Constanța,border_km schimbat > 50 m,1,line,line,4.716,2.597,-2.119,0,0,2025-03-24,2026-07-09
+61167,62397,Cerchezu,Negru Vodă,Constanța,Constanța,border_km schimbat > 50 m,1,line,line,10.804,11.751,0.947,0,0,2025-03-24,2026-07-09
+61167,63161,Cerchezu,Dumbrăveni,Constanța,Constanța,border_km schimbat > 50 m,1,line,line,1.294,1.493,0.199,0,0,2025-03-24,2026-07-09
+61210,62397,Chirnogeni,Negru Vodă,Constanța,Constanța,border_km schimbat > 50 m,1,line,line,12.136,14.255,2.119,0,0,2025-03-24,2026-07-09
+63580,64265,Întorsura Buzăului,Dobârlău,Covasna,Covasna,border_km schimbat > 50 m,0,line,line,6.468,7.103,0.635,0,0,2025-03-24,2026-07-09
+63802,64906,Bățani,Valea Crișului,Covasna,Covasna,border_km schimbat > 50 m,0,line,line,1.189,1.24,0.051,0,0,2025-03-24,2026-07-09
+74956,79932,Tălpaș,Crușeț,Dolj,Gorj,border_km schimbat > 50 m,0,line,line,7.883,7.94,0.057,0,0,2025-03-24,2026-07-09
+75098,75114,Galați,Șendreni,Galați,Galați,border_km schimbat > 50 m,1,line,line,9.431,9.491,0.06,0,0,2025-03-24,2026-07-09
+75098,75150,Galați,Vânători,Galați,Galați,border_km schimbat > 50 m,1,line,line,19.499,19.305,-0.194,0,0,2025-03-24,2026-07-09
+75114,77224,Șendreni,Smârdan,Galați,Galați,border_km schimbat > 50 m,1,line,line,9.589,9.529,-0.06,0,0,2025-03-24,2026-07-09
+76139,76317,Cuca,Frumușița,Galați,Galați,border_km schimbat > 50 m,0,line,line,1.562,1.781,0.219,0,0,2025-03-24,2026-07-09
+77028,175260,Priponești,Boghești,Galați,Vrancea,border_km schimbat > 50 m,0,line,line,8.598,8.649,0.051,0,0,2025-03-24,2026-07-09
+83981,85840,Ciucsângeorgiu,Sânsimion,Harghita,Harghita,border_km schimbat > 50 m,1,line,line,2.716,2.014,-0.702,0,0,2025-03-24,2026-07-09
+86990,87219,Petroșani,Aninoasa,Hunedoara,Hunedoara,border_km schimbat > 50 m,1,line,line,15.66,17.413,1.753,0,0,2025-03-24,2026-07-09
+87362,88868,Crișcior,Bucureșci,Hunedoara,Hunedoara,border_km schimbat > 50 m,1,line,line,10.562,11.007,0.445,0,0,2025-03-24,2026-07-09
+89561,91688,Geoagiu,Turdaș,Hunedoara,Hunedoara,border_km schimbat > 50 m,0,line,line,1.121,1.209,0.088,0,0,2025-03-24,2026-07-09
+93209,179971,Cocora,Colelia,Ialomița,Ialomița,border_km schimbat > 50 m,0,line,line,10.665,10.724,0.059,0,0,2025-03-24,2026-07-09
+93771,94731,Independența,Vâlcelele,Călărași,Călărași,border_km schimbat > 50 m,1,line,line,13.095,12.385,-0.71,0,0,2025-03-24,2026-07-09
+101298,101742,Brănești,Cernica,Ilfov,Ilfov,via_exclave 1 -> 0,1,line,line,2.467,2.467,0.0,1,0,2025-03-24,2026-07-09
+101742,103014,Cernica,Fundeni,Ilfov,Călărași,border_km schimbat > 50 m,1,line,line,21.933,12.426,-9.507,0,0,2025-03-24,2026-07-09
+101742,179169,Cernica,București Sectorul 3,Ilfov,București,via_exclave 1 -> 0,1,line,line,3.045,3.045,0.0,1,0,2025-03-24,2026-07-09
+101742,179347,Cernica,Glina,Ilfov,Ilfov,border_km schimbat > 50 m,1,line,line,14.038,14.838,0.8,0,0,2025-03-24,2026-07-09
+101742,179515,Cernica,Pantelimon,Ilfov,Ilfov,border_km schimbat > 50 m; via_exclave 1 -> 0,1,line,line,18.495,21.519,3.024,1,0,2025-03-24,2026-07-09
+101804,103470,Chirnogi,Greaca,Călărași,Giurgiu,border_km schimbat > 50 m,1,line,line,2.138,4.895,2.757,0,0,2025-03-24,2026-07-09
+101804,104680,Chirnogi,Prundu,Călărași,Giurgiu,border_km schimbat > 50 m,1,line,line,7.486,4.729,-2.757,0,0,2025-03-24,2026-07-09
+102909,104519,Frătești,Oinacu,Giurgiu,Giurgiu,border_km schimbat > 50 m,1,line,line,7.318,6.655,-0.663,0,0,2025-03-24,2026-07-09
+103014,179347,Fundeni,Glina,Călărași,Ilfov,pereche disparuta,1,line,,0.796,,-0.796,0,,2025-03-24,2026-07-09
+103014,179515,Fundeni,Pantelimon,Călărași,Ilfov,pereche disparuta,1,line,,3.025,,-3.025,0,,2025-03-24,2026-07-09
+103470,104680,Greaca,Prundu,Giurgiu,Giurgiu,border_km schimbat > 50 m,1,line,line,9.54,11.545,2.005,0,0,2025-03-24,2026-07-09
+106318,106461,Baia Mare,Tăuții-Măgherăuș,Maramureș,Maramureș,border_km schimbat > 50 m,0,line,line,26.564,26.619,0.055,0,0,2025-03-24,2026-07-09
+106817,108222,Târgu Lăpuș,Lăpuș,Maramureș,Maramureș,border_km schimbat > 50 m,0,line,line,4.35,4.485,0.135,0,0,2025-03-24,2026-07-09
+108268,108918,Mireșu Mare,Sălsig,Maramureș,Maramureș,border_km schimbat > 50 m,0,line,line,9.76,9.814,0.054,0,0,2025-03-24,2026-07-09
+108268,109176,Mireșu Mare,Șomcuta Mare,Maramureș,Maramureș,border_km schimbat > 50 m,1,line,line,10.862,11.362,0.5,0,0,2025-03-24,2026-07-09
+108268,109354,Mireșu Mare,Valea Chioarului,Maramureș,Maramureș,border_km schimbat > 50 m,1,line,line,9.826,9.327,-0.499,0,0,2025-03-24,2026-07-09
+108268,179855,Mireșu Mare,Gârdani,Maramureș,Maramureș,border_km schimbat > 50 m,0,line,line,5.669,5.728,0.059,0,0,2025-03-24,2026-07-09
+109176,109354,Șomcuta Mare,Valea Chioarului,Maramureș,Maramureș,border_km schimbat > 50 m,1,line,line,14.353,14.027,-0.326,0,0,2025-03-24,2026-07-09
+111480,112548,Devesel,Jiana,Mehedinți,Mehedinți,border_km schimbat > 50 m,1,line,line,11.962,12.568,0.606,0,0,2025-03-24,2026-07-09
+111480,113894,Devesel,Vânjuleț,Mehedinți,Mehedinți,border_km schimbat > 50 m,1,line,line,6.63,6.055,-0.575,0,0,2025-03-24,2026-07-09
+112548,113894,Jiana,Vânjuleț,Mehedinți,Mehedinți,border_km schimbat > 50 m,1,line,line,10.003,15.129,5.126,0,0,2025-03-24,2026-07-09
+120888,124206,Cordun,Săbăoani,Neamț,Neamț,border_km schimbat > 50 m,0,line,line,13.107,13.209,0.102,0,0,2025-03-24,2026-07-09
+125999,128052,Brebeni,Perieți,Olt,Olt,border_km schimbat > 50 m,0,line,line,6.103,6.186,0.083,0,0,2025-03-24,2026-07-09
+131103,135654,Breaza,Talea,Prahova,Prahova,border_km schimbat > 50 m,0,line,line,3.133,3.231,0.098,0,0,2025-03-24,2026-07-09
+131899,135654,Adunați,Talea,Prahova,Prahova,border_km schimbat > 50 m,0,line,line,5.564,5.624,0.06,0,0,2025-03-24,2026-07-09
+132315,134050,Bănești,Măgureni,Prahova,Prahova,border_km schimbat > 50 m,0,line,line,6.431,6.683,0.252,0,0,2025-03-24,2026-07-09
+146628,150196,Rădăuți,Satu Mare,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,6.674,6.892,0.218,0,0,2025-03-24,2026-07-09
+146655,148293,Siret,Dornești,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,1.475,1.874,0.399,0,0,2025-03-24,2026-07-09
+146655,148916,Siret,Grămești,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,5.795,5.942,0.147,0,0,2025-03-24,2026-07-09
+146744,149138,Vatra Dornei,Iacobeni,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,10.833,10.913,0.08,0,0,2025-03-24,2026-07-09
+146931,150196,Milișăuți,Satu Mare,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,7.73,7.885,0.155,0,0,2025-03-24,2026-07-09
+147134,149049,Bosanci,Horodniceni,Suceava,Suceava,contact point -> line; border_km schimbat > 50 m,0,point,line,0.0,0.052,0.052,0,0,2025-03-24,2026-07-09
+147786,148328,Cornu Luncii,Drăgoiești,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,5.343,5.469,0.126,0,0,2025-03-24,2026-07-09
+147786,150114,Cornu Luncii,Râșca,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,6.74,6.804,0.064,0,0,2025-03-24,2026-07-09
+150043,150294,Putna,Straja,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,11.612,11.845,0.233,0,0,2025-03-24,2026-07-09
+150294,151095,Straja,Vicovu de Sus,Suceava,Suceava,border_km schimbat > 50 m,0,line,line,3.076,3.2,0.124,0,0,2025-03-24,2026-07-09
+152038,152902,Băbăița,Drăgănești-Vlașca,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,1.591,3.217,1.626,0,0,2025-03-24,2026-07-09
+152172,152270,Botoroaga,Bujoreni,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,6.34,6.42,0.08,0,0,2025-03-24,2026-07-09
+152172,153240,Botoroaga,Măgura,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,2.572,2.714,0.142,1,1,2025-03-24,2026-07-09
+152172,153384,Botoroaga,Moșteni,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,13.181,13.261,0.08,0,0,2025-03-24,2026-07-09
+152234,152314,Bragadiru,Bujoru,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,22.402,22.46,0.058,0,0,2025-03-24,2026-07-09
+152332,153605,Buzescu,Plosca,Teleorman,Teleorman,contact point -> line; border_km schimbat > 50 m,0,point,line,0.0,3.187,3.187,0,0,2025-03-24,2026-07-09
+152582,155136,Cosmești,Purani,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,1.083,1.296,0.213,0,0,2025-03-24,2026-07-09
+152902,153240,Drăgănești-Vlașca,Măgura,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,5.276,5.484,0.208,0,0,2025-03-24,2026-07-09
+153384,155127,Moșteni,Frăsinet,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,6.342,6.441,0.099,0,0,2025-03-24,2026-07-09
+153696,154308,Poeni,Sârbeni,Teleorman,Teleorman,border_km schimbat > 50 m,0,line,line,4.648,4.707,0.059,0,0,2025-03-24,2026-07-09
+155243,155261,Timișoara,Dumbrăvița,Timiș,Timiș,border_km schimbat > 50 m,0,line,line,13.797,14.17,0.373,0,0,2025-03-24,2026-07-09
+159437,159446,Parța,Pădureni,Timiș,Timiș,border_km schimbat > 50 m,0,line,line,6.81,7.709,0.899,0,0,2025-03-24,2026-07-09
+161945,164687,Vaslui,Lipovăț,Vaslui,Vaslui,border_km schimbat > 50 m,1,line,line,3.743,3.373,-0.37,0,0,2025-03-24,2026-07-09
+162194,162693,Banca,Bogdănești,Vaslui,Vaslui,border_km schimbat > 50 m,1,line,line,14.132,13.838,-0.294,0,0,2025-03-24,2026-07-09
+162327,162791,Băcani,Bogdănița,Vaslui,Vaslui,border_km schimbat > 50 m,1,line,line,3.538,3.436,-0.102,0,0,2025-03-24,2026-07-09
+169039,169182,Cernișoara,Copăceni,Vâlcea,Vâlcea,border_km schimbat > 50 m,0,line,line,15.418,15.47,0.052,0,0,2025-03-24,2026-07-09
+169681,172698,Fârtățești,Roșiile,Vâlcea,Vâlcea,border_km schimbat > 50 m,1,line,line,3.355,3.214,-0.141,0,0,2025-03-24,2026-07-09

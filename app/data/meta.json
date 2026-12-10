@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-07",
+  "uat_polygons": 3186,
+  "siruta_rows": 16978,
+  "tolerance_m": 150,
+  "decimals": 4,
+  "bytes": {
+    "siruta.json": 1376031,
+    "uat_geo.json": 4913685
+  },
+  "sources": {
+    "uat_geo": "ANCPI administrative units, edition 2026-07-09 (CC BY 4.0), simplified with shapely.coverage_simplify at 150 m",
+    "siruta": "INS SIRUTA S1 2026 (CC BY 4.0), names normalized (comma below, NFC, single spaces)"
+  }
+}

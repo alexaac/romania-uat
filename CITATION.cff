@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and keep the attribution of the original sources (see docs/SOURCES-AND-LICENSES.md)."
+type: dataset
+title: "romania-uat: Romanian administrative units (UAT) keyed on SIRUTA, with adjacency, border status, seats and sample travel times"
+version: "2026-07-09"
+date-released: "2026-12-10"
+authors:
+  - family-names: Alexa
+    given-names: Cristina
+    affiliation: MapTheClouds
+    website: "https://maptheclouds.com"
+repository-code: "https://github.com/alexaac/romania-uat"
+url: "https://maptheclouds.com"
+license:
+  - CC-BY-4.0
+  - CC-BY-SA-4.0
+  - ODbL-1.0
+  - Apache-2.0
+keywords:
+  - Romania
+  - SIRUTA
+  - UAT
+  - LAU
+  - administrative boundaries
+  - adjacency
+  - population
+  - degree of urbanisation
+  - functional urban areas
+  - spatial weights
+  - open data
+abstract: >-
+  Tables for the 3,186 Romanian administrative-territorial units (UAT), keyed on the SIRUTA code: unit attributes,
+  the adjacency graph (Rook and Queen, shared border length measured in EPSG:3844, exclave pairs), the legal status
+  of each border, the seat of every unit as an OpenStreetMap point, and sample free-flow travel times for Cluj
+  County, the population by domicile on 1 January 2026 for every unit, the six Bucharest sectors included, and
+  the Eurostat degree of urbanisation and functional urban area of each unit (2024).
+  Derived from ANCPI UAT boundaries (edition 2026-07-09), INS SIRUTA (S1 2026), INS population tables (TEMPO POP107D
+  and the INS DRSMB population of the Bucharest sectors), Eurostat (LAU 2024), geo-spatial.org and OpenStreetMap, with a reproducible
+  pipeline and a QA report.

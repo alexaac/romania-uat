@@ -1,0 +1,71 @@
+# Publishes the static explorer (app/), the data files (data/, metadata.json) and the static JSON API (api/v1/) on GitHub Pages.
+# Enable it once in the repository: Settings > Pages > Source: GitHub Actions.
+# The site layout keeps the relative links of the app working: /app/ reads ../data/ and ../metadata.json.
+# Actions are pinned to a full commit SHA (the version is in the comment); Dependabot proposes updates.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "data/**", "metadata.json", "pipeline/scripts/09_api.py", "pipeline/scripts/verify_checksums.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check files against metadata.json
+        run: python3 pipeline/scripts/verify_checksums.py
+      - name: Check app data
+        run: python3 app/tests/check_data.py
+      - name: Check the SIRUTA normalizer
+        run: node app/tests/normalize.mjs
+      - name: Check the shared borders of the home map
+        run: python3 app/tests/check_ring.py
+      - name: Check the steps of the home map
+        run: node app/tests/ring.test.mjs
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r app _site/app
+          rm -rf _site/app/scripts _site/app/tests
+          cp -r data _site/data
+          if [ -f metadata.json ]; then cp metadata.json _site/; fi
+          python3 pipeline/scripts/09_api.py --data-dir data --out _site/api/v1
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><title>Romania's 3,186 administrative units</title>
+          <meta http-equiv="refresh" content="0; url=app/"></head>
+          <body><p><a href="app/">Open the Romania UAT data explorer</a></p></body></html>
+          HTML
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

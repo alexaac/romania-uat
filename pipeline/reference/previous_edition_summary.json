@@ -1,0 +1,10 @@
+{
+  "edition": "2025-03-24",
+  "note": "Summary of the full 2025-03-24 outputs (not republished in full). Used by the QA step when the previous edition files are not available locally.",
+  "rook_pairs": 9293,
+  "queen_pairs": 9364,
+  "point_only": 71,
+  "via_exclave": 48,
+  "n_uat": 3186,
+  "area_scale_factor_to_next": 0.99999245
+}

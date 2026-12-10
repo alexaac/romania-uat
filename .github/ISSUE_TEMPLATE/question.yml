@@ -1,0 +1,17 @@
+name: Question
+description: A question about the data, the licenses or how to use the files
+title: "Question: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: If it is about specific units, please include their SIRUTA codes.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you are working on (optional)
+      description: It helps me answer in the right terms, for example a population study or an election map.

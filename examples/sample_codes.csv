@@ -1,0 +1,10 @@
+code,label
+54975,plain code
+054975,leading zero
+54975.0,read as a number by a spreadsheet
+1.79132E+05,scientific notation
+179132,Bucharest as one unit
+179141,Bucharest Sector 1
+54984,a locality code (not a UAT)
+61069,Băneasa (Constanța)
+63171,a typo found in 2019 election files

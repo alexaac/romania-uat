@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romania's 3,186 administrative units</title>
+  <meta name="description" content="Look up any Romanian administrative unit by its SIRUTA code, see its neighbors and population, and match your own table to it. Open tables for the 3,186 UATs.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "romania-uat: Romanian administrative units (UAT) keyed on SIRUTA",
+    "alternateName": "Romania UAT adjacency graph and population, edition 2026-07-09",
+    "description": "Open tables for the 3,186 Romanian administrative-territorial units (UAT: communes, towns, municipalities and the six sectors of Bucharest), keyed on the official SIRUTA code: unit attributes, the adjacency graph (Rook and Queen, shared border length measured in EPSG:3844, exclave pairs), the official status of each border, the seat of every unit as an OpenStreetMap point, sample free-flow travel times for Cluj County, the changes between the 2025-03-24 and 2026-07-09 ANCPI boundaries, and the official population by domicile on 1 January 2026 for every unit. Built from ANCPI, INS and OpenStreetMap with a reproducible pipeline and SHA-256 checksums.",
+    "url": "https://alexaac.github.io/romania-uat/",
+    "sameAs": "https://github.com/alexaac/romania-uat",
+    "version": "2026-07-09",
+    "datePublished": "2026-12-10",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "keywords": ["Romania", "SIRUTA", "UAT", "LAU", "administrative boundaries", "adjacency", "spatial weights", "population", "open data"],
+    "license": [
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://opendatacommons.org/licenses/odbl/1-0/"
+    ],
+    "creator": {
+      "@type": "Person",
+      "name": "Cristina Alexa",
+      "url": "https://maptheclouds.com",
+      "affiliation": { "@type": "Organization", "name": "MapTheClouds", "url": "https://maptheclouds.com" }
+    },
+    "isBasedOn": [
+      "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+      "https://data.gov.ro/dataset/siruta_s1-2026",
+      "https://www.openstreetmap.org/copyright"
+    ],
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Romania",
+      "geo": { "@type": "GeoShape", "box": "43.6 20.2 48.3 29.8" }
+    },
+    "temporalCoverage": "2026-01-01/2026-07-09",
+    "variableMeasured": ["SIRUTA code", "shared border length (km)", "contact type (line or point)", "border status", "population by domicile on 1 January 2026", "free-flow travel time (minutes)"],
+    "distribution": [
+      { "@type": "DataDownload", "name": "uat.csv", "encodingFormat": "text/csv", "contentUrl": "https://alexaac.github.io/romania-uat/data/cc-by-4.0/uat.csv", "license": "https://creativecommons.org/licenses/by/4.0/" },
+      { "@type": "DataDownload", "name": "adjacency.csv", "encodingFormat": "text/csv", "contentUrl": "https://alexaac.github.io/romania-uat/data/cc-by-4.0/adjacency.csv", "license": "https://creativecommons.org/licenses/by/4.0/" },
+      { "@type": "DataDownload", "name": "population.csv", "encodingFormat": "text/csv", "contentUrl": "https://alexaac.github.io/romania-uat/data/cc-by-4.0/population.csv", "license": "https://creativecommons.org/licenses/by/4.0/" },
+      { "@type": "DataDownload", "name": "adjacency.parquet", "encodingFormat": "application/vnd.apache.parquet", "contentUrl": "https://alexaac.github.io/romania-uat/data/cc-by-4.0/adjacency.parquet", "license": "https://creativecommons.org/licenses/by/4.0/" },
+      { "@type": "DataDownload", "name": "border_status.csv", "encodingFormat": "text/csv", "contentUrl": "https://alexaac.github.io/romania-uat/data/cc-by-sa-4.0/border_status.csv", "license": "https://creativecommons.org/licenses/by-sa/4.0/" },
+      { "@type": "DataDownload", "name": "seats.csv", "encodingFormat": "text/csv", "contentUrl": "https://alexaac.github.io/romania-uat/data/odbl-1.0/seats.csv", "license": "https://opendatacommons.org/licenses/odbl/1-0/" },
+      { "@type": "DataDownload", "name": "metadata.json", "encodingFormat": "application/json", "contentUrl": "https://alexaac.github.io/romania-uat/metadata.json" }
+    ]
+  }
+  </script>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="vendor/maplibre-gl-5.24.1/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/d3-7.9.0/d3.min.js"></script>
+  <script src="vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to content</a>
+  <header class="site">
+    <div class="inner">
+      <div class="brand">
+        <a href="#/" class="home-link" id="home-link">
+          <picture>
+            <source srcset="assets/maptheclouds-logo-light-text.svg" media="(prefers-color-scheme: dark)">
+            <img src="assets/maptheclouds-logo-dark-text.svg" alt="MapTheClouds" width="170" height="57">
+          </picture>
+        </a>
+        <div>
+          <p class="brand-name" aria-hidden="true">MapTheClouds</p>
+          <p class="site-title" id="site-title">Romania's 3,186 administrative units</p>
+          <p class="tagline" id="tagline"></p>
+        </div>
+      </div>
+      <button type="button" id="lang" class="lang"></button>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Main">
+    <div class="inner">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-list" hidden></button>
+      <ul id="nav-list"></ul>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1"><p><span lang="en">Loading...</span> / <span lang="ro">Se încarcă...</span></p></main>
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <footer class="site">
+    <p id="footer-by"></p>
+    <p id="footer-edition"></p>
+    <p id="footer-code"></p>
+    <p id="footer-report"></p>
+  </footer>
+  <noscript>
+    <p lang="en">This explorer needs JavaScript. All data is also available as CSV and Parquet files in the repository data folder.</p>
+    <p lang="ro">Aplicația are nevoie de JavaScript. Toate datele sunt disponibile și ca fișiere CSV și Parquet în folderul data al repository-ului.</p>
+  </noscript>
+</body>
+</html>

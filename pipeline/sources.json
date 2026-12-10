@@ -1,0 +1,195 @@
+{
+  "ancpi_uat": {
+    "id": "ancpi_uat",
+    "version": "2026-07-09",
+    "filetype": "geojson",
+    "url": "https://services-eu1.arcgis.com/tt6hwS9xmcvnRjQC/arcgis/rest/services/AUAdministrativeUnitRomania/FeatureServer/1/query",
+    "query": "where=1=1&outFields=*&outSR=3844&orderByFields=OBJECTID&resultOffset=<0|2000>&resultRecordCount=2000&f=geojson",
+    "page": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+    "item": "https://www.arcgis.com/sharing/rest/content/items/34caa6c03a5442908871e35a977d643d?f=json",
+    "publisher": "ANCPI",
+    "licence": "CC BY 4.0 (as stated on data.gov.ro and on the ArcGIS item, checked 2026-12-07)",
+    "crs": "native EPSG:3844 (outSR=3844, no reprojection)",
+    "note": "UAT boundaries (INSPIRE AU, AdministrativeUnit at UAT level), service AUAdministrativeUnitRomania, beginLifespanVersion 2026-07-09, item modified 2026-11-18",
+    "item_modified": "2026-11-18T13:30:22+00:00",
+    "downloaded": "2026-12-07",
+    "n_features": 3186,
+    "begin_lifespan_version": "2026-07-09",
+    "files": {
+      "ancpi_uat_2026-07-09_p0.geojson": {
+        "bytes": 98100619,
+        "sha256": "8405e7e74a790a5d432419db97457812fb96e83d83291111b84f963ed6fd88d5",
+        "real_type": "geojson"
+      },
+      "ancpi_uat_2026-07-09_p1.geojson": {
+        "bytes": 55569611,
+        "sha256": "ec3062372d6adb039d0dfa0c2a5056e393b5014acd3f6a53237e4cfdd803d106",
+        "real_type": "geojson"
+      }
+    }
+  },
+  "siruta": {
+    "id": "siruta",
+    "url": "https://data.gov.ro/dataset/721c9059-5f87-4c79-9854-a1d5c18f58d5/resource/dac903f0-32b5-489a-89e7-2c80d96cf68d/download/siruta_s1_2026.csv",
+    "page": "https://data.gov.ro/dataset/siruta_s1-2026",
+    "publisher": "INS",
+    "licence": "CC BY 4.0",
+    "note": "SIRUTA classification, first half of 2026",
+    "downloaded": "2026-10-15",
+    "version": "S1 2026",
+    "filetype": "csv",
+    "files": {
+      "siruta_s1_2026.csv": {
+        "bytes": 892897,
+        "sha256": "f443e49af2f9c9dce8ea515ae53090a18fb476547466b6cd804051424eaf72c6",
+        "real_type": "csv"
+      }
+    }
+  },
+  "gso_lau_line": {
+    "id": "gso_lau_line",
+    "url": "https://services.geo-spatial.org/data/administrative_boundaries/lau/ro_admin_lau_line.gpkg",
+    "page": "https://geo-spatial.org/ghiduri/procesari-etl/administrative-boundaries/ro-admin-lau-line",
+    "publisher": "geo-spatial.org (from the ANCPI 2025-03-24 topology)",
+    "licence": "no licence stated on the dataset; geo-spatial.org site footer: CC BY-SA 4.0, so treated as CC BY-SA 4.0",
+    "note": "UAT boundary segments with leftId / rightId / legalStat; reflects ANCPI 2025-03-24, not 2026-07-09",
+    "downloaded": "2026-10-15",
+    "last_modified": "Mon, 18 Aug 2025 09:34:41 GMT",
+    "remote_bytes": 43937792,
+    "filetype": "sqlite",
+    "files": {
+      "ro_admin_lau_line.gpkg": {
+        "bytes": 43937792,
+        "sha256": "d8b1d06d6fcaf3be8eb960cceabfba381cb8cc9429cf21eff6ac06456caa3755",
+        "real_type": "sqlite"
+      }
+    }
+  },
+  "gso_localitati": {
+    "id": "gso_localitati",
+    "url": "https://geo-spatial.org/vechi/file_download/29542",
+    "page": "https://geo-spatial.org/vechi/download/romania-seturi-vectoriale",
+    "publisher": "geo-spatial.org (geometry) + INS SIRUTA (attributes)",
+    "licence": "no licence stated on the dataset; geo-spatial.org site footer: CC BY-SA 4.0, so treated as CC BY-SA 4.0 (older site: CC BY-SA 3.0)",
+    "note": "13,750 locality points, state as of 2020-12-31, with a ghost field",
+    "downloaded": "2026-10-15",
+    "filetype": "sqlite",
+    "files": {
+      "ro_localitati_punct.gpkg": {
+        "bytes": 2408448,
+        "sha256": "3a6017e6579344eba094ffdd416b3a4a125d2560613bafe92cc72da5bf252e7f",
+        "real_type": "sqlite"
+      }
+    }
+  },
+  "osm": {
+    "id": "osm",
+    "url": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+    "page": "https://download.geofabrik.de/europe/romania.html",
+    "publisher": "OpenStreetMap contributors (Geofabrik extract)",
+    "licence": "ODbL 1.0",
+    "note": "National extract; used for place nodes with siruta:code, town halls and the road network",
+    "obtained_from": "local copy of the same Geofabrik extract (romania-latest.osm.pbf)",
+    "downloaded": "2026-10-15",
+    "filetype": "osm_pbf",
+    "files": {
+      "romania-latest.osm.pbf": {
+        "bytes": 329923584,
+        "sha256": "9f0b1b62f00495380016bbcb89c2d0b7943f621a199a34f0182b5dae48974f2e",
+        "real_type": "osm_pbf"
+      }
+    }
+  },
+  "ancpi_uat_2025": {
+    "id": "ancpi_uat_2025",
+    "filetype": "zip",
+    "version": "2025-03-24",
+    "url": "https://open-data-ancpi.hub.arcgis.com/api/download/v1/items/466b7199c19f4904831e14bc7f407af9/shapefile?layers=1",
+    "publisher": "ANCPI",
+    "licence": "CC BY 4.0",
+    "note": "Previous edition (Hub shapefile, EPSG:4326). On 2026-12-07 the download answered 403 and the old FeatureServer required a token; a local copy from 2026-10-15 is used only for the 2025 -> 2026 diff.",
+    "downloaded": "2026-10-15",
+    "files": {
+      "ancpi_uat.zip": {
+        "bytes": 55193071,
+        "sha256": "4fe4be27ba06372932fade074b29ece1605d9a5539d401482ca033a2e3c7f216",
+        "real_type": "zip"
+      }
+    }
+  },
+  "tempo_pop107d": {
+    "id": "tempo_pop107d",
+    "version": "POP107D, 1 January 2026",
+    "filetype": "json",
+    "url": "http://statistici.insse.ro:8077/tempo-ins/matrix/dataSet/POP107D",
+    "query": "POST, one request per county: age Total, sex Total, all localities of the county, Anul 2026, Numar persoane; plus one request for the national TOTAL",
+    "metadata_url": "http://statistici.insse.ro:8077/tempo-ins/matrix/POP107D",
+    "page": "https://data.gov.ro/dataset/baza-de-date-statistice-tempo",
+    "publisher": "INS (Institutul National de Statistica), TEMPO-Online",
+    "licence": "CC BY 4.0 (data.gov.ro dataset 'Baza de date statistice TEMPO', published by INS: license_id CC-BY-4.0, schema:license https://creativecommons.org/licenses/by/4.0/, checked 2026-12-07)",
+    "definition": "Populatia dupa domiciliu la data de 1 ianuarie a anului de referinta reprezinta numarul persoanelor cu cetatenie romana si domiciliu pe teritoriul Romaniei, delimitat dupa criterii administrativ-teritoriale.",
+    "note": "POPULATIA DUPA DOMICILIU la 1 ianuarie pe grupe de varsta si varste, sexe, judete si localitati; TEMPO last update 02-10-2026",
+    "tempo_last_update": "02-10-2026",
+    "downloaded": "2026-12-07",
+    "files": {
+      "tempo_pop107d_meta.json": {
+        "bytes": 258941,
+        "sha256": "77b24054ade60fc871c995d64300ae8b05fe068038cc4953c1d47f444b1be0af",
+        "real_type": "json"
+      },
+      "tempo_pop107d_2026.json": {
+        "bytes": 184715,
+        "sha256": "65437e1f03ba23989945e99838e9213bca35177575fd0690b41b00d37128f990",
+        "real_type": "json"
+      }
+    }
+  },
+  "ins_bucharest_sectors_2026": {
+    "id": "ins_bucharest_sectors_2026",
+    "version": "1 January 2026, final data (date definitive)",
+    "filetype": "csv",
+    "url": "https://www.bucuresti.insse.ro/",
+    "page": "https://www.bucuresti.insse.ro/ (home page, box 'Populatia - ian. 2026')",
+    "folder": "pipeline/reference",
+    "title": "Populatia dupa domiciliu la 1 ianuarie 2026 pe grupe de varsta si sexe la nivelul Municipiului Bucuresti si a sectoarelor administrative - date definitive",
+    "publisher": "INS (Institutul National de Statistica), Directia Regionala de Statistica a Municipiului Bucuresti (DRSMB, Bucharest Regional Statistics Office)",
+    "obtained": "table provided on request on 2026-12-08 (requested 2026-12-07); DRSMB states that the data are published on www.bucuresti.insse.ro and updated periodically",
+    "licence": "reuse authorized by DRSMB provided the source is clearly and precisely indicated (DRSMB email of 2026-12-08: 'utilizarea datelor statistice este autorizata numai cu indicarea clara si precisa a sursei'); see docs/SOURCES-AND-LICENSES.md",
+    "definition": "population by domicile (same definition as POP107D)",
+    "note": "totals of all ages (total, male, female) for the Municipality and each sector, transcribed from the original .xls into the versioned CSV; the original is not redistributed",
+    "received": "2026-12-08",
+    "original": {
+      "file": "Populatia-dupa-domiciliu la 1 ianuarie 2026_Mun.-Buc.xls",
+      "bytes": 43008,
+      "sha256": "2f34ff890e68e52cbcf6cda261e99f42c3e2514cab96324418281afb9d674758",
+      "real_type": "ole2",
+      "redistributed": false
+    },
+    "files": {
+      "ins_bucharest_sectors_2026-01-01.csv": {
+        "bytes": 303,
+        "sha256": "f3bf99b8ba78606579beb636735e584091982fc045e07625bffc5209301507c0",
+        "real_type": "csv"
+      }
+    }
+  },
+  "eurostat_lau_2024": {
+    "id": "eurostat_lau_2024",
+    "version": "LAU 2024 (NUTS 2024), sheet RO",
+    "filetype": "zip",
+    "url": "https://ec.europa.eu/eurostat/documents/345175/501971/EU-27-LAU-2024-NUTS-2024.xlsx",
+    "page": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+    "publisher": "Eurostat (European Commission)",
+    "licence": "CC BY 4.0 (Eurostat copyright notice, https://ec.europa.eu/eurostat/help/copyright-notice, checked 2026-12-09): reuse authorized provided the source is acknowledged and changes are stated",
+    "attribution": "Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09",
+    "note": "columns used: LAU CODE, LAU NAME NATIONAL (check only), DEGURBA, CITY ID, CITY NAME, FUA ID, FUA_NAME; POPULATION and TOTAL AREA are not used (supplied by the country, not validated by Eurostat)",
+    "downloaded": "2026-12-09",
+    "files": {
+      "EU-27-LAU-2024-NUTS-2024.xlsx": {
+        "bytes": 19424906,
+        "sha256": "893ba7c907c2dc493bb083ab5c8ec92fa0cf4925886564d716bdb5a5b90869d0",
+        "real_type": "zip"
+      }
+    }
+  }
+}
