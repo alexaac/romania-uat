@@ -23,6 +23,9 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
 - Tests: `ring.test.mjs` checks Bucharest as a whole (no sector pair, each neighbor once, the sums, the outline, the
   population, the nine steps in both languages) and runs in the Pages workflow; `map.mjs` and `a11y.mjs` open
   179132 on every step. No data file changed.
+- App, home map: the selected unit is filled without antialiasing, so the edges between the six sectors no longer
+  show as darker lines inside Bucharest as a whole; `map.mjs` checks that nothing is rendered along a border between
+  two sectors.
 
 ## 2026-07-09 (published 2026-12-10)
 

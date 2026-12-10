@@ -147,7 +147,9 @@ export default async function (root, params) {
   map.addImage("fua-hatch", hatch(), { pixelRatio: 2 });
   map.addLayer({ id: "fua-hatch", type: "fill", source: "uat", filter: none, paint: { "fill-pattern": "fua-hatch", "fill-opacity": 0 } });
   map.addLayer({ id: "fua-line", type: "line", source: "ring-lines", filter: ["==", ["get", "kind"], "fua"], layout: round, paint: { "line-color": T("--ring-ink"), "line-width": 1.3, "line-opacity": 0 } });
-  map.addLayer({ id: "city-fill", type: "fill", source: "uat", filter: none, paint: { "fill-color": T("--ring-city"), "fill-opacity": 0 } });
+  // no antialiasing: on a semi-transparent fill it strokes every polygon edge, so the edges between the six sectors of
+  // Bucharest as a whole would show as darker lines; the outline of the selection is drawn by city-line
+  map.addLayer({ id: "city-fill", type: "fill", source: "uat", filter: none, paint: { "fill-color": T("--ring-city"), "fill-opacity": 0, "fill-antialias": false } });
   map.addLayer({ id: "county-line", type: "line", source: "ring-lines", filter: ["==", ["get", "kind"], "county"], layout: round, paint: { "line-color": T("--ring-ink"), "line-width": 2, "line-dasharray": [3, 2], "line-opacity": 0 } });
   map.addLayer({ id: "context-line", type: "line", source: "ring-lines", filter: ["==", ["get", "kind"], "context"], layout: round, paint: { "line-color": T("--ring-ink"), "line-width": 1.4, "line-dasharray": [1, 2] } });
   map.addLayer({ id: "borders-casing", type: "line", source: "ring-borders", layout: round, paint: { "line-color": T("--ring-paper"), "line-width": ["+", 2.5, kmWidth], "line-opacity": fs(1) } });
@@ -571,7 +573,7 @@ export default async function (root, params) {
   }
 
   // for app/tests (map.mjs, perf.mjs): read-only view of the state, and the ring builder for the all-units run
-  window.__uatMap = { map, cities: () => (citiesEl.hidden ? [] : [...shownCities]).map((c) => ({ code: c.code, name: c.name, pop: c.pop, rank: c.rank, at: c.at })), cityMs: () => cityMs,
+  window.__uatMap = { map, geo: new Map([...feat].map(([s, f]) => [s, f.geometry])), cities: () => (citiesEl.hidden ? [] : [...shownCities]).map((c) => ({ code: c.code, name: c.name, pop: c.pop, rank: c.rank, at: c.at })), cityMs: () => cityMs,
     state: () => ({ code: ring?.code ?? null, step: stepIdx, playing, into, whole, n: ring?.n ?? 0, ms: ring?.ms ?? null, worker: workerOk }),
     build: (code) => { const m = describe(code); return local({ cityRings: m.codes.flatMap((c) => ringsOf(feat.get(c).geometry)), neighbors: m.neighbors.map((n) => ({ siruta: n.siruta, km: n.km, rings: ringsOf(feat.get(n.siruta).geometry) })) }); } };
 

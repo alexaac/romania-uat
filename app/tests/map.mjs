@@ -176,6 +176,30 @@ const done = async (p, name) => { check(`${name}: no console error, no failed re
     return { line: JSON.stringify(m.getFilter("uat-line")), city: JSON.stringify(m.getFilter("city-fill")), rows, info: document.querySelector(".ring-alt > p.note").textContent };
   });
   check("Bucharest as a whole: the lines between the sectors are not drawn", ["179141", "179150", "179169", "179178", "179187", "179196"].every((c) => whole.line.includes(c)) && whole.line.startsWith('["!"'), whole.line);
+  // nothing is rendered along a border between two sectors: no feature of any line layer, and the same color on both
+  // sides of it (the pixels are read from the map canvas right after a render)
+  const seam = [];
+  for (const step of [0, 1, 3, 7]) {
+    await p.click(`.ring-dots li:nth-child(${step + 1}) button`);
+    seam.push(await p.evaluate(async (stepNo) => {
+      const m = window.__uatMap.map, g = window.__uatMap.geo, rings = (x) => (x.type === "Polygon" ? x.coordinates : x.coordinates.flat());
+      const A = new Set();
+      for (const r of rings(g.get("179178"))) for (let i = 1; i < r.length; i++) A.add(`${r[i - 1]}|${r[i]}`);
+      let mid = null, best = Infinity;
+      for (const r of rings(g.get("179187"))) for (let i = 1; i < r.length; i++) if (A.has(`${r[i]}|${r[i - 1]}`) || A.has(`${r[i - 1]}|${r[i]}`)) {
+        const c = [(r[i][0] + r[i - 1][0]) / 2, (r[i][1] + r[i - 1][1]) / 2], d = Math.hypot(c[0] - 26.1, c[1] - 44.43);
+        if (d < best) { best = d; mid = c; }
+      }
+      const q = m.project(mid), lines = m.getStyle().layers.filter((l) => l.type === "line").map((l) => l.id);
+      const hits = m.queryRenderedFeatures([[q.x - 3, q.y - 3], [q.x + 3, q.y + 3]], { layers: lines }).map((f) => f.layer.id);
+      m.triggerRepaint(); await new Promise((res) => m.once("render", res));
+      const gl = m.painter.context.gl, k = devicePixelRatio, px = new Set();
+      for (let dx = -6; dx <= 6; dx++) for (const dy of [-1, 0, 1]) { const a = new Uint8Array(4); gl.readPixels(Math.round((q.x + dx) * k), Math.round(gl.drawingBufferHeight - (q.y + dy) * k), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, a); px.add(a.slice(0, 3).join(",")); }
+      return { step: stepNo, hits, colors: [...px] };
+    }, step));
+  }
+  check("Bucharest as a whole: no line between two sectors is rendered (no line feature, one color across the border, steps 1, 2, 4 and 8)",
+    seam.every((s) => !s.hits.length && s.colors.length === 1), JSON.stringify(seam));
   check("Bucharest as a whole: the table lists Pantelimon once, with its two borders added (3.796 km)", whole.rows.filter((r) => r[0] === "Pantelimon").length === 1 && whole.rows.find((r) => r[0] === "Pantelimon")[1] === "3.796", JSON.stringify(whole.rows));
   check("Bucharest as a whole: population 2,108,049, area of the six sectors, class city, and the note that it is the whole municipality",
     whole.info.includes("2,108,049 people") && whole.info.includes("239.0 km²") && whole.info.includes(": city.") && whole.info.includes("not of one of the 3,186 units"), whole.info);
