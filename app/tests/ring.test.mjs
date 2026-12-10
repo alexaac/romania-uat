@@ -1,10 +1,10 @@
 // Pure checks of the home map logic (no browser, no dependencies beyond the vendored D3):
-//   node app/tests/ring.test.mjs          timing, bands on a synthetic square, texts
+//   node app/tests/ring.test.mjs          timing, bands on a synthetic square, texts, Bucharest as a whole (179132)
 //   node app/tests/ring.test.mjs --all    also builds the ring of all 3,186 units and of Bucharest as six sectors
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { buildRing, ringsOf, outline, labelPoint, stateAt, progressAt, lineUpTo, suggestions, STEPS, BAND_M } from "../js/ring/ring.js";
+import { buildRing, setNeighbors, edgeCounts, ringsOf, outline, labelPoint, stateAt, progressAt, lineUpTo, suggestions, STEPS, BAND_M } from "../js/ring/ring.js";
 import { stepText, stepFigure, pointsText, roDe } from "../js/ring/steps.js";
 
 const require = createRequire(import.meta.url);
@@ -76,6 +76,78 @@ const inside = (pt, rings) => { let c = false; for (const r of rings) for (let i
 }
 check("Romanian 'de' rule: 19, 20, 100, 101, 119, 120, 1 000 000", [19, 20, 100, 101, 119, 120, 1000000].map(roDe).join("|") === "| de| de||| de| de");
 check("suggestions are the same every time for one code", flat(suggestions("54975", [[1, 2, 3], [4, 5], [6]])) === flat(suggestions("54975", [[1, 2, 3], [4, 5], [6]])));
+
+// ---- Bucharest as a whole (179132): one unit made of the six sectors, from the published tables ----
+{
+  const csv = (p) => d3.csvParse(fs.readFileSync(`${ROOT}data/${p}`, "utf8"));
+  const uat = csv("cc-by-4.0/uat.csv"), adj = csv("cc-by-4.0/adjacency.csv"), popRows = csv("cc-by-4.0/population.csv");
+  const urbRows = csv("cc-by-4.0/urbanisation.csv"), status = new Map(csv("cc-by-sa-4.0/border_status.csv").map((r) => [`${r.siruta_a}|${r.siruta_b}`, r]));
+  const geo = JSON.parse(fs.readFileSync(`${ROOT}app/data/uat_geo.json`, "utf8"));
+  const feat = new Map(geo.features.map((f) => [f.properties.s, ringsOf(f.geometry)]));
+  const byCode = new Map(uat.map((r) => [r.siruta, r]));
+  const sectors = uat.filter((r) => r.siruta_parent === "179132").map((r) => r.siruta), inSet = new Set(sectors);
+  // the same index as data.js neighborIndex
+  const idx = new Map();
+  for (const p of adj) {
+    const st = status.get(`${p.siruta_a}|${p.siruta_b}`) || {};
+    const rec = { ...p, border_status: st.border_status || "", geometry_changed_since_status: st.geometry_changed_since_status };
+    for (const [a, b] of [[p.siruta_a, p.siruta_b], [p.siruta_b, p.siruta_a]]) { if (!idx.has(a)) idx.set(a, []); idx.get(a).push({ other: b, ...rec }); }
+  }
+  const all = setNeighbors(sectors, idx), nbs = all.filter((m) => m.line).sort((a, b) => b.km - a.km);
+  const officialKm = adj.filter((p) => p.contact === "line" && inSet.has(p.siruta_a) !== inSet.has(p.siruta_b)).reduce((a, p) => a + +p.border_km, 0);
+  const sumKm = nbs.reduce((a, m) => a + m.km, 0);
+  check("Bucharest: six sectors under 179132", sectors.length === 6, sectors.join(" "));
+  check("Bucharest: no sector-sector pair among its neighbors", all.every((m) => !inSet.has(m.other)));
+  check("Bucharest: every neighbor is listed once", new Set(all.map((m) => m.other)).size === all.length, `${all.length}`);
+  check("Bucharest: all its neighbors along a line are in Ilfov (the county step says so)", nbs.every((m) => byCode.get(m.other).county === "Ilfov"), nbs.map((m) => byCode.get(m.other).county).join(" "));
+  const multi = nbs.filter((m) => m.parts > 1);
+  const sumOf = (o) => adj.filter((p) => p.contact === "line" && ((p.siruta_a === o && inSet.has(p.siruta_b)) || (p.siruta_b === o && inSet.has(p.siruta_a)))).reduce((a, p) => a + +p.border_km, 0);
+  check("Bucharest: a neighbor of several sectors gets the sum of its borders with them", multi.length > 0 && multi.every((m) => near(m.km, sumOf(m.other), 1e-9)),
+    multi.map((m) => `${byCode.get(m.other).name} ${m.parts} sectors ${m.km.toFixed(3)} km`).join(", "));
+  const pant = all.filter((m) => m.other === "179515");
+  check("Bucharest: Pantelimon appears once, with 0.395 + 3.401 = 3.796 km (sectors 2 and 3)", pant.length === 1 && pant[0].parts === 2 && near(pant[0].km, 3.796, 1e-9), pant.map((m) => m.km).join());
+  check("Bucharest: the neighbors add up to the official borders between the sectors and the units outside", near(sumKm, officialKm, 1e-6), `${sumKm.toFixed(3)} km, ${nbs.length} neighbors`);
+  // the drawn outline: the edges of the six sectors without a pair inside the set
+  const cityRings = sectors.flatMap((c) => feat.get(c)), counts = edgeCounts(cityRings);
+  const segKm = (l) => l.slice(1).reduce((a, p, i) => { const q = l[i], k = Math.cos(((p[1] + q[1]) / 2) * Math.PI / 180); return a + Math.hypot((p[0] - q[0]) * k, p[1] - q[1]) * 111.32; }, 0);
+  const outlineKm = outline(cityRings).reduce((a, l) => a + segKm(l), 0);
+  const innerKm = [...counts].filter(([, c]) => c === 2).length;
+  const built = buildRing({ cityRings, neighbors: nbs.map((m) => ({ siruta: m.other, km: m.km, rings: feat.get(m.other) })) }, d3.contours);
+  const derived = built.neighbors.reduce((a, n) => a + n.derivedKm, 0);
+  check("Bucharest: the inner borders of the sectors are left out of the outline", innerKm > 0 && [...counts.values()].every((c) => c <= 2), `${innerKm} inner edges`);
+  check("Bucharest: the drawn borders of the neighbors add up to the outline that touches other units", near(derived, outlineKm - built.edgeKm, 1e-6) && built.edgeKm < 0.2,
+    `${derived.toFixed(3)} of ${outlineKm.toFixed(3)} km drawn; edge of the country ${built.edgeKm.toFixed(3)} km`);
+  check("Bucharest: every neighbor has its shared border as a line and its bands", built.neighbors.every((n) => n.lines.length && n.bandsDrawn), `${built.bandsFC.features.length} bands`);
+  const pop = new Map(popRows.map((r) => [r.siruta, r.population === "" ? null : +r.population]));
+  check("Bucharest: population of 179132 = 2,108,049 = the sum of the six sectors", pop.get("179132") === 2108049 && sectors.reduce((a, c) => a + pop.get(c), 0) === 2108049);
+  const urb = new Map(urbRows.map((r) => [r.siruta, r]));
+  check("Bucharest: the class is the one of row 179132 (1, city); the sectors stay empty", urb.get("179132").degurba === "1" && sectors.every((c) => urb.get(c).degurba === ""));
+  const area = sectors.reduce((a, c) => a + +byCode.get(c).area_km2, 0);
+  check("Bucharest: the area is the sum of the six sectors", near(area, 238.966, 1e-6), area.toFixed(3));
+  // the nine steps, in both languages, for 179132
+  const { t, setLang } = await import("../js/i18n.js").catch(() => ({}));
+  if (t) {
+    globalThis.document ??= { documentElement: {} };
+    const fmt = (x, d) => (d === undefined ? String(x) : (+x).toFixed(d));
+    const named = nbs.map((m) => ({ siruta: m.other, km: m.km, name: byCode.get(m.other).name, pop: pop.get(m.other) }));
+    const ring = { name: "București", type: "x", countyName: "x", capital: true, whole: true, n: named.length, top: named[0], sharedKm: sumKm, edge: false, points: [],
+      biggest: named.reduce((b, x) => (x.pop > b.pop ? x : b), named[0]), countyUnits: 6, out: named.length, year: 2026, urbYear: 2024,
+      fua: { kind: "own", name: "București", units: 255, inRing: named.length, total: 32 } };
+    const bad = [];
+    for (const l of ["en", "ro"]) {
+      setLang(l);
+      for (let i = 0; i < STEPS.length; i++) {
+        const s = stepText(ring, i, t, fmt), f = stepFigure(ring, i, t, fmt), all2 = `${s.title} ${s.text} ${f ? f.value + f.label : ""}`;
+        if (/[{}]|undefined|NaN|null|map\.|  /.test(all2) || !s.title || !s.text) bad.push(`${l} ${i}: ${all2}`);
+      }
+      const c = stepText(ring, 7, t, fmt).text;
+      if (!/Ilfov/.test(c) || !(l === "en" ? /at county level/.test(c) : /la nivel de județ/.test(c))) bad.push(`${l} county: ${c}`);
+    }
+    check("Bucharest: the nine steps of 179132 are complete in English and Romanian, and the county step says it is at county level", bad.length === 0, bad.slice(0, 2).join(" / "));
+    setLang("en");
+  }
+  console.log(`Bucharest as a whole: ${nbs.length} neighbors along a line, ${all.length - nbs.length} at a point; shared border ${sumKm.toFixed(3)} km (official), drawn ${derived.toFixed(1)} km; longest ${byCode.get(nbs[0].other).name} ${nbs[0].km.toFixed(3)} km; ${multi.length} neighbors touch more than one sector`);
+}
 
 // ---- every unit ----
 if (process.argv.includes("--all")) {

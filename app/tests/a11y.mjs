@@ -6,7 +6,7 @@ import fs from "node:fs";
 const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
 const axeSrc = fs.readFileSync(process.env.AXE || "node_modules/axe-core/axe.min.js", "utf8");
 const base = process.argv[2] || "http://127.0.0.1:8765/app/";
-const routes = ["", "?siruta=155243&step=2", "?siruta=54975&step=3", "?siruta=179132&step=4", "?siruta=57706&step=5", "?siruta=83464&step=5", "?siruta=100521&step=8", "neighbors?siruta=54975", "?siruta=999999",
+const routes = ["", "?siruta=155243&step=2", "?siruta=54975&step=3", "?siruta=179132&step=4", "?siruta=179132&step=7", "?siruta=57706&step=5", "?siruta=83464&step=5", "?siruta=100521&step=8", "neighbors?siruta=54975", "?siruta=999999",
   "charts", "county", "bucharest", "changes", "seats", "join", "lookup", "downloads", "credits"];
 // On the home map: wait for the city of the address, then for the overview below the map.
 const mapReady = async (p, r) => {

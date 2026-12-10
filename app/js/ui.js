@@ -95,7 +95,7 @@ export function announce(msg) {
 export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Accessible combobox (ARIA 1.2 pattern, list autocomplete).
-// items: [{id, label, hint}], onSelect(item)
+// items: [{id, label, hint, alias}], onSelect(item). alias: other names that count as the start of the label.
 // onNoMatch(text) runs when Enter is pressed and nothing in the list matches.
 export function combobox({ id, label, placeholder, items, onSelect, onNoMatch, max = 30 }) {
   const box = el("div", { class: "combo" });
@@ -105,7 +105,7 @@ export function combobox({ id, label, placeholder, items, onSelect, onNoMatch, m
   const list = el("ul", { id: `${id}-list`, role: "listbox", class: "combo-list", hidden: true, "aria-label": label });
   let current = [], active = -1;
   const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const indexed = items.map((it) => ({ ...it, k: fold(`${it.label} ${it.hint || ""} ${it.id}`) }));
+  const indexed = items.map((it) => ({ ...it, k: fold(`${it.label} ${it.alias || ""} ${it.hint || ""} ${it.id}`), a: fold(it.alias || "").split(" ").filter(Boolean) }));
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
   const setActive = (i) => {
     active = i;
@@ -118,7 +118,7 @@ export function combobox({ id, label, placeholder, items, onSelect, onNoMatch, m
     if (!q) { current = []; close(); return; }
     const starts = [], contains = [];
     for (const it of indexed) {
-      if (it.id === q || fold(it.label).startsWith(q)) starts.push(it);
+      if (it.id === q || fold(it.label).startsWith(q) || it.a.some((w) => w.startsWith(q))) starts.push(it);
       else if (it.k.includes(q)) contains.push(it);
       if (starts.length >= max) break;
     }

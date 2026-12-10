@@ -36,8 +36,9 @@ export function stepText(ring, i, t, fmt) {
     }
   } else if (id === "summary") text = t(n === 1 ? "map.s.summary.one" : ring.biggest === ring.top ? "map.s.summary.same" : "map.s.summary", v);
   else if (id === "county") {
-    text = t(ring.capital ? "map.s.county.capital" : "map.s.county", v);
-    if (ring.out > 0) text += ` ${t(ring.out === n ? "map.s.county.out.all" : ring.out === 1 ? "map.s.county.out.one" : "map.s.county.out", v)}`;
+    // Bucharest as a whole is not in a county: it is the municipality at county level, so it gets its own sentence
+    text = t(ring.whole ? "map.s.county.whole" : ring.capital ? "map.s.county.capital" : "map.s.county", v);
+    if (ring.out > 0 && !ring.whole) text += ` ${t(ring.out === n ? "map.s.county.out.all" : ring.out === 1 ? "map.s.county.out.one" : "map.s.county.out", v)}`;
   } else text = t("map.s.any", v);
   return { title, text };
 }
@@ -55,6 +56,6 @@ export function stepFigure(ring, i, t, fmt) {
   if (f === "shared") return { value: fmt(ring.sharedKm, 1), label: t(ring.edge ? "map.fig.shared.edge" : "map.fig.shared") };
   if (f === "n") return { value: fmt(ring.n), label: t(ring.n === 1 ? "map.fig.n.one" : "map.fig.n") };
   if (f === "fua") return ring.fua.kind === "none" ? null : { value: fmt(ring.fua.units), label: t("map.fig.fua", { fua: ring.fua.name }) };
-  if (f === "county") return { value: fmt(ring.countyUnits), label: t(ring.capital ? "map.fig.county.capital" : "map.fig.county", { county: ring.countyName }) };
+  if (f === "county") return { value: fmt(ring.countyUnits), label: t(ring.whole ? "map.fig.county.whole" : ring.capital ? "map.fig.county.capital" : "map.fig.county", { county: ring.countyName }) };
   return null;
 }

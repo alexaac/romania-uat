@@ -39,6 +39,23 @@ export function outline(rings) {
   const c = edgeCounts(rings);
   return runs(rings, (k) => c.get(k) === 1);
 }
+// The neighbors of a set of units taken as one (Bucharest as a whole: its six sectors): every unit outside the set
+// that touches one of them, listed once, with its border lengths along the units of the set added up. Pairs inside
+// the set (sector with sector) are never counted. A single unit is a set of one.
+// idx: siruta -> [{ other, contact, border_km, via_exclave, border_status, geometry_changed_since_status }]
+export function setNeighbors(codes, idx) {
+  const inside = new Set(codes), merged = new Map();
+  for (const c of codes) for (const n of idx.get(c) || []) {
+    if (inside.has(n.other)) continue;
+    const m = merged.get(n.other) || { other: n.other, km: 0, line: false, exclave: true, status: new Set(), changed: false, parts: 0 };
+    if (n.contact === "line") { m.km += +n.border_km; m.parts++; }
+    m.line ||= n.contact === "line"; m.exclave &&= !!+n.via_exclave;
+    if (n.border_status) m.status.add(n.border_status);
+    m.changed ||= !!n.geometry_changed_since_status && n.geometry_changed_since_status !== "0";
+    merged.set(n.other, m);
+  }
+  return [...merged.values()];
+}
 // A point for the name of a unit, always inside it: the middle of the widest stretch of the unit along the
 // horizontal line through the center of its largest ring (rings: every ring of the unit, holes included).
 export function labelPoint(rings) {

@@ -11,6 +11,19 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
   edition.
 - A DOI for each release (Zenodo), added to `CITATION.cff` and to "How to cite".
 
+## Unreleased
+
+- App, home map: Bucharest as a whole can be picked, as "Bucharest (whole municipality, 6 sectors)" in the search
+  (found by București, Bucuresti, Bucharest or 179132) or with `#/?siruta=179132`. It is one unit made of the six
+  sectors: the lines between the sectors are not drawn, its 14 neighbors (all in Ilfov) are each listed once with
+  their borders along all the sectors added up (103.535 km in all; Pantelimon 3.796 km along sectors 2 and 3), and
+  no border between two sectors is counted. The figures are those of the whole municipality, and the text says so:
+  population 2,108,049 (row 179132, equal to the sum of the sectors), area the sum of the sectors, Eurostat class of
+  179132 (city). The county step says that Bucharest is the municipality at county level, not part of Ilfov.
+- Tests: `ring.test.mjs` checks Bucharest as a whole (no sector pair, each neighbor once, the sums, the outline, the
+  population, the nine steps in both languages) and runs in the Pages workflow; `map.mjs` and `a11y.mjs` open
+  179132 on every step. No data file changed.
+
 ## 2026-07-09 (published 2026-12-10)
 
 Sources: ANCPI UAT boundaries 2026-07-09 (service `AUAdministrativeUnitRomania`, online since 2026-11-18), INS SIRUTA

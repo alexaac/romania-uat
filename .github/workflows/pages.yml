@@ -35,7 +35,7 @@ jobs:
         run: node app/tests/normalize.mjs
       - name: Check the shared borders of the home map
         run: python3 app/tests/check_ring.py
-      - name: Check the steps of the home map
+      - name: Check the steps of the home map and Bucharest as a whole (179132)
         run: node app/tests/ring.test.mjs
       - name: Assemble site
         run: |

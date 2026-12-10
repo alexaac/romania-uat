@@ -161,6 +161,36 @@ const done = async (p, name) => { check(`${name}: no console error, no failed re
   const s = await state(p);
   check("Bucharest (179132) is the six sectors together, with a ring outside them", s.n > 6 && (await txt(p, "#ring-step-title")).includes(String(s.n)), JSON.stringify(s));
   check("Bucharest never lists a sector as its own neighbor", !(await p.$$eval(".ring-alt tbody th", (c) => c.some((x) => x.textContent.includes("Sectorul")))));
+  // ---- Bucharest as a whole: one unit on all nine steps, found by name or code ----
+  const bwhole = [];
+  for (let i = 0; i < 9; i++) {
+    await p.click(`.ring-dots li:nth-child(${i + 1}) button`);
+    const r = await p.evaluate(() => ({ step: window.__uatMap.state().step, title: document.querySelector("#ring-step-title").textContent, text: document.querySelector("#ring-step-text").textContent }));
+    if (r.step !== i || !r.title || !r.text || /undefined|NaN|null|\{|map\./.test(r.title + r.text)) bwhole.push(JSON.stringify(r));
+  }
+  check("Bucharest as a whole: steps 1 to 9 open without a hole in the text", !bwhole.length, bwhole.join(" | "));
+  check("Bucharest as a whole: the county step says it is the municipality at county level, not in Ilfov",
+    (await p.evaluate(() => { document.querySelectorAll(".ring-dot")[7].click(); return document.querySelector("#ring-step-text").textContent; })).startsWith("Bucharest is not in Ilfov County: it is the municipality of Bucharest, at county level"));
+  const whole = await p.evaluate(() => {
+    const m = window.__uatMap.map, rows = [...document.querySelectorAll(".ring-alt tbody tr")].map((r) => [r.children[0].textContent, r.children[5].textContent]);
+    return { line: JSON.stringify(m.getFilter("uat-line")), city: JSON.stringify(m.getFilter("city-fill")), rows, info: document.querySelector(".ring-alt > p.note").textContent };
+  });
+  check("Bucharest as a whole: the lines between the sectors are not drawn", ["179141", "179150", "179169", "179178", "179187", "179196"].every((c) => whole.line.includes(c)) && whole.line.startsWith('["!"'), whole.line);
+  check("Bucharest as a whole: the table lists Pantelimon once, with its two borders added (3.796 km)", whole.rows.filter((r) => r[0] === "Pantelimon").length === 1 && whole.rows.find((r) => r[0] === "Pantelimon")[1] === "3.796", JSON.stringify(whole.rows));
+  check("Bucharest as a whole: population 2,108,049, area of the six sectors, class city, and the note that it is the whole municipality",
+    whole.info.includes("2,108,049 people") && whole.info.includes("239.0 km²") && whole.info.includes(": city.") && whole.info.includes("not of one of the 3,186 units"), whole.info);
+  const found = [];
+  for (const q of ["Bucuresti", "București", "179132", "bucharest"]) {
+    await p.fill("#map-pick", q);
+    await p.waitForTimeout(50);
+    const first = await p.$eval("#map-pick-list li", (li) => li.firstChild.textContent).catch(() => "");
+    found.push(`${q}: ${first}`);
+  }
+  check("the search finds Bucharest (whole municipality, 6 sectors) first, by Bucuresti, București, 179132 or Bucharest", found.every((x) => x.endsWith(": Bucharest (whole municipality, 6 sectors)")), found.join(" | "));
+  await p.fill("#map-pick", "");
+  await p.evaluate(() => { location.hash = "#/?siruta=179150&step=0"; });
+  await selected(p, "179150");
+  check("a sector draws the lines between the sectors again", (await p.evaluate(() => window.__uatMap.map.getFilter("uat-line"))) == null);
   await p.evaluate(() => { location.hash = "#/?siruta=179141&step=7"; });
   await selected(p, "179141");
   check("a sector has the other sectors in its ring and Bucharest as its county step", (await p.$$eval(".ring-alt tbody th", (c) => c.some((x) => x.textContent.includes("Sectorul")))) && (await txt(p, "#ring-step-text")).startsWith("Bucharest is the union of its six sectors"));

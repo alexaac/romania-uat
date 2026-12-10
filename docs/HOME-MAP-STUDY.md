@@ -84,6 +84,7 @@ What is done here, and whether each step is a standard method or a design choice
 | Step | Method | Standard or choice | Test |
 |---|---|---|---|
 | Who the neighbors are, and the km | `adjacency.csv`, built by the pipeline from boundary intersections in EPSG:3844 | standard | `06_qa_report.py`, `check_data.py` |
+| A set of units taken as one (Bucharest as a whole, 179132 = its six sectors) | the geometry is the union of the members: the fill covers all of them, the outline is the set's edges with no pair inside it (`ring.js outline`), and the lines between members are not drawn. The neighbors are the units outside the set that touch a member (`ring.js setNeighbors`), each listed once, with its `border_km` along every member added up; pairs inside the set are never counted. The bands, the functional urban area and the county step run on the set as on one unit. Figures come from the row of the whole where one exists (population 179132, Eurostat class of 179132), else they are the sum of the members (area); a figure that exists neither way stays empty | standard (a dissolve on topology and an aggregation of the pairs) | `ring.test.mjs`: 14 neighbors, none of them a sector, each once; the six that touch two sectors (Pantelimon 0.395 + 3.401 = 3.796 km) get the sum; 103.535 km in all, equal to the official borders between the sectors and the units outside; the drawn borders of the neighbors add up to the outline (98.6 km after simplification, no edge on the national border); population 2,108,049 = the six sectors; `map.mjs`: the nine steps of 179132, no line between sectors, the search |
 | The shared border drawn on the map | the identical edges of the coverage-simplified polygons (150 m tolerance): an edge used by two units is their shared border | standard principle, own implementation | `check_ring.py`: 9,293 of 9,293 line pairs have shared edges, no pair outside the table, no edge with more than two owners, point contacts share no edge |
 | The length shown | the official figure of the table, never the length of the simplified line | standard | simplified / official length for borders over 1 km: median 0.964, minimum 0.522, maximum 1.007 |
 | The 500 m bands | distance to the shared border on a local grid (cell = the larger of 90 m and the extent / 380) in a local metric plane; band k = the cells of the neighbor between k x 500 m and (k + 1) x 500 m, contoured with `d3.contours` | standard method (distance raster cut into classes, marching squares); the cell size and the 500 m width are display choices | `ring.test.mjs`: a synthetic 4 km x 3 km neighbor gives 6 bands of about 4 km x 0.5 km; every neighbor of every unit has at least one band, no NaN |
@@ -113,6 +114,9 @@ scale); and the local metric plane is equirectangular, not Stereo 70 (the distan
 
 The neighbors lit on the map (shared edges of the simplified polygons, computed in the browser) are compared with
 `adjacency.csv` (boundary intersections in EPSG:3844, computed in the pipeline): the same 9,293 pairs, both ways. The
+Bucharest as a whole is checked the same way: its neighbors, summed over the six
+sectors, give the 103.535 km of official border between the sectors and the units outside them, and the borders
+drawn for them cover the whole outline of the six sectors. The
 Eurostat codes are matched to SIRUTA by code, and names are only compared as a control (three are spelled
 differently). Not validated here: the reference year of the commuting data behind the Romanian functional urban
 areas, which the Eurostat table does not state.

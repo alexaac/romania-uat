@@ -11,7 +11,7 @@ import { t, tip, lang } from "../i18n.js";
 import { el, fmt, table, combobox, announce, reducedMotion } from "../ui.js";
 import { uat, geo, neighborIndex, population, urbanisation, siruta, TIP, BUCHAREST } from "../data.js";
 import { normalizeSiruta } from "../siruta-normalize.js";
-import { buildRing, ringsOf, outline, labelPoint, stateAt, lineUpTo, suggestions, STEPS } from "../ring/ring.js";
+import { buildRing, setNeighbors, ringsOf, outline, labelPoint, stateAt, lineUpTo, suggestions, STEPS } from "../ring/ring.js";
 import { stepText, stepFigure, pointsText } from "../ring/steps.js";
 import { borderBars } from "../charts/sharedborder.js";
 import { multiples } from "../charts/multiples.js";
@@ -50,7 +50,8 @@ export default async function (root, params) {
   // ---------- page ----------
   const sect = el("section", { class: "ring", "aria-label": t("map.title") });
   const msg = el("div", { "aria-live": "polite" });
-  const items = [{ id: BUCHAREST, label: "București", hint: `${t("map.bucharest")}, ${BUCHAREST}` },
+  // Bucharest as a whole comes first, before its six sectors; it is found by "București", "Bucuresti", "Bucharest" or 179132.
+  const items = [{ id: BUCHAREST, label: t("map.bucharest"), alias: "București Bucharest", hint: `${t("map.bucharest.county")}, ${BUCHAREST}` },
     ...u.map((r) => ({ id: r.siruta, label: r.name, hint: `${tip(TIP, r.tip_siruta)}, ${r.county}, ${r.siruta}` }))];
   const box = combobox({ id: "map-pick", label: t("map.pick"), placeholder: t("map.placeholder"), items,
     onSelect: (it) => { msg.replaceChildren(); select(it.id, { push: true }).then(() => bPlay.focus()); },
@@ -202,17 +203,10 @@ export default async function (root, params) {
 
   // Everything the texts, the charts and the table need about one city, from the published tables.
   function describe(code) {
+    // Bucharest as a whole (179132) is one unit made of the six sectors: its neighbors are the units outside them,
+    // each listed once with its borders along all the sectors added up (ring.js setNeighbors).
     const whole6 = code === BUCHAREST, codes = whole6 ? sectors : [code], inside = new Set(codes), row = byCode.get(codes[0]);
-    const merged = new Map();
-    for (const c of codes) for (const n of idx.get(c) || []) {
-      if (inside.has(n.other)) continue;
-      const m = merged.get(n.other) || { other: n.other, km: 0, line: false, exclave: true, status: new Set(), changed: false };
-      m.km += n.contact === "line" ? +n.border_km : 0; m.line ||= n.contact === "line"; m.exclave &&= !!n.via_exclave;
-      if (n.border_status) m.status.add(n.border_status);
-      m.changed ||= !!n.geometry_changed_since_status;
-      merged.set(n.other, m);
-    }
-    const all = [...merged.values()].map((m) => {
+    const all = setNeighbors(codes, idx).map((m) => {
       const o = byCode.get(m.other), p = popOf(m.other);
       return { siruta: m.other, name: o.name, county: o.county, county_code: o.county_code, tip: o.tip_siruta, km: Math.round(m.km * 1000) / 1000, line: m.line,
         exclave: m.exclave, status: [...m.status].join(", "), changed: m.changed, pop: p, area: +o.area_km2, density: p === null ? null : p / +o.area_km2,
@@ -234,7 +228,7 @@ export default async function (root, params) {
         inRing: neighbors.filter((n) => n.fuaId === area0.id || (capitalArea && sectors.includes(n.siruta))).length, total: urb.fuas.size }
       : { kind: "none", codes: [], total: urb.fuas.size };
     return {
-      code, codes, whole: whole6, capital: row.county_code === "40", name: whole6 ? "București" : row.name, countyName: row.county,
+      code, codes, whole: whole6, capital: row.county_code === "40", name: whole6 ? "București" : row.name, countyName: whole6 ? t("map.bucharest.county") : row.county,
       type: whole6 ? t("map.bucharest") : tip(TIP, row.tip_siruta), pop: p, area, density: p === null ? null : p / area,
       degurba: (whole6 ? urbOf(BUCHAREST) : own).degurba ?? null, fua, urbYear: urb.year,
       neighbors, n: neighbors.length, top: neighbors[0] || null, sharedKm,
@@ -251,7 +245,7 @@ export default async function (root, params) {
   };
   const lineFeature = (kind, lines) => ({ type: "Feature", properties: { kind }, geometry: { type: "MultiLineString", coordinates: lines } });
 
-  // A new city: one worker call, then the data of four small sources and five filters. Nothing is created.
+  // A new city: one worker call, then the data of four small sources and six filters. Nothing is created.
   async function select(code, { step, play, push = false } = {}) {
     const my = ++token;
     stop();
@@ -276,6 +270,9 @@ export default async function (root, params) {
     for (const l of ["nb-casing", "nb-line"]) map.setFilter(l, ids(ring.neighbors.map((n) => n.siruta)));
     map.setFilter("nb-hl", ids([ring.top, ring.biggest].filter(Boolean).map((n) => n.siruta)));
     map.setFilter("city-fill", ids(ring.codes));
+    // Bucharest as a whole: the lines between its sectors are not drawn (its outline comes from city-line and the
+    // neighbors' own lines)
+    map.setFilter("uat-line", ring.whole ? ["!", ids(ring.codes)] : null);
     map.setFilter("fua-hatch", ids(ring.fua.codes));
     labels.forEach((l) => l.node.remove());
     labels = ring.neighbors.slice(0, 15).map((n, i) => {
@@ -284,7 +281,7 @@ export default async function (root, params) {
       return { node, at: n.label, i, a: -1, w: node.offsetWidth, h: node.offsetHeight, hidden: false };
     });
     for (const b of [bPrev, bPlay, bNext, bRestart, ...dots]) b.disabled = false;
-    box.setValue(ring.name);
+    box.setValue(ring.whole ? t("map.bucharest") : ring.name);
     renderAlt();
     if (push) history.pushState(null, "", url(code, 0));
     announce(t(ring.n === 1 ? "map.selected.one" : "map.selected", { name: ring.name, county: ring.countyName, code, n: ring.n }));
@@ -301,6 +298,7 @@ export default async function (root, params) {
     map.removeFeatureState({ source: "uat" }); states.clear();
     for (const s of ["ring-bands", "ring-borders", "ring-lines", "ring-trace"]) map.getSource(s).setData(EMPTY);
     for (const l of ["nb-casing", "nb-line", "nb-hl", "city-fill", "fua-hatch"]) map.setFilter(l, none);
+    map.setFilter("uat-line", null);
     labels.forEach((l) => l.node.remove()); labels = [];
     for (const b of [bPrev, bPlay, bNext, bRestart, ...dots]) b.disabled = true;
     box.setValue("");
@@ -509,7 +507,8 @@ export default async function (root, params) {
     if (!ring) { altInfo.textContent = t("map.alt.none"); altBody.replaceChildren(); return; }
     altInfo.textContent = `${t(ring.n === 1 ? "map.selected.one" : "map.selected", { name: ring.name, county: ring.countyName, code: ring.code, n: ring.n })} ${ring.type}, ${fmt(ring.area, 1)} km²`
       + (ring.pop === null ? "." : `, ${fmt(ring.pop)} ${t("map.people")}, ${fmt(ring.density, 0)} ${t("map.perkm2")}.`)
-      + ` ${t("map.alt.urb", { year: ring.urbYear, cls: t(`map.degurba.${ring.degurba ?? "none"}`) })}`;
+      + ` ${t("map.alt.urb", { year: ring.urbYear, cls: t(`map.degurba.${ring.degurba ?? "none"}`) })}`
+      + (ring.whole ? ` ${t("map.whole.note", { n: fmt(3186), year: ring.year, urb_year: ring.urbYear })}` : "");
     const rows = [...ring.neighbors, ...ring.points].map((n) => ({ name: n.name, siruta: n.siruta, county: n.county, type: tip(TIP, n.tip),
       contact: t(`contact.${n.line ? "line" : "point"}`), km: n.km, share: n.line && ring.sharedKm ? (100 * n.km) / ring.sharedKm : null,
       pop: n.pop, density: n.density, urb: t(`map.degurba.${n.degurba ?? "none"}`), fua: n.fuaName, exclave: n.exclave ? t("yes") : t("no"), status: n.status, changed: n.changed ? t("yes") : t("no") }));

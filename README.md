@@ -298,7 +298,10 @@ downloads and credits. English and Romanian.
   and the keyboard; with reduced motion the same steps are shown as still states. The story as text and a table of the
   neighbors (shared border, share, population, density, degree of urbanization, functional urban area, exclave,
   border status) are always below the map. Bucharest
-  (179132) is drawn as its six sectors together; each sector can be picked on its own.
+  as a whole (179132; "Bucharest (whole municipality, 6 sectors)" in the search, or `#/?siruta=179132`) is one unit
+  made of its six sectors: the lines between them are not drawn, its 14 neighbors in Ilfov are each listed once with
+  their borders along all the sectors added up, and its figures are those of the whole municipality. Each sector can
+  still be picked on its own.
   Before a unit is picked, the map names the units by rank and then by population: Bucharest and the 40 county seat
   municipalities first (about 13 at the country zoom), the other municipalities and the towns from zoom 8.5, the
   communes from zoom 9.5, each rank a little later on a phone. These are names of administrative units: a commune
