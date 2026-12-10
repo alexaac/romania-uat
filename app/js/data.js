@@ -55,6 +55,8 @@ export const urbanisation = () => once("urb", async () => {
   return { rows, byCode: new Map(rows.map((r) => [r.siruta, r])), fuas, year: rows[0]?.source_year };
 });
 export const geo = () => once("geo", () => d3.json(APPDATA + "uat_geo.json"));
+// One point per unit for its name, inside it (app/scripts/build_label_points.mjs), plus Bucharest as a whole.
+export const labelPoints = () => once("lbl", () => d3.json(APPDATA + "uat_labels.json"));
 
 export const siruta = () => once("siruta", async () => {
   const j = await d3.json(APPDATA + "siruta.json");

@@ -302,9 +302,10 @@ downloads and credits. English and Romanian.
   made of its six sectors: the lines between them are not drawn, its 14 neighbors in Ilfov are each listed once with
   their borders along all the sectors added up, and its figures are those of the whole municipality. Each sector can
   still be picked on its own.
-  Before a unit is picked, the map names the units by rank and then by population: Bucharest and the 40 county seat
-  municipalities first (about 13 at the country zoom), the other municipalities and the towns from zoom 8.5, the
-  communes from zoom 9.5, each rank a little later on a phone. These are names of administrative units: a commune
+  The map names the units at every zoom, as many as fit under a cap per zoom band, by rank and then by population:
+  Bucharest and the county seat municipalities first, the other municipalities from zoom 7.5, the towns from 8.5,
+  the communes from 10, each rank a little later on a phone; once a unit is picked its name and its neighbors' come
+  first and the other names turn muted. These are names of administrative units: a commune
   appears once, its villages are not on the map. A click on a name picks that unit. Each step has a legend of what it
   draws. Methods, checks and design rules are in [docs/HOME-MAP-STUDY.md](docs/HOME-MAP-STUDY.md).
 - **Deep links:** `app/#/?siruta=54975&step=3` opens Cluj-Napoca at the end of step 3. `siruta` is any of the 3,186

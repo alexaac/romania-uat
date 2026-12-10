@@ -9,9 +9,9 @@
 // - the story as text and the table under the map carry the same content without the map or the animation.
 import { t, tip, lang } from "../i18n.js";
 import { el, fmt, table, combobox, announce, reducedMotion } from "../ui.js";
-import { uat, geo, neighborIndex, population, urbanisation, siruta, TIP, BUCHAREST } from "../data.js";
+import { uat, geo, labelPoints, neighborIndex, population, urbanisation, siruta, TIP, BUCHAREST } from "../data.js";
 import { normalizeSiruta } from "../siruta-normalize.js";
-import { buildRing, setNeighbors, ringsOf, outline, labelPoint, stateAt, lineUpTo, suggestions, STEPS } from "../ring/ring.js";
+import { buildRing, setNeighbors, ringsOf, outline, stateAt, lineUpTo, suggestions, STEPS } from "../ring/ring.js";
 import { stepText, stepFigure, pointsText } from "../ring/steps.js";
 import { borderBars } from "../charts/sharedborder.js";
 import { multiples } from "../charts/multiples.js";
@@ -31,10 +31,12 @@ const COUNTRY = [[20.2, 43.6], [29.8, 48.3]];
 const START = ["54975", "155243", "95060"]; // Cluj-Napoca, Timișoara, Iași
 const EMPTY = { type: "FeatureCollection", features: [] };
 const LAST = STEPS.length - 1;
+const PHONE = 0.7; // on a phone each class of names appears this much later
 const q32 = (a) => Math.round(Math.min(1, Math.max(0, a)) * 32) / 32;
 
 export default async function (root, params) {
-  const [u, g, idx, pop, urb] = await Promise.all([uat(), geo(), neighborIndex(), population(), urbanisation()]);
+  const [u, g, idx, pop, urb, lbl] = await Promise.all([uat(), geo(), neighborIndex(), population(), urbanisation(), labelPoints()]);
+  const labelAt = new Map(lbl.features.map((f) => [f.properties.s, f.geometry.coordinates]));
   const byCode = new Map(u.map((r) => [r.siruta, r]));
   const feat = new Map(g.features.map((f) => [f.properties.s, f]));
   const sectors = u.filter((r) => r.siruta_parent === BUCHAREST).map((r) => r.siruta);
@@ -89,7 +91,6 @@ export default async function (root, params) {
   const figure = el("p", { class: "ring-zone ring-figure", hidden: true });
   const chart = el("div", { class: "ring-zone ring-chartzone", hidden: true });
   const legend = el("ul", { class: "ring-legend", "aria-label": t("map.legend") });
-  const citiesEl = el("div", { class: "ring-labels ring-cities", "aria-hidden": "true" });
   const perfNote = el("p", { class: "note", role: "status" });
   const keys = el("details", { class: "ring-keys" }, el("summary", {}, t("map.keys.title")),
     el("dl", {}, ["story", "anywhere", "ends", "play", "map"].flatMap((k) => [el("dt", {}, t(`map.keys.${k}.k`)), el("dd", {}, t(`map.keys.${k}`))])));
@@ -97,7 +98,7 @@ export default async function (root, params) {
   const altInfo = el("p", { class: "note" }, t("map.alt.none"));
   const altBody = el("div");
   sect.append(el("div", { class: "ring-head" }, el("p", { class: "ring-intro" }, t("map.lead")), el("div", { class: "controls ring-search" }, box)), msg, bar,
-    el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, citiesEl, labelsEl, chooser), story, figure, chart), perfNote, keys);
+    el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, labelsEl, chooser), story, figure, chart), perfNote, keys);
   const alt = el("section", { class: "ring-alt", "aria-labelledby": "ring-alt-title" }, altHead, altInfo, altBody,
     el("div", { class: "ring-notes" }, el("p", { class: "note" }, t("map.note.names")), el("p", { class: "note" }, t("map.note.length")), el("p", { class: "note" }, t("map.note.pop")),
       el("p", { class: "note" }, t("map.note.urb", { year: urb.year })),
@@ -160,6 +161,38 @@ export default async function (root, params) {
   map.addLayer({ id: "borders", type: "line", source: "ring-borders", layout: round, paint: { "line-color": T("--ring-ink"), "line-width": kmWidth, "line-opacity": fs(1) } });
   map.addLayer({ id: "trace", type: "line", source: "ring-trace", layout: round, paint: { "line-color": T("--ring-ink"), "line-width": 5 } });
   map.addLayer({ id: "city-line", type: "line", source: "ring-lines", filter: ["==", ["get", "kind"], "city"], layout: round, paint: { "line-color": T("--ring-ink"), "line-width": 1.8, "line-opacity": 0 } });
+  // ---------- names of the units: MapLibre symbols with its own collision detection ----------
+  // No glyph server: without a "glyphs" URL MapLibre draws every glyph in the page (TinySDF) from the CSS font
+  // families of text-font, so the names use the same serif as the rest of the map, with ș and ț as in the data.
+  // The first name of each stack only sets the weight or style (MapLibre reads it from there); the browser skips it.
+  // Order of the layers = priority at collision, top first: the selected unit, its neighbors (their visible names
+  // are the DOM labels of the steps; this layer only keeps their place, at opacity 0), then Bucharest and the county
+  // seats, the other municipalities, the towns and sectors, the communes; within a layer the larger population first.
+  // Hierarchy after OpenMapTiles / OpenFreeMap place labels: rank decides the zoom a class appears from and its
+  // size; within the class, a sort key decides who keeps the place.
+  const SERIF = ["Georgia", "Noto Serif", "serif"];
+  const NAMES = [ // id, rank, minzoom (desktop), size px, font
+    ["names-0", 0, 0, 17, ["Bold", ...SERIF]], ["names-1", 1, 0, 15, ["Semibold", ...SERIF]], ["names-2", 2, 7.5, 13.5, SERIF],
+    ["names-3", 3, 8.5, 12.5, SERIF], ["names-4", 4, 10, 11.5, ["Italic", ...SERIF]]];
+  const NAME_LAYERS = ["names-sel", ...NAMES.map((n) => n[0])];
+  const nameLayout = (size, font, extra = {}) => ({ "text-field": ["get", "n"], "text-font": font, "text-size": size, "text-padding": 6, "text-max-width": 30,
+    "text-letter-spacing": 0.01, "symbol-sort-key": ["-", ["get", "p"]], ...extra });
+  const halo = () => ({ "text-halo-color": T("--ring-paper"), "text-halo-width": 1.6, "text-halo-blur": 0.4 });
+  map.addSource("names", { type: "geojson", data: lbl });
+  const nameColor = (rank, picked = false) => T(rank === 4 || picked ? "--ring-muted" : "--ring-ink");
+  for (const [id, rank, z, size, font] of [...NAMES].reverse()) {
+    map.addLayer({ id, type: "symbol", source: "names", minzoom: z ? z + (wide() ? 0 : PHONE) : 0, filter: ["==", ["get", "r"], rank], layout: nameLayout(size, font, rank === 4 ? { "text-padding": 10 } : {}),
+      paint: { "text-color": nameColor(rank), ...halo() } });
+  }
+  map.addLayer({ id: "names-ring", type: "symbol", source: "names", filter: none, layout: nameLayout(13, ["Italic", ...SERIF]), paint: { "text-opacity": 0 } });
+  map.addLayer({ id: "names-sel", type: "symbol", source: "names", filter: none, layout: nameLayout(16, ["Bold", ...SERIF], { "text-padding": 8 }), paint: { "text-color": T("--ring-ink"), ...halo() } });
+  // the base stays quiet once a unit is picked (muted, under the ink of the picked unit and of its neighbors)
+  const nameFilters = (excluded) => {
+    for (const [id, rank] of NAMES) {
+      map.setFilter(id, ["all", ["==", ["get", "r"], rank], ["!", ["in", ["get", "s"], ["literal", excluded]]]]);
+      map.setPaintProperty(id, "text-color", nameColor(rank, excluded.length > 0));
+    }
+  };
   const repaint = () => {
     T = css();
     map.setPaintProperty("bg", "background-color", T("--ring-sea"));
@@ -170,6 +203,8 @@ export default async function (root, params) {
     for (const id of ["borders-casing", "nb-casing"]) map.setPaintProperty(id, "line-color", T("--ring-paper"));
     for (const id of ["nb-line", "nb-hl", "fua-line", "county-line", "context-line", "borders", "trace", "city-line"]) map.setPaintProperty(id, "line-color", T("--ring-ink"));
     map.updateImage("fua-hatch", hatch());
+    for (const [id, rank] of NAMES) { map.setPaintProperty(id, "text-color", nameColor(rank, !!ring)); map.setPaintProperty(id, "text-halo-color", T("--ring-paper")); }
+    map.setPaintProperty("names-sel", "text-color", T("--ring-ink")); map.setPaintProperty("names-sel", "text-halo-color", T("--ring-paper"));
   };
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   scheme.addEventListener("change", repaint);
@@ -327,11 +362,16 @@ export default async function (root, params) {
     map.setFilter("uat-line", ring.whole ? ["!", ids(ring.codes)] : null);
     map.setFilter("fua-hatch", ids(ring.fua.codes));
     labels.forEach((l) => l.node.remove());
+    // the DOM names of the neighbors sit on the same label points as the names layer, which keeps their place
     labels = ring.neighbors.slice(0, 15).map((n, i) => {
       const node = el("span", { class: "ring-name" }, n.name);
       labelsEl.append(node);
-      return { node, at: n.label, i, a: -1, w: node.offsetWidth, h: node.offsetHeight, hidden: false };
+      return { node, at: labelAt.get(n.siruta), i, a: -1, w: node.offsetWidth, h: node.offsetHeight, hidden: false };
     });
+    const named = labels.map((l) => ring.neighbors[l.i].siruta);
+    map.setFilter("names-sel", ids([ring.code]));
+    map.setFilter("names-ring", ids(named));
+    nameFilters([ring.code, ...ring.codes, ...ring.neighbors.map((n) => n.siruta)]);
     for (const b of [bPrev, bPlay, bNext, bRestart, ...dots]) b.disabled = false;
     box.setValue(ring.whole ? t("map.bucharest") : ring.name);
     renderAlt();
@@ -347,9 +387,11 @@ export default async function (root, params) {
   function deselect() {
     token++; stop(); closeChooser();
     ring = null; camKey = "";
+    nameFilters([]);
     map.removeFeatureState({ source: "uat" }); states.clear();
     for (const s of ["ring-bands", "ring-borders", "ring-lines", "ring-trace"]) map.getSource(s).setData(EMPTY);
     for (const l of ["nb-casing", "nb-line", "nb-hl", "city-fill", "fua-hatch"]) map.setFilter(l, none);
+    for (const l of ["names-sel", "names-ring"]) map.setFilter(l, none);
     map.setFilter("uat-line", null);
     labels.forEach((l) => l.node.remove()); labels = [];
     for (const b of [bPrev, bPlay, bNext, bRestart, ...dots]) b.disabled = true;
@@ -368,7 +410,6 @@ export default async function (root, params) {
       title.textContent = t("map.none.title"); text.textContent = t("map.none.text");
       tryEl.replaceChildren(...tryLinks(START).slice(1)); tryEl.hidden = false; coming.hidden = true;
       figure.hidden = true; chart.hidden = true; chart.replaceChildren(); counter.textContent = "";
-      showCities(true);
       dots.forEach((d) => d.removeAttribute("aria-current"));
       return;
     }
@@ -382,7 +423,6 @@ export default async function (root, params) {
     const f = stepFigure(ring, stepIdx, t, fmt);
     figure.hidden = !f;
     figure.replaceChildren(...(f ? [el("strong", {}, f.value), " ", el("span", {}, f.label)] : []));
-    showCities(false);
     chart.hidden = false;
     chart.dataset.kind = step.chart || "legend";
     chart.replaceChildren();
@@ -492,67 +532,6 @@ export default async function (root, params) {
   }
   map.on("move", place);
 
-  // ---------- the country view, before a city is picked: names by rank, then by population ----------
-  // Rank 0 Bucharest, 1 county seat municipalities, 2 other municipalities, 3 towns (and the sectors), 4 communes.
-  // A rank appears from its own zoom (later on a phone); among the names allowed, the higher rank and then the
-  // larger population keep their place, and a name that would touch a kept one is left out. Only the names inside
-  // the map view get a DOM node; the others are removed. The layer takes no clicks, so a click on a name picks
-  // the unit under it.
-  const RANK = { 1: 1, 4: 2, 2: 3, 6: 3, 3: 4 };
-  const RANK_ZOOM = [0, 0, 8.5, 8.5, 9.5], PHONE = 0.7, MAX_NAMES = [150, 45];
-  const cities = [{ code: BUCHAREST, name: "București", pop: popOf(BUCHAREST) ?? 0, rank: 0, rings: () => sectors.flatMap((c) => ringsOf(feat.get(c).geometry)) },
-    ...u.map((r) => ({ code: r.siruta, name: r.name, pop: popOf(r.siruta) ?? 0, rank: RANK[r.tip_siruta], rings: () => ringsOf(feat.get(r.siruta).geometry) }))]
-    .sort((a, b) => a.rank - b.rank || b.pop - a.pop || a.code.localeCompare(b.code));
-  for (const c of cities) {
-    let b = [180, 90, -180, -90];
-    for (const r of c.rings()) for (const q of r) b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[0]), Math.max(b[3], q[1])];
-    c.box = b;
-  }
-  const seatCount = cities.filter((c) => c.rank <= 1).length;
-  let shownCities = new Set(), cityMs = 0;
-  function placeCities() {
-    if (citiesEl.hidden) return;
-    const t0 = performance.now(), z = map.getZoom(), small = !wide(), zz = z - (small ? PHONE : 0);
-    // seats: a budget at the country zoom, all of them from zoom 7.5; then one more rank at a time
-    const budget = z >= 7.5 ? seatCount : z >= 6.6 ? (small ? 14 : 26) : small ? 6 : 13;
-    const maxRank = zz >= RANK_ZOOM[4] ? 4 : zz >= RANK_ZOOM[2] ? 3 : 1;
-    const vb = map.getBounds(), w = vb.getWest(), e = vb.getEast(), so = vb.getSouth(), n = vb.getNorth();
-    const cand = [];
-    for (let i = 0; i < cities.length; i++) {
-      const c = cities[i];
-      if (c.rank > maxRank) break;
-      if (c.rank <= 1 && i >= budget) continue;
-      if (c.box[2] < w || c.box[0] > e || c.box[3] < so || c.box[1] > n) continue;
-      c.at ||= labelPoint(c.rings());
-      if (c.at[0] < w || c.at[0] > e || c.at[1] < so || c.at[1] > n) continue;
-      cand.push(c);
-    }
-    // new nodes first, then one read of their sizes, then the placement, then the writes
-    const fresh = cand.filter((c) => !c.node);
-    for (const c of fresh) { c.node = el("span", { class: `ring-city ring-city-${c.rank}` }, c.name); citiesEl.append(c.node); }
-    for (const c of fresh) { c.w = c.node.offsetWidth; c.h = c.node.offsetHeight; }
-    const kept = [], next = new Set(), max = MAX_NAMES[small ? 1 : 0];
-    // from 700 px the text zone sits over the bottom of the map: no name goes under it
-    const mr = mapEl.getBoundingClientRect(), sr = small ? null : story.getBoundingClientRect();
-    for (const c of cand) {
-      if (kept.length >= max) break;
-      const p = map.project(c.at);
-      let hit = !!sr && p.x + mr.left > sr.left - c.w / 2 && p.x + mr.left < sr.right + c.w / 2 && p.y + mr.top > sr.top - c.h / 2 && p.y + mr.top < sr.bottom + c.h / 2;
-      if (!hit) for (const k of kept) if (Math.abs(k.x - p.x) < (k.w + c.w) / 2 + 6 && Math.abs(k.y - p.y) < (k.h + c.h) / 2 + 3) { hit = true; break; }
-      if (hit) continue;
-      kept.push({ x: p.x, y: p.y, w: c.w, h: c.h });
-      next.add(c);
-      c.node.style.transform = `translate(-50%, -50%) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
-      if (!c.node.isConnected) citiesEl.append(c.node);
-    }
-    for (const c of fresh) if (!next.has(c)) c.node.remove();
-    for (const c of shownCities) if (!next.has(c)) c.node.remove();
-    shownCities = next;
-    cityMs = performance.now() - t0;
-  }
-  function showCities(on) { if (citiesEl.hidden === !on) return; citiesEl.hidden = !on; if (on) placeCities(); }
-  map.on("move", placeCities);
-  placeCities();
 
   // ---------- the same without the map: the story as text and the neighbors table ----------
   function renderAlt() {
@@ -627,7 +606,7 @@ export default async function (root, params) {
   }
 
   // for app/tests (map.mjs, perf.mjs): read-only view of the state, and the ring builder for the all-units run
-  window.__uatMap = { map, geo: new Map([...feat].map(([s, f]) => [s, f.geometry])), cities: () => (citiesEl.hidden ? [] : [...shownCities]).map((c) => ({ code: c.code, name: c.name, pop: c.pop, rank: c.rank, at: c.at })), cityMs: () => cityMs,
+  window.__uatMap = { map, geo: new Map([...feat].map(([s, f]) => [s, f.geometry])), names: () => { const seen = new Map(); for (const f of map.queryRenderedFeatures({ layers: NAME_LAYERS })) if (!seen.has(f.properties.s)) seen.set(f.properties.s, { code: f.properties.s, name: f.properties.n, rank: f.layer.id === "names-sel" ? -1 : f.properties.r, pop: f.properties.p, layer: f.layer.id }); return [...seen.values()]; }, labelAt: (c) => labelAt.get(c),
     state: () => ({ code: ring?.code ?? null, step: stepIdx, playing, into, whole, n: ring?.n ?? 0, ms: ring?.ms ?? null, worker: workerOk }),
     build: (code) => { const m = describe(code); return local({ cityRings: m.codes.flatMap((c) => ringsOf(feat.get(c).geometry)), neighbors: m.neighbors.map((n) => ({ siruta: n.siruta, km: n.km, rings: ringsOf(feat.get(n.siruta).geometry) })) }); } };
 

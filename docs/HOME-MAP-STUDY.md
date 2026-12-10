@@ -91,7 +91,7 @@ What is done here, and whether each step is a standard method or a design choice
 | The point of a name | the middle of the widest stretch of the unit along a horizontal line through its largest ring | simple heuristic (the pole of inaccessibility would be the standard) | inside the unit for all 3,186 units |
 | Outlines of the county, of Bucharest and of the functional urban area | the edges with no pair inside the set (a dissolve on topology) | standard | `ring.test.mjs`, `check_ring.py` (the unpaired edges of the whole set are the outline of the country) |
 | The functional urban area | the units with the same `fua_id` as the picked unit (the row of Bucharest as a whole for the capital and its sectors), as an ink hatch and an outline | standard representation; membership is taken from Eurostat, not computed | `map.mjs`, `ring.test.mjs --all`: 32 centers, 1,368 other members, 6 sectors, 1,781 units in none |
-| Names on the country view | every unit has a rank (Bucharest, county seat municipalities, other municipalities, towns, communes) and a zoom from which the rank appears (about 13 seats at the country zoom, all seats from 7.5, municipalities and towns from 8.5, communes from 9.5, each about 0.7 later on a phone); within the view, rank and then population decide who keeps the place, and a name that would touch a kept one is left out. Type follows rank: larger and bolder for seats, smaller for towns, small light italics for communes. These are names of units; villages are not shown, because no open point per village is part of this repository | generalization by rank and zoom, own placement (the map has no glyph server) | `map.mjs`: ranks per zoom, no overlap, only names in view are rendered, 0.5 ms per move at the median |
+| Names of the units | a MapLibre symbol layer with its own collision detection, on one point per unit inside it (pole of inaccessibility, grid search with a priority queue, 20 m; `app/scripts/build_label_points.mjs` writes `app/data/uat_labels.json` from the polygons the map draws). Rank (Bucharest, county seat municipalities, other municipalities, towns and sectors, communes) sets the zoom a class appears from (0, 0, 7.5, 8.5, 10; 0.7 later on a phone), the size (17, 15, 13.5, 12.5, 11.5 px, about 1.1 between classes) and the weight (bold, semibold, regular, regular, italic); within a class the larger population keeps the place. The picked unit and its neighbors come first; the neighbors' visible names stay the DOM labels of the steps, and the layer only keeps their place. No glyph server: MapLibre draws the glyphs in the page from the same serif. These are names of units; villages are not shown | the place-label logic of OpenMapTiles / OpenFreeMap (class and rank decide the zoom and the size, a sort key decides the collision); own label points | `ring.test.mjs`: every point inside its unit; `map.mjs`: caps per zoom band, communes on Cluj, a new set after a pan, no name twice, contrast |
 | Timing | every step is a pure function of the step and the time in it | design choice, with one tested rule: the end of Play equals a direct entry | `ring.test.mjs` |
 
 Two departures from the usual way: the bands are computed in the browser on the simplified polygons, because they
@@ -141,6 +141,20 @@ their own. Units on the national border have no neighbors across it in the data.
   the story as text below the map uses the same sentences as the steps.
 
 ## 10. Design rules the map is held to
+
+Rules consulted for the names of the units (the campaign cartographic guide, sections 1 to 3, and its note on
+generalization by scale), adapted to an explorer of 3,186 units:
+
+| Rule | How it is applied here | Test or measure |
+|---|---|---|
+| P1, data colors are exclusive | names in ink or muted ink only, never the color of the city, of the bands or of the hatch | `map.mjs`: text colors of the six name layers are ink or muted, none is a data color |
+| P2, the base stays quiet | once a unit is picked the other names turn muted; the picked unit and its neighbors stay ink and take the place first | `map.mjs`: base names muted after a pick, the picked unit in its own layer |
+| P5 / P7, generalization by scale, few names | a class appears only from its zoom; caps on the names in view per zoom band: under 7.5 at most 30 (12 on a phone), 7.5 to 9.5 at most 45 (20), from 9.5 at most 45 (25); the caps win over density | `map.mjs`: names counted on eight views at 1280 px and five at 360 px, each under its cap |
+| Label hierarchy (section 3) | size about 1.1 between classes (17, 15, 13.5, 12.5, 11.5 px) and weight from bold to italic; nothing under 11 px | the layer definitions in `views/map.js` |
+| Halo in the map paper | 1.6 px halo in the paper color, light and dark | `map.mjs`: halo color = paper |
+| Contrast (WCAG 1.4.3) | ink and muted on the paper halo | `map.mjs`: 4.5:1 or more in both themes |
+| Diacritics | names from SIRUTA with ș and ț (comma below), drawn by the browser | `map.mjs`: București, Iași, Timișoara in the start view |
+| Collision with the step labels | the neighbors' names are reserved in the layer, so no map name lands on a step label and no unit is named twice | `map.mjs` |
 
 | Rule | Status | How |
 |---|---|---|

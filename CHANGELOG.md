@@ -32,6 +32,12 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
   on its own. Nothing is selected, and no history entry is added, until a button is pressed. Clicks outside Bucharest
   work as before. Without a mouse, the table of a sector links to all of Bucharest, and the table of Bucharest lists
   the six sectors as links. `map.mjs` and `a11y.mjs` (axe with the dialog open) check it.
+- App, home map: the names of all 3,186 units are a MapLibre symbol layer with its own collision detection, shown as
+  many as fit under a cap per zoom band, at every zoom and after every pan, also once a unit is picked (the DOM names
+  of the country view are gone). One point per unit, inside it, from the polygons the map draws
+  (`app/scripts/build_label_points.mjs`, new file `app/data/uat_labels.json`). Rank sets the zoom, size and weight;
+  population decides within a rank; the picked unit and its neighbors come first, and the neighbors' names stay the
+  step labels. No glyph server: the glyphs are drawn in the page from the same serif.
 
 ## 2026-07-09 (published 2026-12-10)
 

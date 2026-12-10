@@ -191,11 +191,15 @@ const sectors6 = ["179141", "179150", "179169", "179178", "179187", "179196"];
         const c = [(r[i][0] + r[i - 1][0]) / 2, (r[i][1] + r[i - 1][1]) / 2], d = Math.hypot(c[0] - 26.1, c[1] - 44.43);
         if (d < best) { best = d; mid = c; }
       }
+      // the names layers are set aside for the color reading (a name may sit on that border); restored below
+      const names = m.getStyle().layers.filter((l) => l.type === "symbol").map((l) => l.id);
+      for (const l of names) m.setLayoutProperty(l, "visibility", "none");
       const q = m.project(mid), lines = m.getStyle().layers.filter((l) => l.type === "line").map((l) => l.id);
       const hits = m.queryRenderedFeatures([[q.x - 3, q.y - 3], [q.x + 3, q.y + 3]], { layers: lines }).map((f) => f.layer.id);
       m.triggerRepaint(); await new Promise((res) => m.once("render", res));
       const gl = m.painter.context.gl, k = devicePixelRatio, px = new Set();
       for (let dx = -6; dx <= 6; dx++) for (const dy of [-1, 0, 1]) { const a = new Uint8Array(4); gl.readPixels(Math.round((q.x + dx) * k), Math.round(gl.drawingBufferHeight - (q.y + dy) * k), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, a); px.add(a.slice(0, 3).join(",")); }
+      for (const l of names) m.setLayoutProperty(l, "visibility", "visible");
       return { step: stepNo, hits, colors: [...px] };
     }, step));
   }
@@ -336,88 +340,86 @@ for (const [width, lang] of [[1280, "en"], [360, "ro"]]) {
   await done(p, "360 px run");
 }
 
-// ---- 12. the country view: city names by population, more when zoomed in, gone once a city is picked ----
+// ---- 12. names of the units: a MapLibre symbol layer, density by zoom under a cap per band ----
+// Caps (names rendered in the map view; desktop 1280 x 900 / phone 360 x 740), adapted from the campaign guide
+// (labels.maxPerStep) to an explorer of 3,186 units: country view (zoom < 7.5) 30 / 12, region (7.5 to 9.5) 45 / 20,
+// county and closer (9.5 and up) 45 / 25.
 const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, k) => k - m); return (x + 0.05) / (y + 0.05); };
+const CAPS = { desktop: [30, 45, 45], phone: [12, 20, 25] };
+const band = (z) => (z < 7.5 ? 0 : z < 9.5 ? 1 : 2);
+// the names placed by MapLibre once the tiles and the placement have settled
+const names = (p) => p.evaluate(async () => {
+  const m = window.__uatMap.map; let last = "", same = 0;
+  for (let i = 0; i < 80 && same < 3; i++) { await new Promise((r) => setTimeout(r, 300)); const k = m.areTilesLoaded() ? window.__uatMap.names().map((x) => x.code).sort().join() : "?"; same = k === last ? same + 1 : 0; last = k; }
+  return { z: m.getZoom(), list: window.__uatMap.names() };
+});
+const jump = (p, center, zoom) => p.evaluate(([c, z]) => window.__uatMap.map.jumpTo({ center: c, zoom: z }), [center, zoom]);
 for (const theme of ["light", "dark"]) {
   const p = await open({ reducedMotion: "reduce", colorScheme: theme }, "#/", "ro");
-  await p.waitForTimeout(600);
-  const view = () => p.evaluate(() => {
-    const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-    const shown = [...document.querySelectorAll(".ring-city")].filter((n) => n.style.visibility !== "hidden" && !n.parentElement.hidden);
-    const rects = shown.map(box), map = box(document.querySelector("#map")), story = box(document.querySelector(".ring-story"));
-    let overlap = 0;
-    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (rects[i].l < rects[j].r && rects[j].l < rects[i].r && rects[i].t < rects[j].b && rects[j].t < rects[i].b) overlap++;
-    const cs = getComputedStyle(document.querySelector(".ring")), one = shown[0] && getComputedStyle(shown[0]);
-    return { list: window.__uatMap.cities(), names: shown.map((n) => n.textContent), overlap, inside: rects.every((r) => r.l >= map.l && r.r <= map.r && r.t >= map.t && r.b <= map.b),
-      underText: rects.filter((r) => r.l < story.r && story.l < r.r && r.t < story.b && story.t < r.b).length, size: Math.min(...shown.map((n) => parseFloat(getComputedStyle(n).fontSize))),
-      ink: cs.getPropertyValue("--ring-ink").trim(), paper: cs.getPropertyValue("--ring-paper").trim(), halo: one?.textShadow !== "none", bg: one?.backgroundColor, events: getComputedStyle(document.querySelector(".ring-cities")).pointerEvents,
-      layers: window.__uatMap.map.getStyle().layers.length };
+  const start = await names(p);
+  const munis = start.list.filter((x) => x.rank <= 2);
+  check(`${theme}: at the start zoom (${start.z.toFixed(1)}) at least 15 municipality names, Bucharest first in priority, with diacritics, and no commune`,
+    munis.length >= 15 && start.list.every((x) => x.rank <= 2) && ["București", "Iași", "Timișoara"].every((n) => start.list.some((x) => x.name === n)), `${start.list.length}: ${start.list.map((x) => x.name).join(", ")}`);
+  const counts = [], over = [];
+  for (const [c, z] of [[null, null], [[24.8, 45.9], 7], [[24.5, 46], 8], [[23.6, 46.77], 9], [[23.6, 46.77], 9.6], [[23.6, 46.77], 10.5], [[26.1, 44.43], 11], [[21.9, 47.05], 11.5]]) {
+    if (c) await jump(p, c, z);
+    const r = await names(p);
+    counts.push(`z${r.z.toFixed(1)}:${r.list.length}`);
+    if (r.list.length > CAPS.desktop[band(r.z)]) over.push(`z${r.z.toFixed(1)} ${r.list.length} > ${CAPS.desktop[band(r.z)]}`);
+  }
+  check(`${theme}: the names rendered stay under the cap of every zoom band (30, 45, 45)`, !over.length, `${counts.join(" ")} ${over.join(" ")}`);
+  if (theme === "light") console.log(`     names in view, 1280 px: ${counts.join(", ")}`);
+  await jump(p, [23.6, 46.77], 10.2);
+  const cluj = await names(p);
+  check(`${theme}: zoomed on Cluj (10.2) the communes appear too`, cluj.list.some((x) => x.rank === 4) && cluj.list.some((x) => x.name === "Cluj-Napoca"), cluj.list.map((x) => x.name).join(", "));
+  await jump(p, [24.1, 46.77], 10.2);
+  const moved = await names(p), a = new Set(cluj.list.map((x) => x.code)), b = new Set(moved.list.map((x) => x.code));
+  check(`${theme}: after a pan the set of names changes`, [...b].some((c) => !a.has(c)) && [...a].some((c) => !b.has(c)), `${a.size} -> ${b.size}`);
+  // P1 and contrast: the names are ink or muted (never a data color) on a halo of the map paper, 4.5:1 or more
+  const col = await p.evaluate(() => {
+    const m = window.__uatMap.map, cs = getComputedStyle(document.querySelector(".ring")), v = (k) => cs.getPropertyValue(k).trim();
+    return { ink: v("--ring-ink"), muted: v("--ring-muted"), paper: v("--ring-paper"), data: [v("--ring-city"), v("--ring-near"), v("--ring-far")],
+      text: ["names-0", "names-1", "names-2", "names-3", "names-4", "names-sel"].map((l) => m.getPaintProperty(l, "text-color")), halo: ["names-1", "names-4"].map((l) => m.getPaintProperty(l, "text-halo-color")) };
   });
-  const v = await view();
-  check(`${theme}: the country view names Bucharest first, then 9 to 14 county seats by population, with diacritics`,
-    v.list[0]?.code === "179132" && v.list.length >= 10 && v.list.length <= 15 && v.list.slice(1).every((c, i, a) => i === 0 || a[i - 1].pop >= c.pop) && v.names.includes("Iași") && v.names.includes("Timișoara") && v.names.includes("București"), v.names.join(", "));
-  check(`${theme}: no name touches another, none leaves the map or sits under the text zone`, v.overlap === 0 && v.inside && v.underText === 0, JSON.stringify([v.overlap, v.inside, v.underText]));
-  check(`${theme}: names are ink on a paper halo, no box, 13 px or more, contrast 4.5:1 or more, and take no clicks`,
-    v.size >= 13 && v.halo && v.bg === "rgba(0, 0, 0, 0)" && contrast(v.ink, v.paper) >= 4.5 && v.events === "none", `${v.size}px ${contrast(v.ink, v.paper).toFixed(1)}:1 ${v.bg} ${v.events}`);
+  check(`${theme}: names in ink or muted on a paper halo, never a data color, contrast 4.5:1 or more`,
+    col.text.every((c) => c === col.ink || c === col.muted) && col.text.every((c) => !col.data.includes(c)) && col.halo.every((h) => h === col.paper) && contrast(col.ink, col.paper) >= 4.5 && contrast(col.muted, col.paper) >= 4.5,
+    `${JSON.stringify(col)} ink ${contrast(col.ink, col.paper).toFixed(1)}:1 muted ${contrast(col.muted, col.paper).toFixed(1)}:1`);
   if (theme === "light") {
-    await p.evaluate(() => { const m = window.__uatMap.map; m.jumpTo({ center: [25, 46], zoom: m.getZoom() + 1.3 }); });
-    await p.waitForTimeout(300);
-    const z = await view();
-    check("zooming in brings more names, still without overlap", z.names.length > v.names.length && z.overlap === 0, `${v.names.length} -> ${z.names.length}`);
-    // ---- names by rank: towns from zoom 8.5, communes from 9.5, later on a phone; only the view is rendered ----
-    const tier = (zoom) => p.evaluate(async (zm) => {
-      const m = window.__uatMap.map; m.jumpTo({ center: [23.6, 46.77], zoom: zm }); await new Promise((r) => setTimeout(r, 150));
-      const list = window.__uatMap.cities(), nodes = [...document.querySelectorAll(".ring-city")], cs = getComputedStyle(document.querySelector(".ring"));
-      const rects = nodes.map((e) => e.getBoundingClientRect()); let overlap = 0;
-      for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (rects[i].left < rects[j].right && rects[j].left < rects[i].right && rects[i].top < rects[j].bottom && rects[j].top < rects[i].bottom) overlap++;
-      const style = (r) => { const e = document.querySelector(`.ring-city-${r}`); if (!e) return null; const c = getComputedStyle(e); return { px: parseFloat(c.fontSize), italic: c.fontStyle === "italic", weight: +c.fontWeight, color: c.color }; };
-      return { ranks: [...new Set(list.map((c) => c.rank))].sort().join(""), n: list.length, dom: nodes.length, overlap, ordered: list.every((c, i) => i === 0 || list[i - 1].rank <= c.rank),
-        s1: style(1), s3: style(3), s4: style(4), muted: cs.getPropertyValue("--ring-muted").trim(), paper: cs.getPropertyValue("--ring-paper").trim() };
-    }, zoom);
-    const z8 = await tier(8), z9 = await tier(9), z105 = await tier(10.5);
-    check("zoom 8 shows only county seats; zoom 9 adds the other municipalities and towns; zoom 10.5 adds the communes", z8.ranks === "1" && /^1?2?3$/.test(z9.ranks) && z105.ranks.endsWith("4") && z105.n > z9.n, JSON.stringify([z8.ranks, z9.ranks, z105.ranks, z9.n, z105.n]));
-    check("only the names in view have a DOM node, none overlaps, higher ranks keep their place first", [z9, z105].every((t) => t.dom === t.n && t.dom <= 150 && t.overlap === 0 && t.ordered), JSON.stringify([z9.dom, z105.dom, z105.overlap]));
-    check("type by rank: seats larger and bolder than towns, communes smaller, italic, lighter, 11 px or more",
-      z105.s4 && z9.s3 && z105.s4.italic && z105.s4.px >= 11 && z105.s4.px < z9.s3.px && (!z9.s1 || (z9.s1.px > z9.s3.px && z9.s1.weight > z9.s3.weight)) && z105.s4.color !== z9.s3.color, JSON.stringify([z9.s1, z9.s3, z105.s4]));
-    const perf = await p.evaluate(async () => {
-      const m = window.__uatMap.map, ms = [];
-      for (let i = 0; i < 80; i++) { m.jumpTo({ center: [23.2 + i * 0.03, 46.5 + (i % 9) * 0.03], zoom: 8.6 + (i % 20) * 0.1 }); ms.push(window.__uatMap.cityMs()); await new Promise((r) => requestAnimationFrame(r)); }
-      ms.sort((a, b) => a - b); return { median: ms[40], p95: ms[76], max: ms[79], nodes: document.querySelectorAll(".ring-city").length };
-    });
-    console.log(`     names, 1280 px, 80 pan and zoom moves between zoom 8.6 and 10.5: median ${perf.median.toFixed(1)} ms, p95 ${perf.p95.toFixed(1)} ms, max ${perf.max.toFixed(1)} ms per move, ${perf.nodes} nodes at the end`);
-    check("placing the names takes under 8 ms per move at the median and under 30 ms at worst (1280 px)", perf.median < 8 && perf.max < 30, JSON.stringify(perf));
-    await p.evaluate(() => { location.hash = "#/?siruta=999999"; });
-    await p.waitForTimeout(500);
-    const iasi = await p.evaluate(() => { const n = [...document.querySelectorAll(".ring-city")].find((x) => x.textContent === "Iași").getBoundingClientRect(); return { x: n.left + n.width / 2, y: n.top + n.height / 2 }; });
+    // a click on a name picks the unit under it
+    await jump(p, [27.4, 47.2], 8.2);
+    await names(p);
+    const iasi = await p.evaluate(() => { const m = window.__uatMap.map, c = m.getCanvas().getBoundingClientRect(), q = m.project(window.__uatMap.labelAt("95060")); return { x: c.left + q.x, y: c.top + q.y }; });
     await p.mouse.click(iasi.x, iasi.y);
     await selected(p, "95060");
-    const after = await p.evaluate(() => ({ hidden: document.querySelector(".ring-cities").hidden, layers: window.__uatMap.map.getStyle().layers.length, nameBg: getComputedStyle(document.querySelector(".ring-name")).backgroundColor }));
-    check("a click on a name picks that city; the names then hide by state, with the same layers; neighbor names have no box", after.hidden && after.layers === v.layers && after.nameBg === "rgba(0, 0, 0, 0)", JSON.stringify(after));
-    await p.evaluate(() => { location.hash = "#/"; });
-    await p.waitForFunction(() => window.__uatMap.state().code === null);
-    check("the names come back when no city is picked", (await view()).names.length >= 10);
+    // the picked unit and its neighbors: one name each (the neighbors' names are the step labels; the layer only
+    // keeps their place, invisible), and the base turns muted
+    await p.evaluate(() => { location.hash = "#/?siruta=54975&step=2"; });
+    await selected(p, "54975");
+    const sel = await names(p);
+    const dom = await p.$$eval(".ring-name", (n) => n.map((x) => x.textContent));
+    const visible = sel.list.filter((x) => x.layer !== "names-ring");
+    const dupe = visible.filter((x) => dom.includes(x.name)).map((x) => x.name), counts2 = new Map();
+    for (const x of visible) counts2.set(x.name, (counts2.get(x.name) || 0) + 1);
+    check("light: no unit is named twice, the picked unit once in its own layer, no neighbor both as a step label and as a map name",
+      !dupe.length && [...counts2.values()].every((k) => k === 1) && visible.filter((x) => x.name === "Cluj-Napoca").length === 1 && visible.find((x) => x.name === "Cluj-Napoca").layer === "names-sel", `${dupe.join(", ")} ${visible.map((x) => `${x.name}/${x.layer}`).join(", ")}`);
+    check("light: with a unit picked the base names are muted (the picked unit and its neighbors stay ink)",
+      (await p.evaluate(() => window.__uatMap.map.getPaintProperty("names-1", "text-color"))) === col.muted);
   }
-  if (theme === "dark") {
-    const d = await p.evaluate(async () => { const m = window.__uatMap.map; m.jumpTo({ center: [23.6, 46.77], zoom: 10.5 }); await new Promise((r) => setTimeout(r, 150)); const cs = getComputedStyle(document.querySelector(".ring")); return [cs.getPropertyValue("--ring-muted").trim(), cs.getPropertyValue("--ring-paper").trim()]; });
-    check("dark: commune names keep 4.5:1 against the paper", contrast(d[0], d[1]) >= 4.5, `${contrast(d[0], d[1]).toFixed(1)}:1`);
-  } else check("light: commune names keep 4.5:1 against the paper", contrast("#5a5348", "#f6f1e6") >= 4.5 && v.ink === "#23211d", `${contrast("#5a5348", "#f6f1e6").toFixed(1)}:1`);
-  await done(p, `country view ${theme}`);
+  await done(p, `names ${theme}`);
 }
 {
-  // a phone shows each rank later, and fewer names
+  // a phone shows each class later, and fewer names
   const p = await open({ viewport: { width: 360, height: 740 }, reducedMotion: "reduce" }, "#/", "ro");
-  await p.waitForTimeout(500);
-  const at = (zoom) => p.evaluate(async (zm) => { const m = window.__uatMap.map; m.jumpTo({ center: [25.98, 44.98], zoom: zm }); await new Promise((r) => setTimeout(r, 150)); const l = window.__uatMap.cities(); return { ranks: [...new Set(l.map((c) => c.rank))].sort().join(""), n: l.length, dom: document.querySelectorAll(".ring-city").length }; }, zoom);
-  const a = await at(9), b = await at(9.9), c = await at(10.6);
-  check("360 px: towns from zoom 9.2 and communes from 10.2, at most 45 names", !/[234]/.test(a.ranks) && /[23]/.test(b.ranks) && !b.ranks.includes("4") && c.ranks.includes("4") && c.n <= 45 && c.dom === c.n, JSON.stringify([a, b, c]));
-  const perf = await p.evaluate(async () => {
-    const m = window.__uatMap.map, ms = [];
-    for (let i = 0; i < 80; i++) { m.jumpTo({ center: [23.2 + i * 0.03, 46.5 + (i % 9) * 0.03], zoom: 9.3 + (i % 20) * 0.1 }); ms.push(window.__uatMap.cityMs()); await new Promise((r) => requestAnimationFrame(r)); }
-    ms.sort((x, y) => x - y); return { median: ms[40], p95: ms[76], max: ms[79] };
-  });
-  console.log(`     names, 360 px, 80 pan and zoom moves between zoom 9.3 and 11.2: median ${perf.median.toFixed(1)} ms, p95 ${perf.p95.toFixed(1)} ms, max ${perf.max.toFixed(1)} ms per move`);
-  check("placing the names takes under 8 ms per move at the median and under 30 ms at worst (360 px)", perf.median < 8 && perf.max < 30, JSON.stringify(perf));
+  const counts = [], over = [];
+  for (const [c, z] of [[null, null], [[24.5, 46], 8], [[23.1, 47.2], 10], [[23.1, 47.2], 11], [[26.1, 44.43], 11.5]]) {
+    if (c) await jump(p, c, z);
+    const r = await names(p);
+    counts.push(`z${r.z.toFixed(1)}:${r.list.length}${r.list.some((x) => x.rank === 4) ? "c" : ""}`);
+    if (r.list.length > CAPS.phone[band(r.z)]) over.push(`z${r.z.toFixed(1)} ${r.list.length} > ${CAPS.phone[band(r.z)]}`);
+  }
+  console.log(`     names in view, 360 px: ${counts.join(", ")} (c = communes shown)`);
+  check("360 px: names under the phone caps (12, 20, 25); no commune at zoom 10, communes at 11 (from 10.7 on a phone; Sălaj)", !over.length && !counts[2].endsWith("c") && counts[3].endsWith("c"), `${counts.join(" ")} ${over.join(" ")}`);
   await done(p, "names on a phone");
 }
 

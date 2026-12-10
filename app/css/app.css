@@ -204,16 +204,10 @@ main .ring-dots li, main .ring-multiples li { max-width: none; }
   border: 1px solid var(--ring-ink); border-radius: 4px; cursor: pointer; white-space: nowrap; }
 .ring-choose-opt[aria-current] { cursor: default; font-weight: 600; border-style: dashed; }
 /* names on the map: ink serif with a paper halo, no box (neighbors in italics, cities upright) */
-.ring-name, .ring-city { position: absolute; left: 0; top: 0; color: var(--ring-ink); white-space: nowrap;
+.ring-name { position: absolute; left: 0; top: 0; color: var(--ring-ink); white-space: nowrap;
   text-shadow: 0 0 2px var(--ring-paper), 1.5px 0 0 var(--ring-paper), -1.5px 0 0 var(--ring-paper), 0 1.5px 0 var(--ring-paper), 0 -1.5px 0 var(--ring-paper),
     1px 1px 0 var(--ring-paper), -1px 1px 0 var(--ring-paper), 1px -1px 0 var(--ring-paper), -1px -1px 0 var(--ring-paper); }
 .ring-name { font: italic 13px var(--serif); opacity: 0; }
-/* rank on the country view: Bucharest, county seats, other municipalities, towns, communes */
-.ring-city { font: 12.5px var(--serif); letter-spacing: .01em; }
-.ring-city-0 { font-size: 16px; font-weight: 700; }
-.ring-city-1 { font-size: 14px; font-weight: 600; }
-.ring-city-2 { font-size: 13.5px; }
-.ring-city-4 { font: italic 11.5px var(--serif); color: var(--ring-muted); }
 .ring-legend { list-style: none; margin: 0; padding: 0; font-size: .78rem; line-height: 1.35; }
 main .ring-legend li { max-width: 17rem; display: grid; grid-template-columns: 26px 1fr; gap: .45rem; align-items: center; margin: .12rem 0; }
 .ring-chartzone > * + .ring-legend { margin-top: .5rem; padding-top: .4rem; border-top: 1px solid var(--ring-rule); }

@@ -149,6 +149,16 @@ check("suggestions are the same every time for one code", flat(suggestions("5497
   console.log(`Bucharest as a whole: ${nbs.length} neighbors along a line, ${all.length - nbs.length} at a point; shared border ${sumKm.toFixed(3)} km (official), drawn ${derived.toFixed(1)} km; longest ${byCode.get(nbs[0].other).name} ${nbs[0].km.toFixed(3)} km; ${multi.length} neighbors touch more than one sector`);
 }
 
+// ---- the label points of the names layer: one per unit, inside it ----
+{
+  const geo = JSON.parse(fs.readFileSync(`${ROOT}app/data/uat_geo.json`, "utf8")), lbl = JSON.parse(fs.readFileSync(`${ROOT}app/data/uat_labels.json`, "utf8"));
+  const rings = new Map(geo.features.map((f) => [f.properties.s, ringsOf(f.geometry)]));
+  const sectors = ["179141", "179150", "179169", "179178", "179187", "179196"];
+  const out = lbl.features.filter((f) => !inside(f.geometry.coordinates, f.properties.s === "179132" ? sectors.flatMap((c) => rings.get(c)) : rings.get(f.properties.s)));
+  check("label points: 3,186 units plus Bucharest as a whole, each inside its unit, with a name and a rank", lbl.features.length === 3187 && !out.length && new Set(lbl.features.map((f) => f.properties.s)).size === 3187
+    && lbl.features.every((f) => f.properties.n && f.properties.r >= 0 && f.properties.r <= 4), `${lbl.features.length} points, ${out.length} outside`);
+}
+
 // ---- every unit ----
 if (process.argv.includes("--all")) {
   const geo = JSON.parse(fs.readFileSync(`${ROOT}app/data/uat_geo.json`, "utf8"));
