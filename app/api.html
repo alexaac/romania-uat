@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romania UAT: try the JSON API</title>
+<meta name="description" content="Pick any Romanian administrative unit and see its record from the static JSON API: population, urbanization and neighbors with border lengths.">
+<link rel="icon" href="assets/favicon.ico">
+<style>
+:root { --bg:#fff; --fg:#1a1a2e; --muted:#4a4f63; --line:#c9ccd6; --panel:#f3f4f8; --link:#1f4fb8; --focus:#b3006b; --accent:#1f6f8b; --sel:#c2410c;
+  --serif: Georgia, "Noto Serif", serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .4rem .6rem; z-index: 9; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 1.2rem; }
+header { padding-top: 1.6rem; display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; margin: 0; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+.lead { color: var(--muted); margin: .4rem 0 1.2rem; max-width: 60ch; }
+.lang button { background: none; border: 1px solid var(--line); color: var(--fg); padding: .25rem .6rem; min-height: 32px; border-radius: 4px; cursor: pointer; font: inherit; }
+.lang button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; background: var(--panel); padding: 1rem; border-radius: 6px; }
+form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+form .field { flex: 1 1 320px; }
+input[type=text] { width: 100%; font: inherit; padding: .55rem .7rem; min-height: 44px; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--fg); }
+button.go, button.copy { font: inherit; min-height: 44px; padding: .5rem 1rem; border-radius: 4px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; }
+button.copy { background: var(--bg); color: var(--fg); min-height: 36px; padding: .3rem .8rem; }
+.hint { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; flex-basis: 100%; }
+.quick { margin: .6rem 0 0; display: flex; gap: .4rem; flex-wrap: wrap; }
+.quick button { font: inherit; font-size: .9rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; min-height: 32px; cursor: pointer; color: var(--fg); }
+#status { min-height: 1.5rem; margin: .8rem 0 0; color: var(--muted); }
+#status.err { color: var(--sel); }
+.card h2 { margin-top: 1rem; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); padding-bottom: .3rem; }
+th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.bar { display: inline-block; height: .55rem; background: var(--accent); border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
+td button.link { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+pre { background: var(--panel); padding: .8rem 1rem; border-radius: 6px; overflow: auto; font-size: .86rem; line-height: 1.45; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+details summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+footer { color: var(--muted); font-size: .9rem; padding-top: 2rem; padding-bottom: 2rem; }
+@media (prefers-reduced-motion: no-preference) { .card { animation: fade .25s ease-out; } @keyframes fade { from { opacity: 0; } to { opacity: 1; } } }
+</style>
+</head>
+<body>
+<a class="skip" href="#q" data-t="skip">Skip to the search</a>
+<header>
+  <h1 data-t="title">Try the JSON API</h1>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button> <button type="button" data-lang="ro">RO</button></div>
+</header>
+<main id="main">
+  <p class="lead" data-t="lead">Pick any of Romania's 3,186 administrative units. The page reads its record from the static JSON API, the same file your website or script can read: no key, no server.</p>
+
+  <form id="f" autocomplete="off">
+    <div class="field">
+      <label for="q" data-t="label">Town, commune or SIRUTA code</label>
+      <input type="text" id="q" list="units" aria-describedby="hint" required>
+      <datalist id="units"></datalist>
+    </div>
+    <button class="go" type="submit" data-t="go">Show the record</button>
+    <p class="hint" id="hint" data-t="hint">Start typing a name (diacritics optional) or a SIRUTA code, then pick from the list.</p>
+  </form>
+  <div class="quick" role="group" aria-labelledby="quick-l"><span id="quick-l" data-t="quick">Examples:</span>
+    <button type="button" data-s="54975">Cluj-Napoca</button> <button type="button" data-s="179141">București Sectorul 1</button>
+    <button type="button" data-s="57706">Florești</button> <button type="button" data-s="1017">Alba Iulia</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="out" class="card" hidden aria-labelledby="u-name"></section>
+
+  <h2 data-t="code.h">Use it in your code</h2>
+  <div class="code-head"><span data-t="code.js">JavaScript, in any web page:</span><button class="copy" type="button" data-copy="js" data-t="copy">Copy</button></div>
+  <pre><code id="code-js"></code></pre>
+  <div class="code-head"><span data-t="code.py">Python, standard library only:</span><button class="copy" type="button" data-copy="py" data-t="copy">Copy</button></div>
+  <pre><code id="code-py"></code></pre>
+  <p data-t="more">All endpoints, the CSV and Parquet tables and their licenses are in the <a href="https://github.com/alexaac/romania-uat#api">README</a>. The map explorer is <a href="./">here</a>.</p>
+</main>
+<footer>
+  <p data-t="foot">Data: ANCPI (boundaries), INS (population on 1 January 2026), Eurostat (degree of urbanization, 2024), CC BY 4.0. Code: Apache-2.0. MapTheClouds.</p>
+</footer>
+<script>
+(() => {
+  const API = "https://alexaac.github.io/romania-uat/api/v1/";
+  const T = {
+    en: { skip: "Skip to the search", title: "Try the JSON API", lead: "Pick any of Romania's 3,186 administrative units. The page reads its record from the static JSON API, the same file your website or script can read: no key, no server.",
+      label: "Town, commune or SIRUTA code", go: "Show the record", hint: "Start typing a name (diacritics optional) or a SIRUTA code, then pick from the list.", quick: "Examples:",
+      "code.h": "Use it in your code", "code.js": "JavaScript, in any web page:", "code.py": "Python, standard library only:", copy: "Copy", copied: "Copied",
+      more: "All endpoints, the CSV and Parquet tables and their licenses are in the <a href=\"https://github.com/alexaac/romania-uat#api\">README</a>. The map explorer is <a href=\"./\">here</a>.",
+      foot: "Data: ANCPI (boundaries), INS (population on 1 January 2026), Eurostat (degree of urbanization, 2024), CC BY 4.0. Code: Apache-2.0. MapTheClouds.",
+      loading: "Loading the list of units...", ready: "{n} units loaded. Pick one.", fetching: "Reading {url}", shown: "{name}: record shown, {n} neighbors.", notfound: "No unit matches \"{q}\". Try another spelling or a SIRUTA code.",
+      neterr: "The API could not be reached ({e}). Check the connection and try again.", bucharest: "Bucharest as a whole (179132) has no file of its own: each of the six sectors has one, and the total is in meta.json (bucharest_total).",
+      county: "County", level: "Level", area: "Area", pop: "Population", popnote: "by domicile, {d}, INS", degurba: "Degree of urbanization (Eurostat 2024)", fua: "Functional urban area", none: "not classified",
+      nbcap: "{n} neighbors, {km} km of shared border in all", nb: "Neighbor", nbc: "County", km: "Border (km)", point: "touches at a point", exclave: "via an exclave", raw: "The raw JSON", endpoint: "Endpoint" },
+    ro: { skip: "Sari la căutare", title: "Încearcă API-ul JSON", lead: "Alege oricare dintre cele 3.186 de unități administrative ale României. Pagina îi citește fișa din API-ul JSON static, același fișier pe care îl poate citi site-ul sau scriptul tău: fără cheie, fără server.",
+      label: "Oraș, comună sau cod SIRUTA", go: "Arată fișa", hint: "Începe să scrii un nume (diacriticele sunt opționale) sau un cod SIRUTA, apoi alege din listă.", quick: "Exemple:",
+      "code.h": "Folosește-l în codul tău", "code.js": "JavaScript, în orice pagină web:", "code.py": "Python, doar biblioteca standard:", copy: "Copiază", copied: "Copiat",
+      more: "Toate adresele, tabelele CSV și Parquet și licențele lor sunt în <a href=\"https://github.com/alexaac/romania-uat#api\">README</a>. Harta e <a href=\"./\">aici</a>.",
+      foot: "Date: ANCPI (limite), INS (populația la 1 ianuarie 2026), Eurostat (gradul de urbanizare, 2024), CC BY 4.0. Cod: Apache-2.0. MapTheClouds.",
+      loading: "Se încarcă lista unităților...", ready: "{n} unități încărcate. Alege una.", fetching: "Citesc {url}", shown: "{name}: fișa afișată, {n} vecini.", notfound: "Nicio unitate nu se potrivește cu „{q}”. Încearcă altă scriere sau un cod SIRUTA.",
+      neterr: "API-ul nu a putut fi citit ({e}). Verifică legătura și încearcă din nou.", bucharest: "Bucureștiul întreg (179132) nu are fișier propriu: fiecare dintre cele șase sectoare are unul, iar totalul e în meta.json (bucharest_total).",
+      county: "Județ", level: "Nivel", area: "Suprafață", pop: "Populație", popnote: "după domiciliu, {d}, INS", degurba: "Gradul de urbanizare (Eurostat 2024)", fua: "Zona urbană funcțională", none: "neclasificat",
+      nbcap: "{n} vecini, {km} km de graniță comună în total", nb: "Vecin", nbc: "Județ", km: "Graniță (km)", point: "se atinge într-un punct", exclave: "printr-o exclavă", raw: "JSON-ul brut", endpoint: "Adresa" } };
+  const DEG = { en: { 1: "cities", 2: "towns and suburbs", 3: "rural areas" }, ro: { 1: "orașe", 2: "orașe mici și suburbii", 3: "zone rurale" } };
+  const qs = new URLSearchParams(location.search);
+  let L = qs.get("lang") === "ro" || (!qs.get("lang") && /^ro/i.test(navigator.language)) ? "ro" : "en";
+  let units = [], last = null, cur = "54975";
+  const $ = (s) => document.querySelector(s);
+  const t = (k, v = {}) => (T[L][k] ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+  const nf = (x, d = 0) => new Intl.NumberFormat(L === "ro" ? "ro-RO" : "en-US", { maximumFractionDigits: d, minimumFractionDigits: d }).format(x);
+  const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const status = (m, err = false) => { const s = $("#status"); s.textContent = m; s.classList.toggle("err", err); };
+
+  function applyLang() {
+    document.documentElement.lang = L;
+    document.querySelectorAll("[data-t]").forEach((n) => { const v = t(n.dataset.t); if (/<a /.test(v)) n.innerHTML = v; else n.textContent = v; });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
+    document.querySelector(".lang").setAttribute("aria-label", L === "ro" ? "Limba" : "Language");
+    document.title = L === "ro" ? "UAT România: încearcă API-ul JSON" : "Romania UAT: try the JSON API";
+    codes(cur); if (last) render(last, false);
+  }
+  function codes(s) {
+    $("#code-js").textContent = `const r = await fetch("${API}uat/${s}.json");\nconst uat = await r.json();\nconsole.log(uat.name, uat.population.value);\nconsole.log(uat.neighbors.map((n) => \`\${n.name}: \${n.border_km} km\`));`;
+    $("#code-py").textContent = `import json, urllib.request\nuat = json.load(urllib.request.urlopen("${API}uat/${s}.json"))\nprint(uat["name"], uat["population"]["value"])\nfor n in uat["neighbors"]:\n    print(n["name"], n["border_km"], "km")`;
+  }
+  function find(q) {
+    const f = fold(q); if (!f) return null;
+    const code = (f.match(/\b(\d{3,6})\b/) || [])[1];
+    if (code) return units.find((u) => u.siruta === code) || { siruta: code };
+    const base = fold(q.replace(/\s*\(.*$/, ""));
+    return units.find((u) => fold(u.name) === base) || units.find((u) => fold(u.name).startsWith(base)) || null;
+  }
+  async function show(s, focus = true) {
+    if (s === "179132") { status(t("bucharest")); return; }
+    const url = `${API}uat/${s}.json`; status(t("fetching", { url }));
+    try {
+      const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      last = await r.json(); cur = s; codes(s); render(last, focus);
+      const u = new URL(location.href); u.searchParams.set("siruta", s); history.replaceState(null, "", u);
+      status(t("shown", { name: last.name, n: last.neighbors.length }));
+    } catch (e) { status(r404(e) ? t("notfound", { q: s }) : t("neterr", { e: e.message }), true); }
+  }
+  const r404 = (e) => /HTTP 404/.test(e.message);
+  function render(u, focus) {
+    const nbs = [...u.neighbors].sort((a, b) => b.border_km - a.border_km);
+    const line = nbs.filter((n) => n.contact === "line"), tot = line.reduce((a, n) => a + n.border_km, 0), max = Math.max(1, ...nbs.map((n) => n.border_km));
+    const ur = u.urbanisation || {}, p = u.population || {};
+    const out = $("#out"); out.hidden = false;
+    out.innerHTML = `<h2 id="u-name" tabindex="-1">${esc(u.name)} <small style="color:var(--muted);font-family:inherit;font-size:.95rem">SIRUTA ${esc(u.siruta)}</small></h2>
+      <dl class="facts">
+        <dt>${t("county")}</dt><dd>${esc(u.county)}</dd>
+        <dt>${t("level")}</dt><dd>${esc(u.level)}</dd>
+        <dt>${t("area")}</dt><dd>${nf(u.area_km2, 1)} km²</dd>
+        <dt>${t("pop")}</dt><dd>${p.value != null ? nf(p.value) : "-"} <span style="color:var(--muted)">(${t("popnote", { d: esc(p.reference_date || "") })})</span></dd>
+        <dt>${t("degurba")}</dt><dd>${ur.degurba ? esc(DEG[L][ur.degurba] || ur.degurba_label) : t("none")}</dd>
+        <dt>${t("fua")}</dt><dd>${ur.fua_name ? esc(ur.fua_name) : "-"}</dd>
+        <dt>${t("endpoint")}</dt><dd><a href="${API}uat/${esc(u.siruta)}.json"><code>api/v1/uat/${esc(u.siruta)}.json</code></a></dd>
+      </dl>
+      <table><caption>${t("nbcap", { n: line.length, km: nf(tot, 1) })}</caption>
+        <thead><tr><th scope="col">${t("nb")}</th><th scope="col">${t("nbc")}</th><th scope="col" class="num">${t("km")}</th></tr></thead>
+        <tbody>${nbs.map((n) => `<tr><td><button type="button" class="link" data-s="${esc(n.siruta)}">${esc(n.name)}</button>${n.via_exclave ? ` <small>(${t("exclave")})</small>` : ""}</td><td>${esc(n.county)}</td>
+          <td class="num">${n.contact === "line" ? `<span class="bar" style="width:${Math.max(2, Math.round(80 * n.border_km / max))}px" aria-hidden="true"></span>${nf(n.border_km, 2)}` : `<small>${t("point")}</small>`}</td></tr>`).join("")}</tbody></table>
+      <details><summary>${t("raw")}</summary><pre><code>${esc(JSON.stringify(u, null, 2))}</code></pre></details>`;
+    if (focus) out.querySelector("#u-name").focus();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-s]"); if (b) { const u = units.find((x) => x.siruta === b.dataset.s); $("#q").value = u ? `${u.name} (${u.county})` : b.dataset.s; void show(b.dataset.s); }
+    const l = e.target.closest(".lang button"); if (l) { L = l.dataset.lang; applyLang(); }
+    const c = e.target.closest("button[data-copy]");
+    if (c) { const txt = $(`#code-${c.dataset.copy}`).textContent; navigator.clipboard?.writeText(txt).then(() => { c.textContent = `✓ ${t("copied")}`; setTimeout(() => (c.textContent = t("copy")), 2000); }, () => {}); }
+  });
+  $("#f").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value, u = find(q); if (!u) { status(t("notfound", { q }), true); return; } void show(u.siruta); });
+  applyLang(); status(t("loading"));
+  fetch(API + "index.json").then((r) => r.json()).then((list) => {
+    units = list; const dl = $("#units"); const frag = document.createDocumentFragment();
+    for (const u of list) { const o = document.createElement("option"); o.value = `${u.name} (${u.county}) ${u.siruta}`; frag.append(o); }
+    dl.append(frag); status(t("ready", { n: nf(list.length) }));
+    const s0 = qs.get("siruta"); if (s0) { const u = units.find((x) => x.siruta === s0); $("#q").value = u ? `${u.name} (${u.county})` : s0; void show(s0, false); }
+  }).catch((e) => status(t("neterr", { e: e.message }), true));
+})();
+</script>
+</body>
+</html>

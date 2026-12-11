@@ -361,6 +361,9 @@ slowed 4 times).
 The site also serves the CC BY 4.0 tables as a static JSON API: plain files on GitHub Pages, no server and no key,
 readable from any website or script (GitHub Pages allows cross-origin requests).
 
+Try it in the browser: [alexaac.github.io/romania-uat/app/api.html](https://alexaac.github.io/romania-uat/app/api.html) picks any unit, shows its
+record (population, urbanization, neighbors with border lengths) and the JavaScript and Python lines that read it.
+
 | Endpoint | Content |
 |---|---|
 | https://alexaac.github.io/romania-uat/api/v1/index.json | every UAT: `siruta`, `name`, `county`, `level` |

@@ -13,6 +13,9 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
 
 ## Unreleased
 
+- App: `app/api.html`, a page to try the JSON API: pick a unit by name or SIRUTA code and see its record from
+  `api/v1/uat/{siruta}.json` (population, urbanization, neighbors with border lengths, the raw JSON), with copyable
+  JavaScript and Python lines; English and Romanian. Linked from the README.
 - App, home map: Bucharest as a whole can be picked, as "Bucharest (whole municipality, 6 sectors)" in the search
   (found by București, Bucuresti, Bucharest or 179132) or with `#/?siruta=179132`. It is one unit made of the six
   sectors: the lines between the sectors are not drawn, its 14 neighbors (all in Ilfov) are each listed once with
