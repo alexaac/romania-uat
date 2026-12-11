@@ -27,6 +27,11 @@ form .field { flex: 1 1 320px; }
 input[type=text] { width: 100%; font: inherit; padding: .55rem .7rem; min-height: 44px; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--fg); }
 button.go, button.copy { font: inherit; min-height: 44px; padding: .5rem 1rem; border-radius: 4px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; }
 button.copy { background: var(--bg); color: var(--fg); min-height: 36px; padding: .3rem .8rem; }
+.cb { position: relative; }
+#lb { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; max-height: 320px; overflow: auto; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+#lb li { padding: .5rem .7rem; min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; }
+#lb li small { color: var(--muted); }
+#lb li[aria-selected=true], #lb li:hover { background: var(--panel); outline: 2px solid var(--focus); outline-offset: -2px; }
 .hint { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; flex-basis: 100%; }
 .quick { margin: .6rem 0 0; display: flex; gap: .4rem; flex-wrap: wrap; }
 .quick button { font: inherit; font-size: .9rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; min-height: 32px; cursor: pointer; color: var(--fg); }
@@ -61,8 +66,8 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 2rem; padding-botto
   <form id="f" autocomplete="off">
     <div class="field">
       <label for="q" data-t="label">Town, commune or SIRUTA code</label>
-      <input type="text" id="q" list="units" aria-describedby="hint" required>
-      <datalist id="units"></datalist>
+      <div class="cb"><input type="text" id="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lb" aria-describedby="hint" required>
+      <ul id="lb" role="listbox" hidden></ul></div>
     </div>
     <button class="go" type="submit" data-t="go">Show the record</button>
     <p class="hint" id="hint" data-t="hint">Start typing a name (diacritics optional) or a SIRUTA code, then pick from the list.</p>
@@ -135,7 +140,7 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 2rem; padding-botto
     const code = (f.match(/\b(\d{3,6})\b/) || [])[1];
     if (code) return units.find((u) => u.siruta === code) || { siruta: code };
     const base = fold(q.replace(/\s*\(.*$/, ""));
-    return units.find((u) => fold(u.name) === base) || units.find((u) => fold(u.name).startsWith(base)) || null;
+    return units.find((u) => u.f === base) || units.find((u) => u.f.startsWith(base)) || units.find((u) => u.f.includes(base)) || null;
   }
   async function show(s, focus = true) {
     if (s === "179132") { status(t("bucharest")); return; }
@@ -176,12 +181,32 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 2rem; padding-botto
     const c = e.target.closest("button[data-copy]");
     if (c) { const txt = $(`#code-${c.dataset.copy}`).textContent; navigator.clipboard?.writeText(txt).then(() => { c.textContent = `✓ ${t("copied")}`; setTimeout(() => (c.textContent = t("copy")), 2000); }, () => {}); }
   });
+  // Own suggestion list (the browser's datalist does not ignore diacritics: "barl" must find Bârlad)
+  const q = $("#q"), lb = $("#lb"); let hits = [], act = -1;
+  const close = () => { lb.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); act = -1; };
+  const mark = (i) => { act = i; [...lb.children].forEach((li, k) => li.setAttribute("aria-selected", String(k === i)));
+    if (i >= 0) { q.setAttribute("aria-activedescendant", `o${i}`); lb.children[i].scrollIntoView({ block: "nearest" }); } else q.removeAttribute("aria-activedescendant"); };
+  const pick = (u) => { q.value = `${u.name} (${u.county})`; close(); void show(u.siruta); };
+  q.addEventListener("input", () => {
+    const f = fold(q.value); if (!f || !units.length) { close(); return; }
+    const d = /^\d+$/.test(f);
+    hits = d ? units.filter((u) => u.siruta.startsWith(f)) : [...units.filter((u) => u.f.startsWith(f)), ...units.filter((u) => !u.f.startsWith(f) && u.f.includes(f))];
+    hits = hits.slice(0, 12); lb.replaceChildren(...hits.map((u, i) => { const li = document.createElement("li"); li.id = `o${i}`; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+      li.innerHTML = `${esc(u.name)} <small>${esc(u.county)}, SIRUTA ${esc(u.siruta)}</small>`; li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(u); }); return li; }));
+    if (hits.length) { lb.hidden = false; q.setAttribute("aria-expanded", "true"); mark(-1); } else close();
+  });
+  q.addEventListener("keydown", (e) => {
+    if (lb.hidden) { if (e.key === "ArrowDown" && q.value) q.dispatchEvent(new Event("input")); return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(hits.length - 1, act + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(-1, act - 1)); }
+    else if (e.key === "Enter" && act >= 0) { e.preventDefault(); pick(hits[act]); }
+    else if (e.key === "Escape") { e.preventDefault(); close(); }
+  });
+  q.addEventListener("blur", () => setTimeout(close, 100));
   $("#f").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value, u = find(q); if (!u) { status(t("notfound", { q }), true); return; } void show(u.siruta); });
   applyLang(); status(t("loading"));
   fetch(API + "index.json").then((r) => r.json()).then((list) => {
-    units = list; const dl = $("#units"); const frag = document.createDocumentFragment();
-    for (const u of list) { const o = document.createElement("option"); o.value = `${u.name} (${u.county}) ${u.siruta}`; frag.append(o); }
-    dl.append(frag); status(t("ready", { n: nf(list.length) }));
+    units = list.map((u) => ({ ...u, f: fold(u.name) })); status(t("ready", { n: nf(list.length) }));
     const s0 = qs.get("siruta"); if (s0) { const u = units.find((x) => x.siruta === s0); $("#q").value = u ? `${u.name} (${u.county})` : s0; void show(s0, false); }
   }).catch((e) => status(t("neterr", { e: e.message }), true));
 })();
