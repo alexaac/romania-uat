@@ -1,0 +1,49 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "qa_report",
+  "geometry": null,
+  "properties": {
+    "title": "Quality report",
+    "description": "The quality report of this edition; it quotes figures from the geo-spatial.org line, so it sits in the CC BY-SA folder.",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-SA-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "report": {
+      "href": "../../../data/cc-by-sa-4.0/qa_report.md",
+      "type": "text/markdown",
+      "title": "Quality report (MD)",
+      "roles": [
+        "metadata"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "12204c162c9b97a9a639d502bde3a74bf8b36c0bc30d4ecf3ea3d442705144bdd3b6",
+      "file:size": 13775
+    }
+  },
+  "collection": "romania-uat-cc-by-sa-4.0"
+}

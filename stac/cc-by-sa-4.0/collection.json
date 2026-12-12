@@ -1,0 +1,141 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [],
+  "id": "romania-uat-cc-by-sa-4.0",
+  "title": "romania-uat, CC BY-SA 4.0 (border status)",
+  "description": "Border status of the UAT neighbor pairs, from the geo-spatial.org UAT boundary line (ro_admin_lau_line, ANCPI topology of 2025-03-24), with the pairs missing from that line, a Cluj sample of segments and the quality report. The dataset page states no licence; the geo-spatial.org site footer states CC BY-SA 4.0, which is applied until the publisher clarifies it. Anything built by combining these files with other data must be shared under the same licence. The status refers to the 2025-03-24 topology, not to the 2026-07-09 polygons.",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "Romania",
+    "SIRUTA",
+    "administrative units",
+    "UAT"
+  ],
+  "providers": [
+    {
+      "name": "geo-spatial.org",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://geo-spatial.org/"
+    },
+    {
+      "name": "ANCPI",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api"
+    },
+    {
+      "name": "INS (National Institute of Statistics)",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.gov.ro/dataset/siruta_s1-2026"
+    },
+    {
+      "name": "Cristina Alexa / MapTheClouds",
+      "roles": [
+        "processor",
+        "producer"
+      ],
+      "url": "https://maptheclouds.com"
+    },
+    {
+      "name": "GitHub Pages (alexaac/romania-uat)",
+      "roles": [
+        "host"
+      ],
+      "url": "https://alexaac.github.io/romania-uat/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          20.262,
+          43.619,
+          29.7153,
+          48.265
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-03-24T00:00:00Z",
+          "2026-07-09T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "romania-uat:edition": "2026-07-09",
+  "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../../data/cc-by-sa-4.0/LICENSE",
+      "type": "text/plain",
+      "title": "CC-BY-SA-4.0 licence text"
+    },
+    {
+      "rel": "describedby",
+      "href": "../../data/cc-by-sa-4.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README with attribution"
+    },
+    {
+      "rel": "item",
+      "href": "./border_status/border_status.json",
+      "type": "application/geo+json",
+      "title": "Border status"
+    },
+    {
+      "rel": "item",
+      "href": "./missing_in_gso_line/missing_in_gso_line.json",
+      "type": "application/geo+json",
+      "title": "Pairs missing from the geo-spatial.org line"
+    },
+    {
+      "rel": "item",
+      "href": "./gso_segments_cluj/gso_segments_cluj.json",
+      "type": "application/geo+json",
+      "title": "Boundary segments, Cluj sample"
+    },
+    {
+      "rel": "item",
+      "href": "./qa_report/qa_report.json",
+      "type": "application/geo+json",
+      "title": "Quality report"
+    }
+  ],
+  "assets": {
+    "license": {
+      "href": "../../data/cc-by-sa-4.0/LICENSE",
+      "type": "text/plain",
+      "title": "Licence text",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "readme": {
+      "href": "../../data/cc-by-sa-4.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README",
+      "roles": [
+        "metadata"
+      ]
+    }
+  }
+}

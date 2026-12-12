@@ -1,0 +1,128 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [],
+  "id": "romania-uat-odbl-1.0",
+  "title": "romania-uat, ODbL 1.0 (seats and sample travel times)",
+  "description": "Seat locality of every UAT as an OpenStreetMap point, and free-flow road times and routes from the 81 seats of Cluj County (OSRM, default car profile, no traffic). Derived from OpenStreetMap, so a database that includes these data must stay under ODbL 1.0; maps and other produced works need the OpenStreetMap attribution.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "Romania",
+    "SIRUTA",
+    "administrative units",
+    "UAT"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "INS (National Institute of Statistics)",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.gov.ro/dataset/siruta_s1-2026"
+    },
+    {
+      "name": "Cristina Alexa / MapTheClouds",
+      "roles": [
+        "processor",
+        "producer"
+      ],
+      "url": "https://maptheclouds.com"
+    },
+    {
+      "name": "GitHub Pages (alexaac/romania-uat)",
+      "roles": [
+        "host"
+      ],
+      "url": "https://alexaac.github.io/romania-uat/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          20.262,
+          43.619,
+          29.7153,
+          48.265
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-10-08T00:00:00Z",
+          "2026-10-08T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "romania-uat:edition": "2026-07-09",
+  "romania-uat:attribution": "© OpenStreetMap contributors, ODbL 1.0. Seat localities: INS SIRUTA, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, ODbL 1.0.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../../data/odbl-1.0/LICENSE",
+      "type": "text/plain",
+      "title": "ODbL-1.0 licence text"
+    },
+    {
+      "rel": "describedby",
+      "href": "../../data/odbl-1.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README with attribution"
+    },
+    {
+      "rel": "item",
+      "href": "./seats/seats.json",
+      "type": "application/geo+json",
+      "title": "UAT seats"
+    },
+    {
+      "rel": "item",
+      "href": "./travel_times_cluj_sample/travel_times_cluj_sample.json",
+      "type": "application/geo+json",
+      "title": "Travel times, Cluj sample"
+    },
+    {
+      "rel": "item",
+      "href": "./travel_routes_cluj_sample/travel_routes_cluj_sample.json",
+      "type": "application/geo+json",
+      "title": "Travel routes, Cluj sample"
+    }
+  ],
+  "assets": {
+    "license": {
+      "href": "../../data/odbl-1.0/LICENSE",
+      "type": "text/plain",
+      "title": "Licence text",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "readme": {
+      "href": "../../data/odbl-1.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README",
+      "roles": [
+        "metadata"
+      ]
+    }
+  }
+}

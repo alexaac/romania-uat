@@ -1,0 +1,115 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "missing_in_gso_line",
+  "geometry": null,
+  "properties": {
+    "title": "Pairs missing from the geo-spatial.org line",
+    "description": "Pairs that are neighbors in the ANCPI polygons but missing from the geo-spatial.org boundary line.",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-SA-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-sa-4.0/missing_in_gso_line.csv",
+      "type": "text/csv",
+      "title": "Pairs missing from the geo-spatial.org line (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "122014868ac04e8a1b106bab589320e900e4593266afb59958de375d4f3106db7223",
+      "file:size": 908,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "border_km"
+        },
+        {
+          "name": "via_exclave"
+        }
+      ],
+      "table:row_count": 14
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-sa-4.0/missing_in_gso_line.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Pairs missing from the geo-spatial.org line (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "12201611338f80f38dc41e09a1667ef1a9722f3948196931186de2bbe3ae96ab061b",
+      "file:size": 5832,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "border_km"
+        },
+        {
+          "name": "via_exclave"
+        }
+      ],
+      "table:row_count": 14
+    }
+  },
+  "collection": "romania-uat-cc-by-sa-4.0"
+}

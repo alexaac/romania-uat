@@ -1,0 +1,160 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "border_status",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "Border status",
+    "description": "Border status (agreed, notAgreed, mixed) for the same pairs as adjacency; refers to the ANCPI topology of 2025-03-24.",
+    "datetime": "2025-03-24T00:00:00Z",
+    "romania-uat:reference_date": "2025-03-24",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-SA-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-sa-4.0/border_status.csv",
+      "type": "text/csv",
+      "title": "Border status (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "1220ed9b90cfd491b59dc751d648a39031bc76047e310cea0be438cfb2e3c036e545",
+      "file:size": 1360205,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "contact"
+        },
+        {
+          "name": "border_status"
+        },
+        {
+          "name": "notagreed_km"
+        },
+        {
+          "name": "gso_km"
+        },
+        {
+          "name": "gso_segments"
+        },
+        {
+          "name": "in_gso_line"
+        },
+        {
+          "name": "geometry_changed_since_status"
+        },
+        {
+          "name": "status_version"
+        }
+      ],
+      "table:row_count": 9362
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-sa-4.0/border_status.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Border status (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "1220af756e22bf92dbe5fc50e1e13c90862a0fb8f0777904f594df565d962687855a",
+      "file:size": 121877,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "contact"
+        },
+        {
+          "name": "border_status"
+        },
+        {
+          "name": "notagreed_km"
+        },
+        {
+          "name": "gso_km"
+        },
+        {
+          "name": "gso_segments"
+        },
+        {
+          "name": "in_gso_line"
+        },
+        {
+          "name": "geometry_changed_since_status"
+        },
+        {
+          "name": "status_version"
+        }
+      ],
+      "table:row_count": 9362
+    }
+  },
+  "collection": "romania-uat-cc-by-sa-4.0"
+}

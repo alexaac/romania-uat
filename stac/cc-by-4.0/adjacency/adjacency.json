@@ -1,0 +1,171 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "adjacency",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "UAT adjacency",
+    "description": "One row per pair of neighboring UATs (siruta_a < siruta_b), with contact type and shared border length.",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-4.0/adjacency.csv",
+      "type": "text/csv",
+      "title": "UAT adjacency (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "1220ec0dd17a8d7eb57833f7ba9d12f2b3b390032d2f394f6b50d71c7a8c08cdb5c8",
+      "file:size": 986913,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "same_county"
+        },
+        {
+          "name": "contact"
+        },
+        {
+          "name": "border_km"
+        },
+        {
+          "name": "via_exclave"
+        },
+        {
+          "name": "year"
+        },
+        {
+          "name": "source_version"
+        }
+      ],
+      "table:row_count": 9362
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-4.0/adjacency.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UAT adjacency (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "1220782b7d94fc97514c63d82678521fd599a51f13e3247a4f53d81c3c7721431d56",
+      "file:size": 187352,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "same_county"
+        },
+        {
+          "name": "contact"
+        },
+        {
+          "name": "border_km"
+        },
+        {
+          "name": "via_exclave"
+        },
+        {
+          "name": "year"
+        },
+        {
+          "name": "source_version"
+        }
+      ],
+      "table:row_count": 9362
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

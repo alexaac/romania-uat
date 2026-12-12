@@ -1,0 +1,203 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "adjacency_changes",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "Adjacency changes between editions",
+    "description": "Pairs that changed between the ANCPI boundaries of 2025-03-24 and 2026-07-09.",
+    "datetime": null,
+    "start_datetime": "2025-03-24T00:00:00Z",
+    "end_datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-4.0/adjacency_changes.csv",
+      "type": "text/csv",
+      "title": "Adjacency changes between editions (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12202fed84fe478b2bd91f03e85fd0abbfdc609668a08d18418427e02cdf9fd05eab",
+      "file:size": 11937,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "change"
+        },
+        {
+          "name": "uat_geometry_changed"
+        },
+        {
+          "name": "contact_prev"
+        },
+        {
+          "name": "contact_new"
+        },
+        {
+          "name": "border_km_prev"
+        },
+        {
+          "name": "border_km_new"
+        },
+        {
+          "name": "d_km"
+        },
+        {
+          "name": "via_exclave_prev"
+        },
+        {
+          "name": "via_exclave_new"
+        },
+        {
+          "name": "edition_prev"
+        },
+        {
+          "name": "edition_new"
+        }
+      ],
+      "table:row_count": 88
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-4.0/adjacency_changes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Adjacency changes between editions (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12201b9e5596b06a756576ddabdbb7c1f91325ceabfc034a437518ef0a04e928ca41",
+      "file:size": 15978,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "county_a"
+        },
+        {
+          "name": "county_b"
+        },
+        {
+          "name": "change"
+        },
+        {
+          "name": "uat_geometry_changed"
+        },
+        {
+          "name": "contact_prev"
+        },
+        {
+          "name": "contact_new"
+        },
+        {
+          "name": "border_km_prev"
+        },
+        {
+          "name": "border_km_new"
+        },
+        {
+          "name": "d_km"
+        },
+        {
+          "name": "via_exclave_prev"
+        },
+        {
+          "name": "via_exclave_new"
+        },
+        {
+          "name": "edition_prev"
+        },
+        {
+          "name": "edition_new"
+        }
+      ],
+      "table:row_count": 88
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

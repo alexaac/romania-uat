@@ -34,6 +34,7 @@ Apache-2.0 license of the repository (section 5 of the [license](LICENSE)).
 Before opening a pull request, run:
 
     python3 pipeline/scripts/verify_checksums.py
+    python3 scripts/check_stac.py
     python3 app/tests/check_data.py
     node app/tests/normalize.mjs
     python3 app/tests/check_ring.py

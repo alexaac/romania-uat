@@ -1,0 +1,195 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "uat",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "UAT units",
+    "description": "One row per UAT: codes, names, county, level, area and number of parts.",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-4.0/uat.csv",
+      "type": "text/csv",
+      "title": "UAT units (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12202de27e1a40e7c03ec540d52c6335c82b3da05657267b338027d4ed125482d9e0",
+      "file:size": 360200,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "natcode"
+        },
+        {
+          "name": "gisco_id"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "name_siruta"
+        },
+        {
+          "name": "name_ancpi"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "county_code"
+        },
+        {
+          "name": "county_siruta"
+        },
+        {
+          "name": "siruta_parent"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "tip_siruta"
+        },
+        {
+          "name": "ancpi_level"
+        },
+        {
+          "name": "area_km2"
+        },
+        {
+          "name": "n_parts"
+        },
+        {
+          "name": "ancpi_version"
+        }
+      ],
+      "table:row_count": 3186
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-4.0/uat.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UAT units (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "1220548fe6145122088fe043c111e03ad5e17b9d9cdac5d579427a06a58c1b00547d",
+      "file:size": 188231,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "natcode"
+        },
+        {
+          "name": "gisco_id"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "name_siruta"
+        },
+        {
+          "name": "name_ancpi"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "county_code"
+        },
+        {
+          "name": "county_siruta"
+        },
+        {
+          "name": "siruta_parent"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "tip_siruta"
+        },
+        {
+          "name": "ancpi_level"
+        },
+        {
+          "name": "area_km2"
+        },
+        {
+          "name": "n_parts"
+        },
+        {
+          "name": "ancpi_version"
+        }
+      ],
+      "table:row_count": 3186
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

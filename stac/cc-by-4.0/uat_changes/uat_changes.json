@@ -1,0 +1,179 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "uat_changes",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "UAT geometry changes between editions",
+    "description": "UATs whose geometry changed between the ANCPI boundaries of 2025-03-24 and 2026-07-09.",
+    "datetime": null,
+    "start_datetime": "2025-03-24T00:00:00Z",
+    "end_datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-4.0/uat_changes.csv",
+      "type": "text/csv",
+      "title": "UAT geometry changes between editions (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12206e2576a403342e134b031d824468cd28ae09ca56a3cfcad6778bcb704604d5a7",
+      "file:size": 6855,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "change"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "name_prev"
+        },
+        {
+          "name": "name_new"
+        },
+        {
+          "name": "area_prev_km2"
+        },
+        {
+          "name": "area_new_km2"
+        },
+        {
+          "name": "d_area_m2"
+        },
+        {
+          "name": "d_area_rel"
+        },
+        {
+          "name": "d_perimeter_m"
+        },
+        {
+          "name": "edition_prev"
+        },
+        {
+          "name": "edition_new"
+        }
+      ],
+      "table:row_count": 57
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-4.0/uat_changes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UAT geometry changes between editions (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "122065715b516b12f2306604da0de12bd1e2fbf7ae650993dcee25444e84b99b40b8",
+      "file:size": 12677,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "change"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "name_prev"
+        },
+        {
+          "name": "name_new"
+        },
+        {
+          "name": "area_prev_km2"
+        },
+        {
+          "name": "area_new_km2"
+        },
+        {
+          "name": "d_area_m2"
+        },
+        {
+          "name": "d_area_rel"
+        },
+        {
+          "name": "d_perimeter_m"
+        },
+        {
+          "name": "edition_prev"
+        },
+        {
+          "name": "edition_new"
+        }
+      ],
+      "table:row_count": 57
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

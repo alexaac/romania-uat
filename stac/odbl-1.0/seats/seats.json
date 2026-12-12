@@ -1,0 +1,190 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "seats",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "UAT seats",
+    "description": "The seat locality of every UAT as an OpenStreetMap point (EPSG:4326 lon, lat).",
+    "datetime": "2026-10-08T00:00:00Z",
+    "romania-uat:reference_date": "2026-10-08",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "ODbL-1.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "© OpenStreetMap contributors, ODbL 1.0. Seat localities: INS SIRUTA, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, ODbL 1.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/odbl-1.0/seats.csv",
+      "type": "text/csv",
+      "title": "UAT seats (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "ODbL-1.0",
+      "file:checksum": "12206a53102a75d955542ac228fa5cc14fb0538924c560aab5e22ec8ccfb9a17f328",
+      "file:size": 386210,
+      "table:columns": [
+        {
+          "name": "siruta_uat"
+        },
+        {
+          "name": "uat_name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "tip_uat"
+        },
+        {
+          "name": "siruta_seat"
+        },
+        {
+          "name": "seat_name"
+        },
+        {
+          "name": "lon"
+        },
+        {
+          "name": "lat"
+        },
+        {
+          "name": "source"
+        },
+        {
+          "name": "osm_node_id"
+        },
+        {
+          "name": "manual_ref"
+        },
+        {
+          "name": "osm_dup"
+        },
+        {
+          "name": "in_polygon"
+        },
+        {
+          "name": "licence_coord"
+        }
+      ],
+      "table:row_count": 3186
+    },
+    "parquet": {
+      "href": "../../../data/odbl-1.0/seats.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "UAT seats (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "ODbL-1.0",
+      "file:checksum": "1220ce1bec76cc59cb535f7beac7b3125eedcaaf6759678fab2fb7bc89059d1ebf1e",
+      "file:size": 205682,
+      "table:columns": [
+        {
+          "name": "siruta_uat"
+        },
+        {
+          "name": "uat_name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "tip_uat"
+        },
+        {
+          "name": "siruta_seat"
+        },
+        {
+          "name": "seat_name"
+        },
+        {
+          "name": "lon"
+        },
+        {
+          "name": "lat"
+        },
+        {
+          "name": "source"
+        },
+        {
+          "name": "osm_node_id"
+        },
+        {
+          "name": "manual_ref"
+        },
+        {
+          "name": "osm_dup"
+        },
+        {
+          "name": "in_polygon"
+        },
+        {
+          "name": "licence_coord"
+        }
+      ],
+      "table:row_count": 3186
+    }
+  },
+  "collection": "romania-uat-odbl-1.0"
+}

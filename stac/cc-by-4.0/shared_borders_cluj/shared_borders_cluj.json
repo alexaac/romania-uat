@@ -1,0 +1,118 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "shared_borders_cluj",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          22.63729303379202,
+          46.39670758511666
+        ],
+        [
+          24.227460976609954,
+          46.39670758511666
+        ],
+        [
+          24.227460976609954,
+          47.38021374610854
+        ],
+        [
+          22.63729303379202,
+          47.38021374610854
+        ],
+        [
+          22.63729303379202,
+          46.39670758511666
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    22.63729303379202,
+    46.39670758511666,
+    24.227460976609954,
+    47.38021374610854
+  ],
+  "properties": {
+    "title": "Shared borders, Cluj sample",
+    "description": "Shared border lines for the pairs that touch Cluj County (GeoParquet, EPSG:4326).",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0.",
+    "proj:code": "EPSG:4326"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "geoparquet": {
+      "href": "../../../data/cc-by-4.0/shared_borders_cluj.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Shared borders, Cluj sample (GEOPARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12209677099c18eb6981dbf5a7ff86836800da5f545ca0eb6ae6f2ee8688c58af730",
+      "file:size": 3304881,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "natcode_a"
+        },
+        {
+          "name": "natcode_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "both_in_cluj"
+        },
+        {
+          "name": "contact"
+        },
+        {
+          "name": "border_km"
+        },
+        {
+          "name": "via_exclave"
+        }
+      ],
+      "table:row_count": 288,
+      "romania-uat:geoparquet_version": "1.1.0"
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

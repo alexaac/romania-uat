@@ -40,6 +40,7 @@ used without share-alike obligations.
 - [Quick start](#quick-start)
 - [Files and licenses](#files-and-licenses)
 - [Column dictionary](#column-dictionary)
+- [Catalog (STAC)](#catalog-stac)
 - [App](#app)
 - [API](#api)
 - [How to cite](#how-to-cite)
@@ -281,6 +282,22 @@ Eurostat file are not copied: the file marks them as not validated by Eurostat, 
   `d_area_rel` after removing the uniform scale factor between editions (0.99999245), `d_perimeter_m`.
 
 `missing_in_gso_line.csv` uses the `adjacency.csv` columns. The GeoParquet samples carry the pair columns plus geometry.
+
+## Catalog (STAC)
+
+The files are described by a static [STAC](https://stacspec.org/) 1.1.0 catalog, in the layout of
+[Portolan](https://portolan-sdi.org/) catalogs: [`catalog.json`](catalog.json) at the root, one collection per
+license (`stac/cc-by-4.0/`, `stac/cc-by-sa-4.0/`, `stac/odbl-1.0/`), and one item per table with its CSV, Parquet
+and GeoParquet files as assets. Each collection and each asset carries its SPDX license (`CC-BY-4.0`,
+`CC-BY-SA-4.0`, `ODbL-1.0`), the attribution text, the providers, the file size and the SHA-256 (as a `file:checksum`
+multihash, equal to `metadata.json`), the rows and columns, and the extent (all of Romania, or the Cluj bounding box for
+the samples). No data file is changed: the catalog only points to them.
+
+- Open it: https://alexaac.github.io/romania-uat/catalog.json (for example in a STAC browser).
+- [`AGENTS.md`](AGENTS.md) describes the files, join keys, licenses and what carries over when you combine them, with
+  DuckDB examples that read the Parquet files over HTTP.
+- Rebuild and check: `python3 -I scripts/build_stac.py`, then `python3 -I scripts/check_stac.py` (standard library only;
+  it also runs `pystac` and `stac-validator` when they are installed).
 
 ## App
 

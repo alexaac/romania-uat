@@ -1,0 +1,107 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "gso_segments_cluj",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          22.63729303379202,
+          46.39670758511666
+        ],
+        [
+          24.227460976609954,
+          46.39670758511666
+        ],
+        [
+          24.227460976609954,
+          47.380213746108566
+        ],
+        [
+          22.63729303379202,
+          47.380213746108566
+        ],
+        [
+          22.63729303379202,
+          46.39670758511666
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    22.63729303379202,
+    46.39670758511666,
+    24.227460976609954,
+    47.380213746108566
+  ],
+  "properties": {
+    "title": "Boundary segments, Cluj sample",
+    "description": "Boundary segments with legal_stat that touch Cluj County (GeoParquet, EPSG:4326); ANCPI topology of 2025-03-24.",
+    "datetime": "2025-03-24T00:00:00Z",
+    "romania-uat:reference_date": "2025-03-24",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-SA-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0.",
+    "proj:code": "EPSG:4326"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "geoparquet": {
+      "href": "../../../data/cc-by-sa-4.0/gso_segments_cluj.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Boundary segments, Cluj sample (GEOPARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "12200b77673883748b1791f71bcedb7014c047271d594133297cd08586af745ee825",
+      "file:size": 2719596,
+      "table:columns": [
+        {
+          "name": "siruta_a"
+        },
+        {
+          "name": "siruta_b"
+        },
+        {
+          "name": "name_a"
+        },
+        {
+          "name": "name_b"
+        },
+        {
+          "name": "legal_stat"
+        },
+        {
+          "name": "len_km"
+        }
+      ],
+      "table:row_count": 288,
+      "romania-uat:geoparquet_version": "1.1.0"
+    }
+  },
+  "collection": "romania-uat-cc-by-sa-4.0"
+}

@@ -1,0 +1,166 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [],
+  "id": "romania-uat-cc-by-4.0",
+  "title": "romania-uat, CC BY 4.0 core",
+  "description": "Tables for the 3,186 Romanian administrative-territorial units (UAT) keyed on the SIRUTA code: units, adjacency, changes between the ANCPI editions of 2025-03-24 and 2026-07-09, population by domicile on 1 January 2026, Eurostat degree of urbanisation (LAU 2024) and a Cluj sample of shared borders. Derived from ANCPI, INS SIRUTA, INS TEMPO POP107D and Eurostat LAU, all CC BY 4.0. Use with attribution, also commercially. The six Bucharest sector rows of population come from INS DRSMB, reusable with a clear and precise indication of the source; keep that citation (see the folder README).",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Romania",
+    "SIRUTA",
+    "administrative units",
+    "UAT"
+  ],
+  "providers": [
+    {
+      "name": "ANCPI",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api"
+    },
+    {
+      "name": "INS (National Institute of Statistics)",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.gov.ro/dataset/baza-de-date-statistice-tempo"
+    },
+    {
+      "name": "INS, Direcția Regională de Statistică a Municipiului București (DRSMB)",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://www.bucuresti.insse.ro/"
+    },
+    {
+      "name": "Eurostat",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units"
+    },
+    {
+      "name": "Cristina Alexa / MapTheClouds",
+      "roles": [
+        "processor",
+        "producer"
+      ],
+      "url": "https://maptheclouds.com"
+    },
+    {
+      "name": "GitHub Pages (alexaac/romania-uat)",
+      "roles": [
+        "host"
+      ],
+      "url": "https://alexaac.github.io/romania-uat/"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          20.262,
+          43.619,
+          29.7153,
+          48.265
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-03-24T00:00:00Z",
+          "2026-07-09T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "romania-uat:edition": "2026-07-09",
+  "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "../../data/cc-by-4.0/LICENSE",
+      "type": "text/plain",
+      "title": "CC-BY-4.0 licence text"
+    },
+    {
+      "rel": "describedby",
+      "href": "../../data/cc-by-4.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README with attribution"
+    },
+    {
+      "rel": "item",
+      "href": "./uat/uat.json",
+      "type": "application/geo+json",
+      "title": "UAT units"
+    },
+    {
+      "rel": "item",
+      "href": "./adjacency/adjacency.json",
+      "type": "application/geo+json",
+      "title": "UAT adjacency"
+    },
+    {
+      "rel": "item",
+      "href": "./adjacency_changes/adjacency_changes.json",
+      "type": "application/geo+json",
+      "title": "Adjacency changes between editions"
+    },
+    {
+      "rel": "item",
+      "href": "./uat_changes/uat_changes.json",
+      "type": "application/geo+json",
+      "title": "UAT geometry changes between editions"
+    },
+    {
+      "rel": "item",
+      "href": "./shared_borders_cluj/shared_borders_cluj.json",
+      "type": "application/geo+json",
+      "title": "Shared borders, Cluj sample"
+    },
+    {
+      "rel": "item",
+      "href": "./population/population.json",
+      "type": "application/geo+json",
+      "title": "Population by domicile"
+    },
+    {
+      "rel": "item",
+      "href": "./urbanisation/urbanisation.json",
+      "type": "application/geo+json",
+      "title": "Degree of urbanisation and functional urban area"
+    }
+  ],
+  "assets": {
+    "license": {
+      "href": "../../data/cc-by-4.0/LICENSE",
+      "type": "text/plain",
+      "title": "Licence text",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "readme": {
+      "href": "../../data/cc-by-4.0/README.md",
+      "type": "text/markdown",
+      "title": "Folder README",
+      "roles": [
+        "metadata"
+      ]
+    }
+  }
+}

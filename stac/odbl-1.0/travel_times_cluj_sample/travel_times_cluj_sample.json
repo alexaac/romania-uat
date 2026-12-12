@@ -1,0 +1,202 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "travel_times_cluj_sample",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          22.756405,
+          46.48346
+        ],
+        [
+          24.204863,
+          46.48346
+        ],
+        [
+          24.204863,
+          47.295571
+        ],
+        [
+          22.756405,
+          47.295571
+        ],
+        [
+          22.756405,
+          46.48346
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    22.756405,
+    46.48346,
+    24.204863,
+    47.295571
+  ],
+  "properties": {
+    "title": "Travel times, Cluj sample",
+    "description": "Free-flow road times from the 81 seats of Cluj County to the nearest town and to Cluj-Napoca (OSRM).",
+    "datetime": "2026-10-08T00:00:00Z",
+    "romania-uat:reference_date": "2026-10-08",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "ODbL-1.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "© OpenStreetMap contributors, ODbL 1.0. Seat localities: INS SIRUTA, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, ODbL 1.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/odbl-1.0/travel_times_cluj_sample.csv",
+      "type": "text/csv",
+      "title": "Travel times, Cluj sample (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "ODbL-1.0",
+      "file:checksum": "1220e5b4b5053e614cb00d8686638d540608496282c98f5c6b8b65f3ab9c28c0c086",
+      "file:size": 30712,
+      "table:columns": [
+        {
+          "name": "siruta_from"
+        },
+        {
+          "name": "name_from"
+        },
+        {
+          "name": "seat_from"
+        },
+        {
+          "name": "siruta_to"
+        },
+        {
+          "name": "name_to"
+        },
+        {
+          "name": "county_to"
+        },
+        {
+          "name": "target_type"
+        },
+        {
+          "name": "km"
+        },
+        {
+          "name": "straight_km"
+        },
+        {
+          "name": "detour_ratio"
+        },
+        {
+          "name": "min_freeflow"
+        },
+        {
+          "name": "min_calibrated"
+        },
+        {
+          "name": "avg_kmh"
+        },
+        {
+          "name": "snap_from_m"
+        },
+        {
+          "name": "snap_to_m"
+        },
+        {
+          "name": "profile_version"
+        },
+        {
+          "name": "osm_date"
+        }
+      ],
+      "table:row_count": 161
+    },
+    "parquet": {
+      "href": "../../../data/odbl-1.0/travel_times_cluj_sample.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Travel times, Cluj sample (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "ODbL-1.0",
+      "file:checksum": "12204893a00b676a8cd979b4c4cb29099eb56b966cfe9bf3d60f1d4da469231c69f6",
+      "file:size": 17459,
+      "table:columns": [
+        {
+          "name": "siruta_from"
+        },
+        {
+          "name": "name_from"
+        },
+        {
+          "name": "seat_from"
+        },
+        {
+          "name": "siruta_to"
+        },
+        {
+          "name": "name_to"
+        },
+        {
+          "name": "county_to"
+        },
+        {
+          "name": "target_type"
+        },
+        {
+          "name": "km"
+        },
+        {
+          "name": "straight_km"
+        },
+        {
+          "name": "detour_ratio"
+        },
+        {
+          "name": "min_freeflow"
+        },
+        {
+          "name": "min_calibrated"
+        },
+        {
+          "name": "avg_kmh"
+        },
+        {
+          "name": "snap_from_m"
+        },
+        {
+          "name": "snap_to_m"
+        },
+        {
+          "name": "profile_version"
+        },
+        {
+          "name": "osm_date"
+        }
+      ],
+      "table:row_count": 161
+    }
+  },
+  "collection": "romania-uat-odbl-1.0"
+}
