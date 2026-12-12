@@ -41,7 +41,9 @@ function chrome() {
     el("a", { href: "https://github.com/alexaac/romania-uat/issues" }, t("footer.issue")), ` ${t("footer.or")} `,
     el("a", { href: "mailto:alexa@maptheclouds.com" }, "alexa@maptheclouds.com"), ".");
   const ul = document.getElementById("nav-list");
-  ul.replaceChildren(...VIEWS.map(([r, k]) => el("li", {}, el("a", { href: `#/${r}`, "data-route": r }, t(`nav.${k}`)))));
+  // 12 Dec 2026: the API page is in the menu too (a separate page, in the same language).
+  ul.replaceChildren(...VIEWS.map(([r, k]) => el("li", {}, el("a", { href: `#/${r}`, "data-route": r }, t(`nav.${k}`)))),
+    el("li", {}, el("a", { href: `api.html?lang=${lang()}` }, t("nav.api"))));
 }
 
 function parse() {
