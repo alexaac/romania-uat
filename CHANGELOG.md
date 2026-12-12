@@ -2,47 +2,18 @@
 
 Editions are named after the version of the ANCPI UAT boundaries they are built on.
 
-## Planned for the next edition
-
-- A `datapackage.json` (Frictionless Data Package v2) next to `metadata.json`, written by
-  `pipeline/scripts/07_publish.py` from the same checksums, so that data tools can read the schema of every table.
-- American spelling in the metadata keys: `licence` becomes `license` in `metadata.json` and `pipeline/sources.json`,
-  and the `licence_coord` column of `seats` becomes `license_coord`. This changes the checksums, so it waits for a new
-  edition.
-- A DOI for each release (Zenodo), added to `CITATION.cff` and to "How to cite".
-
-## Unreleased
-
-- App: `app/api.html`, a page to try the JSON API: pick a unit by name or SIRUTA code and see its record from
-  `api/v1/uat/{siruta}.json` (population, urbanization, neighbors with border lengths, the raw JSON), with copyable
-  JavaScript and Python lines; English and Romanian. Linked from the README.
-- App, home map: Bucharest as a whole can be picked, as "Bucharest (whole municipality, 6 sectors)" in the search
-  (found by București, Bucuresti, Bucharest or 179132) or with `#/?siruta=179132`. It is one unit made of the six
-  sectors: the lines between the sectors are not drawn, its 14 neighbors (all in Ilfov) are each listed once with
-  their borders along all the sectors added up (103.535 km in all; Pantelimon 3.796 km along sectors 2 and 3), and
-  no border between two sectors is counted. The figures are those of the whole municipality, and the text says so:
-  population 2,108,049 (row 179132, equal to the sum of the sectors), area the sum of the sectors, Eurostat class of
-  179132 (city). The county step says that Bucharest is the municipality at county level, not part of Ilfov.
-- Tests: `ring.test.mjs` checks Bucharest as a whole (no sector pair, each neighbor once, the sums, the outline, the
-  population, the nine steps in both languages) and runs in the Pages workflow; `map.mjs` and `a11y.mjs` open
-  179132 on every step. No data file changed.
-- App, home map: the selected unit is filled without antialiasing, so the edges between the six sectors no longer
-  show as darker lines inside Bucharest as a whole; `map.mjs` checks that nothing is rendered along a border between
-  two sectors.
-- App, home map: a click in Bucharest asks which unit is meant, in a small dialog next to the pointer: "Bucharest
-  (whole municipality)" or the sector under the pointer (the unit already selected is marked and does nothing). Focus
-  goes to its first button, Tab stays in it, Escape closes it and returns to the map; it is not modal and never closes
-  on its own. Nothing is selected, and no history entry is added, until a button is pressed. Clicks outside Bucharest
-  work as before. Without a mouse, the table of a sector links to all of Bucharest, and the table of Bucharest lists
-  the six sectors as links. `map.mjs` and `a11y.mjs` (axe with the dialog open) check it.
-- App, home map: the names of all 3,186 units are a MapLibre symbol layer with its own collision detection, shown as
-  many as fit under a cap per zoom band, at every zoom and after every pan, also once a unit is picked (the DOM names
-  of the country view are gone). One point per unit, inside it, from the polygons the map draws
-  (`app/scripts/build_label_points.mjs`, new file `app/data/uat_labels.json`). Rank sets the zoom, size and weight;
-  population decides within a rank; the picked unit and its neighbors come first, and the neighbors' names stay the
-  step labels. No glyph server: the glyphs are drawn in the page from the same serif.
-
 ## 2026-07-09 (published 2026-12-10)
+
+### App updates since publication (no data file changed)
+
+- 2026-12-12: the JSON API page is in the app menu.
+- 2026-12-11: a page to try the JSON API by name or SIRUTA code, with copyable JavaScript and Python lines:
+  [app/api.html](https://alexaac.github.io/romania-uat/app/api.html); its search ignores diacritics ("barlad" finds
+  Bârlad).
+- 2026-12-10: unit names on the home map at every zoom.
+- 2026-12-10: Bucharest can be picked as a whole municipality or by sector; a click in Bucharest asks which one.
+
+### Data
 
 Sources: ANCPI UAT boundaries 2026-07-09 (service `AUAdministrativeUnitRomania`, online since 2026-11-18), INS SIRUTA
 S1 2026, INS TEMPO-Online POP107D (1 January 2026), INS DRSMB population of the Bucharest sectors (1 January 2026,
