@@ -6,7 +6,7 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
 
 ### App updates since publication (no data file changed)
 
-- 2026-12-12: a static STAC catalog ([`catalog.json`](catalog.json)) and an [`AGENTS.md`](AGENTS.md) describe the files, with the
+- 2026-12-12: a static STAC catalog ([`catalog.json`](catalog.json)) and an [`DATA-GUIDE.md`](DATA-GUIDE.md) describe the files, with the
   license, size and SHA-256 of each one.
 - 2026-12-12: the JSON API page is in the app menu.
 - 2026-12-11: a page to try the JSON API by name or SIRUTA code, with copyable JavaScript and Python lines:

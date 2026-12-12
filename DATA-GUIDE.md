@@ -1,4 +1,4 @@
-# AGENTS.md: romania-uat
+# DATA-GUIDE.md: romania-uat
 
 Machine-friendly description of this dataset. Human documentation: [README](README.md). Catalog: [catalog.json](catalog.json)
 (STAC 1.1.0, static). Per-file licence, size, rows, columns and SHA-256: [metadata.json](metadata.json).

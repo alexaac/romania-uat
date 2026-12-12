@@ -227,7 +227,7 @@ def main():
         {"rel": "root", "href": "./catalog.json", "type": "application/json", "title": "romania-uat"},
         {"rel": "describedby", "href": "./metadata.json", "type": "application/json", "title": "metadata.json: licence, rows, columns and SHA-256 of every file"},
         {"rel": "describedby", "href": "./README.md", "type": "text/markdown", "title": "README"},
-        {"rel": "describedby", "href": "./AGENTS.md", "type": "text/markdown", "title": "AGENTS.md: machine-friendly description"},
+        {"rel": "describedby", "href": "./DATA-GUIDE.md", "type": "text/markdown", "title": "DATA-GUIDE.md: machine-friendly description"},
         {"rel": "via", "href": "https://github.com/alexaac/romania-uat", "title": "Source repository"},
         {"rel": "alternate", "href": SITE + "catalog.json", "type": "application/json", "title": "Published copy of this catalog"},
     ]
@@ -319,7 +319,7 @@ def main():
            "title": "romania-uat: Romanian administrative units (UAT) keyed on SIRUTA",
            "description": ("Static catalog of the open tables for the 3,186 Romanian administrative-territorial units, "
                            "edition " + EDITION + ". One collection per licence: CC BY 4.0, CC BY-SA 4.0 and ODbL 1.0. "
-                           "Every file keeps the licence of its folder; see AGENTS.md for what carries over when "
+                           "Every file keeps the licence of its folder; see DATA-GUIDE.md for what carries over when "
                            "files are combined."),
            "links": root_links}
     dump(ROOT / "catalog.json", cat)

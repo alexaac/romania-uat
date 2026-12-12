@@ -294,7 +294,7 @@ multihash, equal to `metadata.json`), the rows and columns, and the extent (all 
 the samples). No data file is changed: the catalog only points to them.
 
 - Open it: https://alexaac.github.io/romania-uat/catalog.json (for example in a STAC browser).
-- [`AGENTS.md`](AGENTS.md) describes the files, join keys, licenses and what carries over when you combine them, with
+- [`DATA-GUIDE.md`](DATA-GUIDE.md) describes the files, join keys, licenses and what carries over when you combine them, with
   DuckDB examples that read the Parquet files over HTTP.
 - Rebuild and check: `python3 -I scripts/build_stac.py`, then `python3 -I scripts/check_stac.py` (standard library only;
   it also runs `pystac` and `stac-validator` when they are installed).

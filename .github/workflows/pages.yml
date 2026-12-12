@@ -7,7 +7,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ["app/**", "data/**", "metadata.json", "catalog.json", "stac/**", "AGENTS.md", "scripts/*_stac.py", "pipeline/scripts/09_api.py", "pipeline/scripts/verify_checksums.py", ".github/workflows/pages.yml"]
+    paths: ["app/**", "data/**", "metadata.json", "catalog.json", "stac/**", "DATA-GUIDE.md", "scripts/*_stac.py", "pipeline/scripts/09_api.py", "pipeline/scripts/verify_checksums.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions: {}
@@ -46,7 +46,7 @@ jobs:
           rm -rf _site/app/scripts _site/app/tests
           cp -r data _site/data
           if [ -f metadata.json ]; then cp metadata.json _site/; fi
-          cp -r catalog.json stac AGENTS.md README.md _site/
+          cp -r catalog.json stac DATA-GUIDE.md README.md _site/
           python3 pipeline/scripts/09_api.py --data-dir data --out _site/api/v1
           cat > _site/index.html <<'HTML'
           <!doctype html>
