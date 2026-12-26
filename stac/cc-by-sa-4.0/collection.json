@@ -118,6 +118,12 @@
       "href": "./qa_report/qa_report.json",
       "type": "application/geo+json",
       "title": "Quality report"
+    },
+    {
+      "rel": "item",
+      "href": "./reform_dispersion/reform_dispersion.json",
+      "type": "application/geo+json",
+      "title": "Village dispersion of communes"
     }
   ],
   "assets": {

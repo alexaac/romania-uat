@@ -2,7 +2,8 @@
 // rule that no source or layer is created after the view is mounted. No screenshots.
 // Usage (repository root served over HTTP first, e.g. python3 -m http.server 8765):
 //   CHROME_BIN=/path/to/chrome (optional) PLAYWRIGHT=/path/to/node_modules/playwright node app/tests/map.mjs http://127.0.0.1:8765/app/
-const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
+import { createRequire } from "node:module";
+const { chromium } = process.env.PLAYWRIGHT ? createRequire(import.meta.url)(process.env.PLAYWRIGHT) : await import("playwright");
 const base = process.argv[2] || "http://127.0.0.1:8765/app/";
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 let n = 0, fails = 0;
@@ -387,6 +388,7 @@ for (const theme of ["light", "dark"]) {
     `${JSON.stringify(col)} ink ${contrast(col.ink, col.paper).toFixed(1)}:1 muted ${contrast(col.muted, col.paper).toFixed(1)}:1`);
   if (theme === "light") {
     // a click on a name picks the unit under it
+    await p.evaluate(() => window.__uatMap.map.getCanvas().scrollIntoView({ block: "center" })); // the click must land inside the window
     await jump(p, [27.4, 47.2], 8.2);
     await names(p);
     const iasi = await p.evaluate(() => { const m = window.__uatMap.map, c = m.getCanvas().getBoundingClientRect(), q = m.project(window.__uatMap.labelAt("95060")); return { x: c.left + q.x, y: c.top + q.y }; });
@@ -419,7 +421,7 @@ for (const theme of ["light", "dark"]) {
     if (r.list.length > CAPS.phone[band(r.z)]) over.push(`z${r.z.toFixed(1)} ${r.list.length} > ${CAPS.phone[band(r.z)]}`);
   }
   console.log(`     names in view, 360 px: ${counts.join(", ")} (c = communes shown)`);
-  check("360 px: names under the phone caps (12, 20, 25); no commune at zoom 10, communes at 11 (from 10.7 on a phone; Sălaj)", !over.length && !counts[2].endsWith("c") && counts[3].endsWith("c"), `${counts.join(" ")} ${over.join(" ")}`);
+  check("360 px: names under the phone caps (12, 20, 25); no commune at zoom 8, communes at 10 (from 9.2 on a phone since 14 Dec; Sălaj)", !over.length && !counts[1].endsWith("c") && counts[2].endsWith("c"), `${counts.join(" ")} ${over.join(" ")}`);
   await done(p, "names on a phone");
 }
 

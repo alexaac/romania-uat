@@ -24,8 +24,9 @@ sectors of Bucharest), keyed on the official SIRUTA code:
   suburbs, rural areas) and the functional urban area it belongs to, if any, from the Eurostat table of local
   administrative units for 2024. Eurostat lists Bucharest only as a whole, so the six sectors are left empty.
 - **Seats**: the seat locality of every unit as an OpenStreetMap point.
-- **Sample travel times**: free-flow road times from the 81 seats of Cluj County to the nearest town and to
-  Cluj-Napoca.
+- **Travel times, all of Romania**: free-flow road times from the seat of each of the 3,186 units to the nearest town
+  and to the county seat, with the route, a ferry flag and a crosscheck report (verdict B, publishable with the limits
+  below). The older Cluj County sample stays as it was.
 - **Changes between editions** of the ANCPI boundaries (2025-03-24 and 2026-07-09).
 
 Everything is reproducible from the original sources with the [pipeline](pipeline/), checked by
@@ -144,9 +145,9 @@ Polygons are not redistributed here. Get them from the official ANCPI service
 
 | Folder | License | Files | Sources |
 |---|---|---|---|
-| [`data/cc-by-4.0/`](data/cc-by-4.0/) | CC BY 4.0 | `uat`, `adjacency`, `adjacency_changes`, `uat_changes`, `shared_borders_cluj`, `population`, `urbanisation` | ANCPI, INS SIRUTA, INS TEMPO (POP107D), INS Bucharest Regional Statistics Office (sector population), Eurostat (LAU 2024) |
-| [`data/cc-by-sa-4.0/`](data/cc-by-sa-4.0/) | CC BY-SA 4.0 | `border_status`, `missing_in_gso_line`, `gso_segments_cluj`, `qa_report.md` | geo-spatial.org boundary line, ANCPI, INS SIRUTA |
-| [`data/odbl-1.0/`](data/odbl-1.0/) | ODbL 1.0 | `seats`, `travel_times_cluj_sample`, `travel_routes_cluj_sample` | OpenStreetMap, INS SIRUTA |
+| [`data/cc-by-4.0/`](data/cc-by-4.0/) | CC BY 4.0 | `uat`, `adjacency`, `adjacency_changes`, `uat_changes`, `shared_borders_cluj`, `population`, `urbanisation`, `reform_package` | ANCPI, INS SIRUTA, INS TEMPO (POP107D), INS Bucharest Regional Statistics Office (sector population), Eurostat (LAU 2024) |
+| [`data/cc-by-sa-4.0/`](data/cc-by-sa-4.0/) | CC BY-SA 4.0 | `border_status`, `missing_in_gso_line`, `gso_segments_cluj`, `reform_dispersion`, `qa_report.md` | geo-spatial.org boundary line and locality points, ANCPI, INS SIRUTA |
+| [`data/odbl-1.0/`](data/odbl-1.0/) | ODbL 1.0 | `seats`, `travel_times_ro`, `travel_routes_ro_web`, `travel_times_cluj_sample`, `travel_routes_cluj_sample` | OpenStreetMap, INS SIRUTA |
 | `pipeline/`, `examples/`, `app/` | Apache-2.0 | code | |
 
 Every table comes as CSV (UTF-8) and Parquet; geometries as GeoParquet (and GeoJSON for the small route file), in
@@ -227,6 +228,51 @@ is not a count of commuters and it does not rank the units inside an area. The p
 Eurostat file are not copied: the file marks them as not validated by Eurostat, and this repository has
 `population.csv` and `area_km2`.
 
+### `reform_package.csv` and `reform_dispersion.csv`
+
+Neutral measurements per unit on the size of communes, from data already in this repository. They state counts and
+distances; they make no recommendation. The story "Below the line" tells them for any commune in the Map Stories
+format (see [Map stories](#map-stories)). The explorer map's layer *Communes below the line*
+(`app/index.html#/?layer=threshold`, `&t=2500` or `&t=3000` for the other lines, `&siruta=<code>` for one commune)
+colors the communes by the chosen line, counts them and gives each commune's figures. Method and caveats: [docs/METHODOLOGY.md](docs/METHODOLOGY.md#12-commune-size-thresholds-neighbours-and-village-dispersion).
+Crosscheck against the published counts and the texts the three lines come from:
+[docs/crosscheck/COMMUNE-THRESHOLDS.md](docs/crosscheck/COMMUNE-THRESHOLDS.md).
+
+`reform_package.csv` (CC BY 4.0): one row per UAT, 3,186 rows. Thresholds apply to communes only.
+
+| Column | Meaning |
+|---|---|
+| `siruta`, `name`, `county`, `level` | as in `uat.csv` |
+| `threshold_applies` | `1` for the 2,862 communes, `0` for towns, municipalities and the six Bucharest sectors |
+| `threshold_note` | why the thresholds are empty (for example "not a commune (town)") |
+| `pop_domicile_2026` | population by domicile on 1 January 2026 (INS TEMPO POP107D, same as `population.csv`) |
+| `pop_rpl_2021` | resident population of the 2021 census: empty for every row, see below |
+| `below_1500_<def>`, `below_2500_<def>`, `below_3000_<def>` | `1` if the population is strictly below the threshold, `0` if not, empty if not a commune or no population; `<def>` is `domicile` or `rpl2021` |
+| `n_neighbours_same_county`, `neighbours_same_county` | number and SIRUTA codes (separated by `;`) of the units in the same county that share a border line with the unit (`adjacency.csv`, `contact` = line) |
+| `reach_2500_<def>` | `1` if the unit's population plus that of its largest same-county neighbour (any type) is at least 2,500, `0` if not, empty if it cannot be told |
+| `reach_2500_commune_only_<def>` | the same, with neighbours that are communes only |
+
+Counts, communes, domicile 2026: 437 below 1,500, 1,257 below 2,500, 1,558 below 3,000. Of the 1,257 below 2,500,
+1,244 reach 2,500 with one same-county neighbour of any type and 1,230 with one commune neighbour. For `rpl2021`
+every value is empty: the INS tables of the 2021 census (recensamantromania.ro) state no licence or reuse
+condition, so they are not added until the INS confirms one. Bucharest as a whole (179132) has no row; its six sectors
+are rows with empty thresholds.
+
+`reform_dispersion.csv` (CC BY-SA 4.0): one row per commune, 2,862 rows.
+
+| Column | Meaning |
+|---|---|
+| `siruta` | the commune |
+| `seat_locality_siruta` | SIRUTA code of the seat locality (type 22) |
+| `n_villages` | inhabited villages of the commune other than the seat |
+| `n_ghost_excluded` | villages flagged `ghost` by the source (117 in all), left out of every statistic |
+| `mean_km`, `median_km`, `max_km` | straight-line distance from the villages to the seat; empty when there is no inhabited village (344 communes) |
+| `n_villages_over_5km` | villages more than 5 km from the seat in a straight line |
+| `distance_type`, `localities_state` | `straight_line`; 2020-12-31, the state of the locality points |
+
+The distance is a straight line in EPSG:3844, not a travel time. Road times exist from each unit seat (see
+`travel_times_ro.csv`), not from every village.
+
 ### `adjacency.csv`
 
 | Column | Meaning |
@@ -259,6 +305,23 @@ Eurostat file are not copied: the file marks them as not validated by Eurostat, 
 | `source` | `osm_siruta` (place node with the seat code, 3,171), `osm_name` (place node with the same name inside the unit, 7), `osm_uat_code` (node with the unit code, 1), `manual` (town hall building, the 6 sectors and Ungheni) |
 | `osm_node_id`, `manual_ref` | OSM reference |
 | `osm_dup`, `in_polygon`, `licence_coord` | number of OSM nodes with the same code, point inside the unit (1), license of the coordinates |
+
+### `travel_times_ro.csv` (ODbL 1.0)
+
+6,325 rows: for each of the 3,186 units, one row to the nearest town and one to the county seat (Ilfov: Buftea; county
+seats and the six sectors have no county seat row). Same columns as the Cluj sample below, plus:
+
+| Column | Meaning |
+|---|---|
+| `county_from` | county of the origin unit |
+| `target_type` | `oras_sau_municipiu_cel_mai_apropiat`, `alt_oras_sau_municipiu_cel_mai_apropiat` (for towns), `resedinta_judetului` (the county seat) |
+| `via_ferry`, `ferry_min` | `True` if the route crosses a ferry (14 rows, 8 units), and the minutes on the ferry, with no waiting time |
+| `note` | why a value is empty or limited: the four Delta units with no road (Sulina, Crișan, Sfântu Gheorghe, C.A. Rosetti; minutes empty, never 0), Maliuc "partial by water", Lunca Cernii de Jos approximate seat point |
+
+There is no calibrated column: no published factor exists for Romania, so none is invented. The routes are in
+`travel_routes_ro_web.geojson`: one line per (`siruta_from`, `siruta_to`), simplified for the web (Douglas-Peucker 0.0008
+degrees, 3 decimals, 2.9 MB); the four Delta units have no line. Crosscheck:
+[docs/crosscheck/TRAVEL-TIMES.md](docs/crosscheck/TRAVEL-TIMES.md).
 
 ### `travel_times_cluj_sample.csv` (ODbL 1.0)
 
@@ -303,9 +366,10 @@ the samples). No data file is changed: the catalog only points to them.
 
 The [`app/`](app/) folder is a static site that shows the data in use. Its home page is a map, "What's around a
 city?": pick any of the 3,186 units by a click, by name or by SIRUTA code, and the map tells where it ends in nine
-steps, from its longest shared border to its county. The other pages are the county view, the Bucharest crosswalk,
-the edition changes, seats and travel times, a SIRUTA lookup, matching your own CSV in the browser, the SIRUTA charts,
-downloads and credits. English and Romanian.
+steps, from its longest shared border to its county. It is the only interactive map of the app: a layer selector
+above it switches between Population (the story of the neighbors), Travel times and Communes below the line. The other
+pages are the county view, the Bucharest crosswalk, the edition changes, seats and travel times, a SIRUTA lookup,
+matching your own CSV in the browser, the SIRUTA charts, downloads and credits. English and Romanian.
 
 - **The map (home page):** the selected unit, the neighbor it shares its longest border with, the direct neighbors
   lighting up from their own stretch of border in 500 m bands (one hue, strong near the border and fading with
@@ -325,6 +389,21 @@ downloads and credits. English and Romanian.
   first and the other names turn muted. These are names of administrative units: a commune
   appears once, its villages are not on the map. A click on a name picks that unit. Each step has a legend of what it
   draws. Methods, checks and design rules are in [docs/HOME-MAP-STUDY.md](docs/HOME-MAP-STUDY.md).
+- **Layers:** one map, three layers, chosen with radio buttons above the map (Tab to the group, then the arrow keys).
+  *Population* is the story of the neighbors described above. *Travel times* colors every unit by the road minutes
+  from its seat to the nearest town or to the county seat (10-minute steps; the four Danube Delta units with no road
+  are gray, "No road access", never 0; ferry crossings carry a ring); a click or the search box draws the route and
+  writes its minutes, the main roads of Cluj County appear when zoomed in, and the six warnings of the crosscheck and
+  the 25 units farthest from a town are under the map. *Communes below the line* colors the 2,862 communes by a
+  population line of 1,500, 2,500 or 3,000 inhabitants (registered address, 1 January 2026), with the colors of the
+  map stories (both read `app/js/layers/threshold-style.js`); the card of a commune links to its own map story, and a
+  `reform_package.csv` without one row per unit shows a data error instead of the colors. Each layer is a module in `app/js/layers/` with the same interface (setup, load, show, pick, controls,
+  legend, card, notes). Every source and layer of every layer is created once, when the map is mounted; choosing a
+  layer changes only paint, feature states, filters and visibility, so the map never reloads. The routes (2.9 MB) and
+  the Cluj roads (1.8 MB) load only when Travel times is chosen (the roads only from zoom 8).
+  Addresses: `#/?layer=travel` (`&target=cj` for the county seat), `#/?layer=threshold&t=2500`, each with an optional
+  `&siruta=CODE`; no `layer` is Population. The page `#/seats` keeps the seat sources and the Cluj chart and links to
+  the Travel times layer.
 - **Deep links:** `app/#/?siruta=54975&step=3` opens Cluj-Napoca at the end of step 3. `siruta` is any of the 3,186
   codes or 179132; `step` goes from 0 (the city) to 8 (any city), and without it the story plays from the start. The
   old address `#/neighbors?siruta=54975` still works and opens the same unit at step 3. An unknown code or step shows a
@@ -342,6 +421,12 @@ and for the map; the app follows WCAG 2.2 AA (keyboard, screen readers, contrast
   neighbors keep exactly shared borders, then written as one GeoJSON in EPSG:4326 with 4 decimals
   (`app/data/uat_geo.json`, 4.9 MB, about 1.2 MB compressed). No basemap and no API key. For full-resolution polygons
   use the official ANCPI service.
+- **Geographic frame (map stories and the explorer map):** the map fills the screen and never shows past the frame's box (13.5-36.5 E,
+  39.5-52 N, `maxBounds`). Outside the border: shaded relief (Terrain Tiles, AWS Open Data, zoom 6), the rivers with the
+  border rivers whole along the edge, the coast and the country borders (Natural Earth 1:10m, public domain, dashed
+  gray), and the names of the neighbors, the sea and the big rivers in Romanian (`?names=en` for the English exonyms).
+  Inside: the communes only at the country view; the rivers and physical names of the 1 December map appear from zoom 7,
+  under the commune names. Built by `app/scripts/build_frame.py` into `app/data/frame/`.
 - **Charts:** SIRUTA sunburst, radial tree, beeswarm and radial bars, sized by population by domicile on 1 January
   2026 (INS), number of localities (SIRUTA) or area (ANCPI). Bucharest appears as its six sectors in the national
   population views, with the official INS sector figures, and in its own tree. The SIRUTA lookup, the county view and the
@@ -371,7 +456,45 @@ SIRUTA code repair used by the CSV match page) and `node app/tests/ring.test.mjs
 minutes). Three more need a browser (Playwright; usage in each file header): `app/tests/a11y.mjs` (axe-core on every
 page, English and Romanian, desktop and 360 px, light and dark), `app/tests/map.mjs` (the map: deep links, keyboard,
 reduced motion, history, 360 px, chart labels, city names, legend, layout) and `app/tests/perf.mjs` (ring build time and frame times with the CPU
-slowed 4 times).
+slowed 4 times). `python3 app/tests/check_reform.py` checks `reform_package.csv`. The layers of the map have
+`app/tests/layers.mjs` (no source or layer created or removed when the layer changes, `?layer=` honored, the card of
+each layer, the keyboard on the selector, the Delta null on Travel times, 437 communes below 1,500, the threshold colors
+at 3:1 or more, the link to the map story, a short `reform_package.csv` shown as a data error) and
+`app/tests/travel-map.cjs` (the Travel times layer against the CSV).
+
+## Map stories
+
+Short stories told on the map, step by step, in the app's **Stories** tab (`#/stories`). Each one opens on the whole
+page (`app/story.html?id=<story>`), the page of the map stories examples: the map, a panel with the steps as cards
+(also the text of the story), the dots, the tour, Play (the story as a video, with the same text on the frame), the
+keyboard (arrows, Space, Escape to leave the video) and the "Layers and legend" box. Under 600 px the panel is a sheet
+at the bottom.
+
+- **Below the line** (`commune`): Romania's 2,862 communes and three population lines (1,500, 2,500 and 3,000
+  inhabitants), then the county, the commune and its neighbors, for any commune:
+  [`story.html?id=commune&siruta=<code>`](https://alexaac.github.io/romania-uat/app/story.html?id=commune). "The story
+  of" at the top of the panel opens it for another commune ("Show its story"); the explorer's layer "Communes below the
+  line" and the "Open its story" link of every commune open it too.
+- **Below the line** (`below-the-line`, 30 seconds): the same three lines and the smallest commune, Bătrâna, as a
+  short clip.
+- Made with Map Stories (MapTheClouds). The player and the page are the open source
+  [`@orizont3d/maplibre-story`](https://github.com/orizont3d/maplibre-story) 0.1.0 (MIT), its published files vendored
+  unchanged in `app/vendor/orizont3d/maplibre-story/` (its build, its page layout `layout/`, its license and schema);
+  the package, its version and every file's hash are in `app/vendor/orizont3d/PROVENANCE.json`, and
+  `node app/tests/vendor-parity.mjs` fails if a file differs from the published one (`FETCH=1` compares them with the
+  package from the npm registry).
+- The stories are files in this repository, `stories/<id>.story.json` (story format v1,
+  [schema](app/vendor/orizont3d/maplibre-story/schema/story.v1.json)), listed in `stories/index.json`. Everything a
+  story shows, in the cards and on the video, comes from its file: the steps, the layers each step turns on, the
+  motions, the text on the frame and its sources. Every figure comes from `reform_package.csv` (INS, population by
+  registered address, 1 January 2026). The data credits are written once, in the map's attribution.
+- `app/js/stories/uat-story-map.js` builds the map of a story (the same layers as the app); `plain-scene.js` moves
+  it with the reading and plays the Video with the library's own player and video view; `uat-legend.js` says what the
+  "Layers and legend" box lists on each step (a line is drawn as a line, a point as a dot, an area as a square, in the
+  colors of the map; the population circles keep one size on every step, and the box shows those sizes);
+  `uat-page.js` adds the story's top ("The story of" a commune, the links) and the click on the map. Tests:
+  `node app/tests/story-files.mjs` (the story files, no browser), `node app/tests/vendor-parity.mjs` and
+  `node app/tests/stories.mjs http://127.0.0.1:8765/app/` (the pages).
 
 ## API
 
@@ -427,7 +550,9 @@ Keep the attribution of the folders you use (see each folder's README). Machine-
 - A `notAgreed` border means the boundary is not officially settled in the published data; the dataset says nothing
   about the reason or the stage of any dispute.
 - **Travel times are theoretical**: fastest path on the OpenStreetMap road network with the default OSRM car profile,
-  no traffic, signals, works or seasonal closures. They exist only for Cluj County, as a sample.
+  no traffic, signals, works or seasonal closures, measured from the seat of each unit, not from every village. Ferry
+  crossings count with no waiting time. Read 30 and 45 minutes as bands: with trips 20% slower, the units more than 30
+  minutes from a town go from 661 to 1,043.
 - Seat points are the OpenStreetMap node of the seat locality (village or town center), not the town hall, except for
   the six sectors and Ungheni (Argeș).
 - OpenStreetMap quality varies locally.
@@ -446,6 +571,7 @@ Keep the attribution of the folders you use (see each folder's README). Machine-
 
 - [SIRUTA pitfalls](docs/SIRUTA-PITFALLS.md): codes as text, Bucharest, diacritics, check digits, known errors.
 - [Methodology](docs/METHODOLOGY.md): adjacency, border length, exclaves, border status, seats, travel times, edition diff.
+- [Reform context](docs/REFORM-CONTEXT.md): what evaluations of merging local units abroad have found, and what this dataset measures.
 - [Study of the home map](docs/HOME-MAP-STUDY.md): what the map shows, its methods and checks, the design rules it keeps.
 - [Sources and licenses](docs/SOURCES-AND-LICENSES.md): every source with its download URL and license.
 - [Prior art](docs/PRIOR-ART.md): other public datasets on Romanian administrative units.

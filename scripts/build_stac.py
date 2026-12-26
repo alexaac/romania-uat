@@ -112,6 +112,11 @@ TABLES = {
     "seats": ("UAT seats", "The seat locality of every UAT as an OpenStreetMap point (EPSG:4326 lon, lat).", ("ref", "2026-10-08"), "ro"),
     "travel_times_cluj_sample": ("Travel times, Cluj sample", "Free-flow road times from the 81 seats of Cluj County to the nearest town and to Cluj-Napoca (OSRM).", ("ref", "2026-10-08"), "sample"),
     "travel_routes_cluj_sample": ("Travel routes, Cluj sample", "The routes behind the Cluj travel times (GeoJSON and GeoParquet, EPSG:4326).", ("ref", "2026-10-08"), "sample"),
+    "travel_times_ro": ("Travel times, all of Romania", "Free-flow road times from the seats of all 3,186 units to the nearest town and to the county seat (OSRM, local), with ferry flags; the four Delta units without a road have empty times.", ("ref", "2026-10-08"), "ro"),
+    "travel_routes_ro_web": ("Travel routes, all of Romania", "The routes behind the national travel times, one per pair, simplified for the web (GeoJSON, EPSG:4326).", ("ref", "2026-10-08"), "ro"),
+    "roads_cluj_main": ("Main roads, Cluj County", "Main roads of Cluj County for the travel time map backdrop (motorway to tertiary), simplified (GeoJSON, EPSG:4326).", ("ref", "2026-10-08"), "sample"),
+    "reform_package": ("Communes and population thresholds", "One row per UAT: population by registered address on 1 January 2026, below 1,500, 2,500 and 3,000 (communes only), same-county neighbors and what one neighbor would reach. Measurements only, no merger scenario.", ("ref", "2026-01-01"), "ro"),
+    "reform_dispersion": ("Village dispersion of communes", "Per commune: straight-line distances from its inhabited villages to its seat (geo-spatial.org locality points, state 2020-12-31).", None, "ro"),
 }
 
 

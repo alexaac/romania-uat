@@ -202,3 +202,37 @@ not stated in the table and is not asserted here. Eurostat revises the classific
 
 Source, license and citation: [SOURCES-AND-LICENSES.md](SOURCES-AND-LICENSES.md#note-on-the-eurostat-lau-table).
 Script: [`pipeline/scripts/10_urbanisation.py`](../pipeline/scripts/10_urbanisation.py).
+
+## 12. Commune size thresholds, neighbours and village dispersion
+
+Tables: `reform_package` and `reform_dispersion` (script `pipeline/scripts/11_reform_package.py`). They are
+measurements, not a proposal: they say how many communes are below a given size under a given definition, which
+units touch them and how far their villages are from the seat. The thresholds 1,500, 2,500 and 3,000 are shown side
+by side; none is preferred.
+
+**Definitions.**
+- Population by domicile (1 January 2026, INS TEMPO POP107D) counts the people registered in the unit. The resident
+  population of the 2021 census counts the people who usually live there. The two differ most in units with many
+  people registered but living elsewhere, so the same commune can be on different sides of a threshold. The
+  resident population is not in this edition: the INS tables of the census state no license (see
+  SOURCES-AND-LICENSES.md), so its columns are empty, not estimated.
+- A unit is "below N" when its population is strictly less than N. Only communes (2,862) are assessed; towns,
+  municipalities and sectors have empty values and a reason.
+- Neighbours are units of the same county that share a border line (`adjacency.csv`); 69 pairs that only touch at a
+  point are not counted. Neighbours across a county boundary are ignored on purpose, and a unit can have
+  neighbours only in another county. Pairs that touch only through an exclave (`via_exclave` = 1, section 4) are
+  counted, because the exclave is part of the unit: 38 same-county pairs in edition 2026-07-09. No commune reaches
+  2,500 only through such a pair.
+- "Reach 2,500 with one neighbour" adds the population of the largest same-county neighbour to the unit's own. It is
+  a size check on two units, not a merger scenario: it ignores which pairs are possible, distances, travel times,
+  seats and the other units around. The neighbour may be a town or a municipality, so a second column counts
+  commune neighbours only.
+- Dispersion is the straight-line distance from every inhabited village to the commune seat, from the geo-spatial.org
+  locality points (state 2020-12-31). It is not a travel time: roads, relief, closures and the Danube Delta water
+  network are not in it. Villages flagged `ghost` (117 in communes) are left out and counted. The seat is the
+  locality of type 22 as in SIRUTA; the seat designated by any later rule is not modelled.
+
+**Caveats.** Population of a unit moves every year; the localities are a 2020 state (SIRUTA records no change of units
+or codes from 2020 to S1 2026, see SIRUTA-PITFALLS.md); Bucharest as a whole (179132) has no row, its six sectors are
+rows with empty thresholds.
+

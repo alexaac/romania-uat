@@ -61,6 +61,10 @@ nav#nav a:hover { text-decoration: underline; }
 /* From 1000 px the 11 links sit in two even rows of 6 and 5 (they cannot fit one row of the 1100 px column). */
 @media (min-width: 1000px) {
   nav#nav ul { display: grid; grid-template-columns: repeat(6, max-content); column-gap: .1rem; }
+  /* equal columns, each link centered in its cell (the current page pill fills the cell) */
+  nav#nav ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  nav#nav li { display: flex; }
+  nav#nav a { flex: 1; text-align: center; }
 }
 /* Below 1000 px the menu is a disclosure: a "Menu" button that shows the list as a column of large links. */
 .nav-toggle { display: none; }
@@ -271,7 +275,7 @@ svg.ring-bars { display: block; max-width: 100%; height: auto; }
 @media (min-width: 700px) {
   #map.ring-map { height: clamp(520px, 72vh, 760px); }
   .ring-zone { position: absolute; background: var(--ring-glass); border: 0; border-radius: 3px; box-shadow: 0 0 0 1px var(--ring-rule); }
-  .ring-story { left: 50%; transform: translateX(-50%); bottom: 2.6rem; width: min(640px, calc(100% - 7rem)); text-align: center; }
+  .ring-story { left: 50%; transform: translateX(-50%); bottom: 2.6rem; width: min(30rem, calc(100% - 7rem)); text-align: center; }
   .ring-figure { display: block; top: 1rem; right: 3.6rem; text-align: right; max-width: 15rem; }
   .ring-chartzone { top: 1rem; left: 1rem; max-width: calc(100% - 2rem); }
   .ring-chartzone[data-kind="bars"] { width: calc(340px + 1.8rem); }
@@ -281,3 +285,73 @@ svg.ring-bars { display: block; max-width: 100%; height: auto; }
   .ring-bar .ring-dots, .ring-bar .ring-restart { display: none; }
   .ring-noanim { margin-left: 0; }
 }
+
+/* 14 Dec 2026: travel time map on the seats page (sample A, blue-green steps; the chart and table below are the alternative) */
+.tt-seg { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+.tt-seg button { font: inherit; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--fg); background: var(--bg, #fff); color: var(--fg); border-radius: 4px; cursor: pointer; }
+.tt-seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg, #fff); }
+.tt-legend { list-style: none; padding: 0; margin: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem; }
+.tt-legend li { display: flex; align-items: center; gap: .4rem; }
+.tt-sw { width: 22px; height: 16px; border: 1px solid #6b7280; flex: none; }
+.tt-road { width: 22px; border-top: 2px solid #5c6170; flex: none; }
+.tt-route { width: 22px; border-top: 4px solid #1c1b22; outline: 1px solid #fff; flex: none; }
+.tt-ferry { width: 12px; height: 12px; margin: 0 5px; border: 2.5px solid #1c1b22; border-radius: 50%; background: #fff; flex: none; box-sizing: border-box; }
+.tt-notes-h { font-size: 1rem; margin: 0 0 .3rem; }
+.tt-notes { margin: 0 0 1.2rem; padding-left: 1.2rem; font-size: .9rem; }
+.tt-notes li { margin: .15rem 0; }
+.tt-mapbox { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tt-map { width: 100%; height: min(70vh, 620px); }
+.tt-pick { min-height: 3rem; margin: .6rem 0 1.2rem; padding: .5rem .8rem; background: var(--panel); border-left: 3px solid var(--fg); }
+@media (max-width: 600px) { .tt-map { height: 60vh; } }
+.tt-seg + .combo { margin-bottom: .6rem; }
+
+/* 14 Dec 2026: one explorer map with layers. The selector above the map (native radio buttons), the layer panel (its
+   controls and legend) top left over the map from 700 px, the card in the step text zone, the notes under the map. */
+.ring-layers { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin: 0 0 .6rem; padding: .2rem .7rem .3rem; border: 1px solid var(--line); border-radius: 6px; }
+.ring-layers legend { padding: 0 .3rem; font-weight: 600; font-size: .95rem; }
+.ring-layer { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }
+.ring-layer input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--fg); }
+.ring-bar[hidden], .ring-keys[hidden], .ring-labels[hidden], .ring-layeralt[hidden], .ring-notes[hidden], .ring-alt [hidden] { display: none; }
+/* in the small box the choices stack one under another, full width (32 px high: above the 24 px target of WCAG 2.2) */
+.ring-layerzone .tt-seg { margin: 0 0 .5rem; display: flex; flex-direction: column; gap: .25rem; }
+.ring-layerzone .tt-seg button { min-height: 32px; padding: .15rem .6rem; font-size: .85rem; line-height: 1.2; text-align: left; }
+.ring-layerzone .tt-legend { flex-direction: column; flex-wrap: nowrap; gap: .15rem; margin: 0; font-size: .75rem; line-height: 1.25; }
+.ring-layerzone .tt-ramp { list-style: none; letter-spacing: -.02em; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; margin: 0 0 .35rem; padding: 0; font-size: .75rem; }
+.ring-layerzone .tt-ramp li { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: .1rem; }
+.ring-layerzone .tt-ramp .tt-sw { width: 100%; height: .7rem; margin: 0; border-radius: 0; }
+.ring-layerzone .tt-legend-short { display: flex; }
+.ring-story .ring-storyof { display: inline-block; min-height: 24px; line-height: 24px; font-weight: 600; }
+.ring-layeralt { margin-top: .5rem; }
+@media (min-width: 700px) {
+  /* "main" so it wins over "main .ring-zone { max-width: none }"; as narrow as the legend allows, to cover little map */
+  main .ring-layerzone { top: .6rem; left: .6rem; width: 9.5rem; max-width: calc(100% - 2rem); max-height: calc(100% - 9rem); overflow: auto; padding: .5rem .6rem; }
+}
+.tt-maplink { font-size: 1.05rem; font-weight: 600; } .tt-maplink a { display: inline-block; min-height: 44px; line-height: 44px; }
+
+/* fullscreen (the button under the zoom): the map box fills the screen, the boxes over it keep their places */
+/* iPhone has no Fullscreen API for a page element: MapLibre then pins the box over the page (.maplibregl-pseudo-fullscreen);
+   same look, and on a phone the legend under the map stays reachable by scrolling inside the box */
+.ring-wrap:fullscreen, .ring-wrap.maplibregl-pseudo-fullscreen { border: 0; border-radius: 0; overflow: auto; background: var(--bg, #fff); }
+.ring-wrap:fullscreen #map.ring-map, .ring-wrap.maplibregl-pseudo-fullscreen #map.ring-map { height: 100vh; height: 100dvh; min-height: 0; }
+/* on a phone the text zone and the legend sit under the map, not over it: in full screen the map leaves them the lower
+   part of the screen, so what you tap shows its text right away (the rest scrolls inside the full screen box) */
+@media (max-width: 699px) {
+  .ring-wrap:fullscreen #map.ring-map, .ring-wrap.maplibregl-pseudo-fullscreen #map.ring-map { height: 62vh; height: 62dvh; }
+}
+/* desktop full screen: room enough, the layer box opens back to its first width (buttons and legend on wider lines) */
+@media (min-width: 700px) {
+  main .ring-wrap:fullscreen .ring-layerzone, main .ring-wrap.maplibregl-pseudo-fullscreen .ring-layerzone { width: 18rem; max-height: calc(100% - 12rem); padding: .65rem .9rem; }
+  main .ring-wrap:fullscreen .ring-layerzone .tt-seg button, main .ring-wrap.maplibregl-pseudo-fullscreen .ring-layerzone .tt-seg button { font-size: .9rem; min-height: 36px; }
+  main .ring-wrap:fullscreen .ring-layerzone .tt-legend, main .ring-wrap.maplibregl-pseudo-fullscreen .ring-layerzone .tt-legend { font-size: .85rem; }
+}
+/* #/stories: the map story and its text */
+.story-cards { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.story-card { position: relative; border: 1px solid var(--line); border-left: 4px solid #b3006b; border-radius: 8px; padding: 1rem 1.1rem; background: var(--bg); }
+.story-card h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.story-card h2 a { color: var(--fg); text-decoration: none; }
+.story-card h2 a::after { content: ""; position: absolute; inset: 0; } /* the whole card opens the story; one link for a screen reader */
+.story-card h2 a:hover { text-decoration: underline; }
+.story-card:focus-within { outline: 2px solid var(--focus, #c2185b); outline-offset: 2px; }
+.story-card p { margin: .3rem 0; }
+.story-open { display: inline-block; margin-top: .5rem; padding: .45rem .9rem; border-radius: 6px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 600; }
+.made-with { font-size: .9rem; color: var(--muted); }

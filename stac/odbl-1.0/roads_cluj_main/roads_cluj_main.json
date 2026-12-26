@@ -1,0 +1,91 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "roads_cluj_main",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          22.756405,
+          46.48346
+        ],
+        [
+          24.204863,
+          46.48346
+        ],
+        [
+          24.204863,
+          47.295571
+        ],
+        [
+          22.756405,
+          47.295571
+        ],
+        [
+          22.756405,
+          46.48346
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    22.756405,
+    46.48346,
+    24.204863,
+    47.295571
+  ],
+  "properties": {
+    "title": "Main roads, Cluj County",
+    "description": "Main roads of Cluj County for the travel time map backdrop (motorway to tertiary), simplified (GeoJSON, EPSG:4326).",
+    "datetime": "2026-10-08T00:00:00Z",
+    "romania-uat:reference_date": "2026-10-08",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "ODbL-1.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "© OpenStreetMap contributors, ODbL 1.0. Seat localities: INS SIRUTA, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, ODbL 1.0.",
+    "proj:code": "EPSG:4326"
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "geojson": {
+      "href": "../../../data/odbl-1.0/roads_cluj_main.geojson",
+      "type": "application/geo+json",
+      "title": "Main roads, Cluj County (GEOJSON)",
+      "roles": [
+        "data"
+      ],
+      "license": "ODbL-1.0",
+      "file:checksum": "1220acc825f9e6e0071b6d125ae44b484d28a4de8d6cf96dfc2aec7fcfaded2cfc75",
+      "file:size": 1783155,
+      "table:columns": [
+        {
+          "name": "c"
+        }
+      ],
+      "table:row_count": 10362
+    }
+  },
+  "collection": "romania-uat-odbl-1.0"
+}

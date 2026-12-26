@@ -20,8 +20,9 @@ small CSV in `pipeline/reference/` (see the note below).
 | TEMPO-Online, table POP107D | INS | 1 January 2026 (table updated 2026-10-02, downloaded 2026-12-07) | population by domicile, all ages, both sexes, per UAT | CC BY 4.0, as stated on data.gov.ro for the TEMPO database |
 | Population by domicile on 1 January 2026 for the Municipality of Bucharest and its sectors, final data | INS, Bucharest Regional Statistics Office (Direcția Regională de Statistică a Municipiului București, DRSMB) | published on www.bucuresti.insse.ro; table provided on request on 2026-12-08 | population by domicile, all ages, both sexes, for the six sectors | reuse authorized by DRSMB with a clear and precise indication of the source, see note below |
 | Local Administrative Units (LAU), file `EU-27-LAU-2024-NUTS-2024.xlsx`, sheet RO | Eurostat | LAU 2024, NUTS 2024 (downloaded 2026-12-09) | degree of urbanisation (DEGURBA), city and functional urban area (FUA) codes and names per LAU; the population and area columns are not used | CC BY 4.0 under the Eurostat copyright notice (source acknowledged, changes stated) |
+| Census 2021 (RPL 2021), resident population by UAT, tables 1.03 / 1.05 / 1.22 | INS, recensamantromania.ro | definitive results, 2023 | NOT used: the pages state no license or reuse condition (checked 2026-12-12); `pop_rpl_2021` stays empty until the INS confirms one | none stated |
 | `ro_admin_lau_line` | geo-spatial.org, from the ANCPI topology of 2025-03-24 | file dated 2025-08-18 | border status per segment (`legalStat`) | see note below; treated as CC BY-SA 4.0 |
-| `ro_localitati_punct` | geo-spatial.org | state of 2020-12-31 | build-time check of seat points only | see note below; treated as CC BY-SA 4.0 |
+| `ro_localitati_punct` | geo-spatial.org | state of 2020-12-31 | build-time check of seat points; distances from villages to the commune seat (`reform_dispersion`) | see note below; treated as CC BY-SA 4.0 |
 | OpenStreetMap, Geofabrik Romania extract | OpenStreetMap contributors | 2026-10-08 | `place` nodes, town halls, road network | ODbL 1.0 |
 | OSRM (osrm-backend v6.0.0, `car.lua`) | Project OSRM | v6.0.0 | routing engine (software) | BSD-2-Clause |
 | List of cities and towns in Romania | Wikipedia contributors | revision 1388707512 (2026-11-29) | control list of 319 towns and municipalities for QA | CC BY-SA 4.0 |
@@ -132,8 +133,8 @@ a later edition.
 
 | Folder | License | Files | Derived from |
 |---|---|---|---|
-| [`data/cc-by-4.0/`](../data/cc-by-4.0/) | CC BY 4.0 | `uat`, `adjacency`, `adjacency_changes`, `uat_changes`, `shared_borders_cluj`, `population`, `urbanisation` | ANCPI + SIRUTA; INS TEMPO POP107D for `population`, and INS DRSMB for the six sector rows; Eurostat LAU 2024 for `urbanisation` |
-| [`data/cc-by-sa-4.0/`](../data/cc-by-sa-4.0/) | CC BY-SA 4.0 | `border_status`, `missing_in_gso_line`, `gso_segments_cluj`, `qa_report.md` | geo-spatial.org line + ANCPI + SIRUTA |
+| [`data/cc-by-4.0/`](../data/cc-by-4.0/) | CC BY 4.0 | `uat`, `adjacency`, `adjacency_changes`, `uat_changes`, `shared_borders_cluj`, `population`, `urbanisation`, `reform_package` | ANCPI + SIRUTA; INS TEMPO POP107D for `population`, and INS DRSMB for the six sector rows; Eurostat LAU 2024 for `urbanisation` |
+| [`data/cc-by-sa-4.0/`](../data/cc-by-sa-4.0/) | CC BY-SA 4.0 | `border_status`, `missing_in_gso_line`, `gso_segments_cluj`, `reform_dispersion`, `qa_report.md` | geo-spatial.org line and locality points + ANCPI + SIRUTA |
 | [`data/odbl-1.0/`](../data/odbl-1.0/) | ODbL 1.0 | `seats`, `travel_times_cluj_sample`, `travel_routes_cluj_sample` | OpenStreetMap + SIRUTA |
 | [`pipeline/reference/`](../pipeline/reference/) | per file, see below | control lists for QA, manual inputs and the INS table of the sectors | |
 
@@ -175,3 +176,12 @@ Use the line for every folder you use.
   be met.
 
 This page is a practical summary, not legal advice. The license texts in each folder are authoritative.
+
+## The geographic frame (`app/data/frame/`)
+
+- Country borders, rivers, coast: Natural Earth 1:10m (public domain), borders kept only within about 130 km of Romania.
+- Shaded relief outside the border: Terrain Tiles on AWS Open Data (terrarium, zoom 6), built from public-domain and open
+  elevation data; at this zoom and place mainly ETOPO1, GMTED2010, SRTM and EU-DEM. Attribution as asked by the tiles'
+  documentation (tilezen/joerd, docs/attribution.md): "ETOPO1, GMTED2010, SRTM; EU-DEM, produced using Copernicus data
+  and information funded by the European Union". The full list is in that document; the app shows the line above.
+- Built by `app/scripts/build_frame.py` (`FRAME_SOURCES` = the folder with the cached extracts).

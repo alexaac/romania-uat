@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- the import map first: a browser ignores one that comes after a module preload or a module script -->
+  <script type="importmap">{ "imports": { "@orizont3d/maplibre-story": "./vendor/orizont3d/maplibre-story/index.js", "@orizont3d/maplibre-story/": "./vendor/orizont3d/maplibre-story/" } }</script>
+  <title>Map story</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="vendor/maplibre-gl-5.24.1/maplibre-gl.css">
+  <link rel="stylesheet" href="vendor/orizont3d/maplibre-story/page.css">
+  <link rel="stylesheet" href="vendor/orizont3d/maplibre-story/layout/story.css">
+  <link rel="stylesheet" href="css/story-page.css?v=20261226b">
+  <script src="vendor/d3-7.9.0/d3.min.js"></script>
+  <script src="vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <script>
+    // if the story fails to open, the reader gets a plain message and a way back; the details go to the console,
+    // and to the page too with ?errors=detail (as the map stories examples' story.html)
+    (() => {
+      const q = new URLSearchParams(location.search), detail = q.get("errors") === "detail", ro = q.get("lang") === "ro";
+      const show = (err) => {
+        console.error(err);
+        if (detail) {
+          let d = document.getElementById("load-error-detail");
+          if (!d) { d = document.createElement("pre"); d.id = "load-error-detail"; d.setAttribute("role", "alert"); d.className = "error-detail"; document.body.append(d); }
+          d.textContent += `${err?.stack || err?.message || String(err)}\n`;
+          return;
+        }
+        if (!fatal || document.querySelector(".play-story") || document.getElementById("load-error")) return;
+        const b = document.createElement("p"); b.id = "load-error"; b.setAttribute("role", "alert"); b.className = "load-error";
+        b.append(ro ? "Povestea nu s-a deschis. Reîncarcă pagina sau " : "The story did not open. Reload the page, or ");
+        const a = document.createElement("a"); a.href = `index.html?lang=${ro ? "ro" : "en"}#/stories`; a.textContent = ro ? "alege altă poveste" : "choose another story";
+        b.append(a, "."); document.body.append(b);
+      };
+      // only what stops the story from opening is told to the reader; the rest is for the console and ?errors=detail
+      let fatal = false;
+      window.storyFailed = (err) => { fatal = true; show(err); };
+      addEventListener("error", (e) => show(e.error ?? e.message));
+      addEventListener("unhandledrejection", (e) => show(e.reason));
+    })();
+  </script>
+</head>
+<body>
+  <div id="map" class="map-stage"></div>
+  <script type="module">
+    // A story of this repository on the whole page: story.html?id=below-the-line (&lang=ro), ?id=commune&siruta=<SIRUTA>.
+    // The page, Story and Video, is the map stories examples' own (openStoryPage of @orizont3d/maplibre-story, vendored
+    // unchanged), over this repository's map (js/stories/uat-story-map.js) and its scene (js/stories/plain-scene.js).
+    // ?capture=1: the map alone, for a video tool that drives window.__storyPlayer frame by frame; `fit=left,top,right,bottom`
+    // (pixels) keeps room beside the map for its text when the step boxes are fitted.
+    import { openStoryPage } from "@orizont3d/maplibre-story/layout/story-page.js";
+    import { parseStory, fitStory, StoryPlayer } from "@orizont3d/maplibre-story";
+    import { buildStoryMap, ROMANIA } from "./js/stories/uat-story-map.js?v=20261226b";
+    import { communeValues, fillStory } from "./js/stories/commune-story.js?v=20261226b";
+    import { plainScene } from "./js/stories/plain-scene.js?v=20261226b";
+    import { uatPlace, mapDefaults, stepModules } from "./js/stories/uat-legend.js?v=20261226b";
+    import { uatPage } from "./js/stories/uat-page.js?v=20261226b";
+
+    const q = new URLSearchParams(location.search), lang = q.get("lang") === "ro" ? "ro" : "en", capture = q.get("capture") === "1";
+    document.documentElement.lang = lang;
+    const fail = (e) => { window.storyFailed(e); throw e; };
+    const id = (q.get("id") || "below-the-line").replace(/[^a-z0-9-]/g, "");
+    const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
+    const written = await getJson(`../stories/${id}.story.json`).catch(fail);
+    const template = written["x-template"] === "commune";
+    // only a template story takes another commune (?siruta=); a fixed story always shows its own example ("x-uat".example)
+    const pick = (q.get("siruta") || "").replace(/\D/g, "");
+    const map = await buildStoryMap(document.getElementById("map"), written, { lang, interactive: !capture, example: template ? pick || null : null }).catch(fail);
+    // a template story (x-template: commune): its {placeholders} filled in with the chosen commune's values
+    let raw;
+    try { raw = template ? fillStory(written, communeValues([...map.__uat.rows.values()], map.__uat, map.__uat.example), lang) : written; } catch (e) { fail(e); }
+    const title = (typeof raw.title === "string" ? raw.title : raw.title?.[lang] ?? raw.title?.en) || "Map story";
+    document.title = `${title} (${lang === "ro" ? "poveste pe hartă" : "map story"})`;
+
+    if (capture) {
+      // the map alone: each step's box fitted to the frame (or to `fit`), the player on its own clock
+      const f = (q.get("fit") || "").split(",").map(Number);
+      const story = fitStory(map, parseStory(raw), f.length === 4 && f.every(Number.isFinite) ? { left: f[0], top: f[1], right: f[2], bottom: f[3] } : 32);
+      const player = new StoryPlayer(map, story, { mode: "timed", lang, reducedMotion: "auto" });
+      player.goTo(0);
+      window.__storyPlayer = player;
+    } else {
+      // each step's box with its margin ("x-pad" on the step, else on the story, 20 px): in the reading beside the
+      // story's top (the panel's head, on the left of a window of 600 px or more, where the page sets its cards low) and
+      // the "Layers and legend" box (top right, 300 px, on a window of 801 px or more); in the Video beside the Video's text
+      // panel, with the library's own numbers for its frame (fitPadding of its record entry, which the page does not load:
+      // 34 % of the width on the left of a wide frame, 30 % of the height at the foot of a tall one)
+      const box = () => matchMedia("(min-width: 801px)").matches;
+      const pad = (mode, st) => {
+        const k = st["x-pad"] ?? raw["x-pad"] ?? 20;
+        if (mode === "video") return innerWidth > innerHeight ? { left: Math.round(innerWidth * 0.34), top: 30, right: 30, bottom: 30 } : { left: 24, top: 24, right: 24, bottom: Math.round(innerHeight * 0.3) };
+        const head = document.documentElement.classList.contains("ex-low") ? document.querySelector(".play-story .play-head")?.getBoundingClientRect().right ?? 0 : 0;
+        return { left: k + Math.round(head), top: k, bottom: k, right: k + (box() ? 316 : 0) };
+      };
+      const story = parseStory(raw);
+      const scene = plainScene(map, story, { lang, pad });
+      // what each step shows in "Layers and legend": its modules, read from its layer states (uat-legend.js)
+      const base = mapDefaults(map), place = uatPlace(lang, [ROMANIA[0][0], ROMANIA[0][1], ROMANIA[1][0], ROMANIA[1][1]]);
+      // the page's own copy of the steps: their modules for the box; the map's motions stay with the scene (the page's
+      // player keeps only the counts, for the cards' numbers)
+      const pageRaw = { ...raw, steps: raw.steps.map((st, i) => ({ ...st, "x-modules": stepModules(scene.story, i, base), ...(st["x-motion"] ? { "x-motion": st["x-motion"].filter((m) => m.type === "count") } : {}) })) };
+      const page = await openStoryPage({ scene, raw: pageRaw, place, lang, backHref: `index.html?lang=${lang}#/stories` }).catch(fail);
+      // a reader who goes from one commune's story to another has seen the steps common to all: the link opens past them
+      // (the intro is named in the story: "x-intro": { "steps": [1, ..., 5] }, counted from 1)
+      const introSteps = (raw["x-intro"]?.steps ?? []).map(Number).filter((k) => Number.isInteger(k) && k >= 1);
+      const skipAt = introSteps.length ? Math.max(...introSteps) : 0, skipHash = skipAt > 0 && skipAt < raw.steps.length ? `#step-${skipAt + 1}` : "";
+      // the story a commune gets is named in the story ("x-uat".storyOf, else this one)
+      const storyOf = String(raw["x-uat"]?.storyOf || id).replace(/[^a-z0-9-]/g, "");
+      uatPage({ page, place, scene, raw, map, lang, base }, { id, storyOf, skipHash, template });
+      window.__storyPlayer = page.player;
+      window.__storyScene = scene;
+    }
+  </script>
+</body>
+</html>

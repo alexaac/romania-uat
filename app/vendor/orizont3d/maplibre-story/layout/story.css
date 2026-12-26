@@ -1,0 +1,312 @@
+/* SPDX-License-Identifier: MIT
+   SPDX-FileCopyrightText: Copyright (c) 2026 Alexa Cristina (MapTheClouds)
+   The story page's layout and look (the card column, the cards, the progress dots, the Story / Video switch, the "Layers
+   and legend" box, the 840 px breakpoint, the phone sheet) with the styles of the drawn panels beside them: kept whole
+   under MIT for now; the drawing part moves to the scene package's own sheet when the page goes to the story library. */
+html, body { margin: 0; height: 100%; background: #f3f2ef; }
+:root:not([data-clip]) #map { position: fixed; inset: 0; }
+.maplibregl-ctrl-attrib { font-size: 12px; }
+.ex-legend { position: absolute; z-index: 3; top: 16px; right: 16px; width: 300px; max-height: calc(100% - 140px); overflow: auto; background: var(--sp-panel, rgba(255,255,255,.96)); color: var(--sp-fg, #1c1b22); border-radius: 8px; box-shadow: 0 1px 6px rgba(28,27,34,.18); padding: .6rem .9rem; font: 1rem/1.5 system-ui, sans-serif; }
+.ex-legend summary { font-weight: 700; cursor: pointer; min-height: 24px; }
+.lg-head { margin: .6rem 0 .2rem; font-weight: 700; font-size: .9rem; }
+.lg-list { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.lg-list li { display: flex; align-items: center; gap: .5rem; margin: .15rem 0; }
+.lg-sw { flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid rgba(0,0,0,.25); }
+.lg-note { font-size: .85rem; color: var(--sp-muted, #4d4b58); margin: .4rem 0 0; }
+.ex-pop p { margin: 0; font: .9rem/1.4 system-ui, sans-serif; color: #1c1b22; }
+.load-error { position: fixed; z-index: 9; left: 1rem; top: 1rem; max-width: 30rem; margin: 0; padding: .8rem 1rem; background: #fff; color: #1c1b22; border-left: 4px solid #123a5e; border-radius: 6px; box-shadow: 0 1px 6px rgba(28,27,34,.2); font: 1rem/1.5 system-ui, sans-serif; }
+.error-detail { position: fixed; z-index: 10; right: 1rem; bottom: 3rem; max-width: 40rem; max-height: 30vh; overflow: auto; margin: 0; padding: .6rem .8rem; background: #fff; color: #1c1b22; border-left: 4px solid #b3006b; border-radius: 6px; font: .85rem/1.4 ui-monospace, monospace; white-space: pre-wrap; }
+@media (max-width: 599px) { .ex-legend { top: auto; bottom: calc(38% + 12px); right: 8px; width: min(300px, calc(100% - 16px)); max-height: 30%; } }
+.is-story-video .ex-legend { display: none; }
+
+/* the page's map fills the window; in the video the scene sizes it to the clip's frame itself */
+:root:not([data-clip]) #map.map-stage { position: fixed; inset: 0; }
+:root[data-clip], :root[data-clip] body { background: #000; }
+:root[data-clip] body { overflow: hidden; }
+/* the page's cards in the VIDEO's card (25 Dec: day 18's story cards were the map's tan beside the video's cream
+   panels): the scene writes the colors the video's cards take for the step's theme on the root
+   (`--clip-card-*`: its panel at the cards' glass, its text, muted text and key held at AA over it, its line; host.tsx,
+   ui/clip-theme.ts clipCardVars), and every token of the page comes from them: the step cards, the story's header card,
+   the "Layers and legend" box, the phone sheet, the buttons and the dots. Without them (an engine before 25 Dec) the
+   same from the theme's own variables: its panel at the glass (90 %), its text, muted text and key. */
+:root {
+  --sp-panel: var(--clip-card-bg, rgb(from var(--surface-panel, #ffffff) r g b / .9));
+  --sp-bg: rgb(from var(--sp-panel) r g b / 1);
+  --sp-fg: var(--clip-card-text, var(--text-primary, #1c1b22));
+  --sp-muted: var(--clip-card-muted, color-mix(in srgb, var(--text-muted, #4d4b58) 70%, var(--text-primary, #1c1b22)));
+  --sp-line: var(--clip-card-line, var(--border-default, #cfcdd8));
+  --sp-accent: var(--clip-card-key, color-mix(in srgb, var(--clip-accent, var(--accent-primary, #123a5e)) 80%, var(--text-primary, #1c1b22)));
+  --sp-key: var(--sp-accent);
+  --sp-link: var(--sp-accent);
+  /* the video's card's edge, in em of the card's text (ui/clip-card.ts CARD_SHAPE: a 16 px text, 1 px and 8 px), and the
+     video's panels' soft shadow (ui/clip-overlay/timewalk-panels.ts PANEL_SHADOW, at a 1080 px frame) */
+  --card-border-width: .0625em;
+  --card-radius: .5em;
+  --sp-shadow: 0 10px 30px rgba(60, 40, 20, .12);
+}
+.ex-legend { background: var(--sp-panel); color: var(--sp-fg); border: var(--card-border-width) solid var(--sp-line); border-radius: var(--card-radius); box-shadow: var(--sp-shadow); }
+/* the step card: the cards' one edge all round (the canvas card's), its left edge the step's marker (the key color on the
+   step that is on); the phone's sheet square, as wide as the screen */
+:root .play-story .play-card-inner, :root .play-story .play-head { border: var(--card-border-width) solid var(--sp-line); border-radius: var(--card-radius); background: var(--sp-panel); box-shadow: var(--sp-shadow); }
+:root .play-story .play-card-inner { border-left-width: 4px; }
+:root .play-story .play-card.is-active .play-card-inner { border-left-color: var(--sp-key); }
+:root .play-story.is-sheet .play-card-inner { border-radius: 0; }
+/* the story's play: the clip beside the panel, the map whole under it, the clip's own bar and the page's legend away */
+:root.is-story-play #map.map-stage { position: fixed !important; inset: 0 !important; width: auto !important; height: auto !important; }
+:root.is-story-play #map .map.maplibregl-map { width: 100% !important; height: 100% !important; transform: none !important; }
+:root.is-story-play .clip-controls { display: none !important; }
+:root.is-story-play .ex-legend { z-index: 1000; }
+:root.is-story-play .clip-preview { pointer-events: none; }
+:root.is-story-play .play-story { z-index: 1000; }
+.ex-chart { margin-top: .75rem; }
+
+/* the step's chart: the video's own, drawn into the step's card; the page's simpler one only where it is not there */
+.ex-chart-clip { display: none; width: 100%; height: auto; }
+.ex-chart-clip[data-on] { display: block; }
+.ex-chart:has(.ex-chart-clip[data-on]) > :not(.ex-chart-clip) { display: none; }
+
+/* the scene brings the viewer's own `.play-story` look (a dark panel's text colors): the page keeps its colors, the
+   step theme's, on light and dark themes alike */
+:root .play-story { color: var(--sp-fg); --card-text: var(--sp-fg); --card-bg: var(--sp-panel); --card-muted: var(--sp-muted); --card-key: var(--sp-muted); }
+:root .play-story .play-card p, :root .play-story .play-card .play-big { color: var(--sp-fg); }
+:root .play-story .play-card .play-source, :root .play-story .play-card .step-no { color: var(--sp-muted); }
+/* the chart's title, what it shows and its note, over the chart in the step's card */
+.ex-chart-head { display: none; margin: .25rem 0 .4rem; }
+.ex-chart-head[data-on] { display: block; }
+.ex-chart:has(.ex-chart-clip[data-on]) > .ex-chart-head[data-on] { display: block; }
+:root .play-story .play-card .ex-chart-title { margin: 0; font-weight: 600; font-size: .95rem; line-height: 1.35; color: var(--sp-fg); }
+:root .play-story .play-card .ex-chart-shows, :root .play-story .play-card .ex-chart-note { margin: .15rem 0 0; font-size: .85rem; line-height: 1.35; color: var(--sp-muted); }
+
+/* the credits: one short line at the foot, the same on every map; the whole text on hover or focus */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib { max-width: min(60vw, 760px); }
+.maplibregl-ctrl-attrib-inner { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.maplibregl-ctrl-attrib:hover .maplibregl-ctrl-attrib-inner, .maplibregl-ctrl-attrib:focus-within .maplibregl-ctrl-attrib-inner { white-space: normal; }
+
+/* the cards as on a scroll story: whole, not faded (the scene's viewer fades the ones out of the middle, which left a
+   ghost of the first card); the tour scrolls the same list */
+:root .play-story .play-card { opacity: 1; }
+.play-controls .ex-sound { margin-left: 4px; }
+/* the legend's point marks, drawn as the map draws them: a dot with its halo, a soft dot; an area drawn with faint dots gets an area's mark */
+.lg-sw.lg-pt { border: 0; background: none; position: relative; }
+.lg-pt-halo::after, .lg-pt-soft::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); }
+.lg-pt-halo::after { background: var(--core, var(--c)); width: 6px; height: 6px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), 0 0 6px 2px color-mix(in srgb, var(--c) 55%, transparent); }
+.lg-pt-soft::after { width: 6px; height: 6px; opacity: .8; box-shadow: 0 0 3px 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.lg-sw.lg-pt.lg-pt-field { background: color-mix(in srgb, var(--c) 55%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 2px; }
+.ex-ctrl-home { display: grid; place-items: center; color: #333; }
+.is-story-video .maplibregl-ctrl-bottom-right > div:has(.maplibregl-ctrl-zoom-in) { display: none; }
+
+/* the scroll plays each step (story.html): the cards in a track stuck to the list's top, moved by the page's scroll
+   (held on a long step while its animation plays); the cards keep the same distance; no snapping */
+:root .play-story .play-list { scroll-snap-type: none; }
+.ex-track { position: sticky; top: 0; overflow: hidden; }
+.ex-rail { will-change: transform; }
+.ex-rail > .play-card { display: block; min-height: 0; scroll-snap-align: none; }
+.ex-rail > .play-pad { flex: none; }
+.ex-spacer { pointer-events: none; }
+/* the hold's progress: a vertical bar of dots beside the held card (story.html) */
+.ex-hold { position: fixed; z-index: 1001; display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 10px; padding: 4px 0; box-sizing: border-box; pointer-events: none; }
+.ex-hold[hidden] { display: none; }
+.ex-hold i { display: block; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--sp-fg) 30%, transparent); }
+.ex-hold i.on { background: var(--sp-key); }
+.ex-hold i.now { background: var(--sp-key); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-key) 35%, transparent); }
+.is-story-video .ex-hold { display: none; }
+.ex-hold.is-row { flex-direction: row; padding: 0 4px; }
+
+/* the inspiration, at the end of the story (under the last step) */
+
+/* ?rec=1: the cards of the post's clip, over the map, right of the panel */
+.ex-rec-card { position: fixed; z-index: 1100; left: 50%; transform: translate(-50%, 8px); opacity: 0; transition: opacity .5s ease, transform .5s ease; pointer-events: none; text-align: center; color: #eafffb; background: rgb(4 14 20 / .82); border: 1px solid rgb(95 240 216 / .35); border-radius: 12px; padding: 22px 34px; font: 600 2.1rem/1.3 inherit; max-width: 46vw; }
+.ex-rec-card.on { opacity: 1; transform: translate(-50%, 0); }
+.ex-rec-card b { color: #5ff0d8; }
+.ex-rec-card.is-intro { top: 50vh; transform: translate(-50%, calc(-50% + 8px)); }
+.ex-rec-card.is-intro.on { transform: translate(-50%, -50%); }
+.ex-rec-card.is-intro { font-size: 2.6rem; padding: 28px 40px; }
+.ex-rec-card.is-outro { top: 50vh; display: flex; flex-direction: column; gap: 10px; transform: translate(-50%, calc(-50% + 8px)); }
+.ex-rec-card.is-outro.on { transform: translate(-50%, -50%); }
+.ex-rec-card.is-outro strong { font-size: 2.6rem; color: #5ff0d8; }
+.ex-rec-card.is-outro { max-width: 90vw; }
+.ex-rec-card.is-outro span { font-size: 1.5rem; font-weight: 500; white-space: nowrap; }
+.ex-rec-card.is-outro small { font-size: .95rem; font-weight: 400; opacity: .8; }
+.is-rec .play-hint { visibility: hidden; }
+.ex-rec-curtain { position: fixed; inset: 0; z-index: 2000; background: #000; cursor: pointer; }
+/* a frame taller than wide (4:5): the cards higher, between the panel's header and the step's card */
+@media (max-aspect-ratio: 1/1) and (min-width: 801px) {
+  .ex-rec-card.is-intro, .ex-rec-card.is-outro { top: 43vh; }
+}
+/* a narrow frame (9:16): the cards over the middle of the map, above the sheet */
+@media (max-width: 800px) {
+  .ex-rec-card { left: 50%; max-width: 86vw; font-size: 1.45rem; padding: 16px 22px; }
+  .ex-rec-card.is-intro { top: 30vh; font-size: 1.9rem; padding: 16px 22px; }
+  .ex-rec-card.is-outro { top: 30vh; }
+  .ex-rec-card.is-outro strong { font-size: 1.9rem; }
+  .ex-rec-card.is-outro span { font-size: 1.05rem; }
+}
+
+/* a wide window: the steps' cards in a band centered at the foot of the window, the map free above and beside them;
+   the band lets the map be dragged around its cards */
+.ex-low .play-list { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: min(560px, 46vw); margin: 0; pointer-events: none; scrollbar-width: none; }
+.ex-low .play-list::-webkit-scrollbar { display: none; }
+.ex-low .play-list .play-card { pointer-events: auto; }
+.ex-low.is-story-video .play-list { display: none; }
+/* 4:5 (a wide window taller than wide): wider, lower cards */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .ex-low .play-list { width: min(1000px, calc(100vw - 2 * 96px)); }
+}
+/* 25 Dec (day 16: the cities' bars at 16 % of the window high, their names far under 12 px): the card's chart (the page's
+   or the Video's, any form) scaled whole to the card's width, its height following its own shape, never stretched; the
+   card grows with it. And the card a little see-through, the map felt under it */
+.ex-low .ex-chart svg, .ex-low .ex-chart canvas.ex-chart-clip { width: 100% !important; height: auto !important; max-height: none !important; }
+:root.ex-low .play-story .play-card .play-card-inner { background: var(--sp-panel) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* the chart's place kept in its card once it has come (data-seen): the card's height stays as its chart comes and goes,
+   so it rests where the scroll put it (the page lays the cards again as one grows) */
+.ex-chart[data-seen] > .ex-chart-clip:not([data-on]), .ex-chart[data-seen] > .ex-chart-head:not([data-on]) { display: block; visibility: hidden; }
+.ex-chart[data-seen] > :not(.ex-chart-clip):not(.ex-chart-head) { display: none; }
+/* a step with two charts (day 16's "On average"): each its own place, one under the other */
+.ex-chart-second { margin-top: .4rem; }
+/* the card's chart, its title over it, centered in the card */
+.ex-low .ex-chart, .ex-low .ex-chart-head { text-align: center; }
+.ex-low .ex-chart > figure svg { margin-inline: auto; }
+/* the cards pass under the menu (top left) and the legend (top right) as they scroll up */
+:root.ex-low:not(.is-story-play) .play-story { z-index: 2; }
+.ex-low .play-story .play-head { z-index: 2 !important; }
+/* 25 Dec (day 16: the card under the box showed through its title and buttons): the boxes the cards pass under are
+   whole, the same color as the cards (--sp-bg: the card's color, opaque) */
+:root.ex-low .play-story .play-head, :root.ex-low .ex-legend { background: var(--sp-bg) !important; }
+.ex-low .play-story.layout-panel .play-head, .ex-low .play-story:not([class*=layout-]) .play-head { position: relative; }
+.ex-low .play-list { z-index: 1; }
+/* 4:5: a smaller menu at the top, more map above the cards */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  .ex-low .play-story .play-head { transform: scale(.9); transform-origin: top left; }
+  .ex-low .ex-legend { transform: scale(.85); transform-origin: top right; }
+}
+/* the scale bar at the window's foot, under the cards' resting place */
+.ex-low .maplibregl-ctrl-bottom-left { bottom: 36px !important; }
+.ex-low .maplibregl-ctrl-bottom-left .maplibregl-ctrl { margin-bottom: 10px !important; }
+/* "Made with Map Stories" a little larger */
+.play-story .play-made { font-size: 14px; }
+/* 9:16 on a window as wide as a tablet (600 px or more, e.g. 720 x 1280 for the vertical clip): the same low band as
+   4:5, the cards wider (clear of the zoom buttons), the menu smaller and centered at the top, the legend shut, its
+   button at the top right under the menu's line */
+@media (max-aspect-ratio: 2/3) and (min-width: 600px) {
+  .ex-low .play-story .play-head { transform: scale(.84); transform-origin: top left; }
+  .ex-low .ex-legend { top: 16px; bottom: auto; right: 12px; transform: none; max-height: 40%; }
+  /* the card and its chart in the same share of the frame as on 4:5 (the card ~ 80 % of the width, the chart ~ 12 %
+     of the height), so the vertical clip reads like the 4:5 one */
+  .ex-low .play-list { width: calc(100vw - 2 * 72px); }
+}
+/* a tall, narrow window (9:16, a phone or the vertical clip): the cards' text a little smaller;
+   14 px stays over the 12 px floor */
+@media (max-aspect-ratio: 2/3) {
+  :root .play-story .play-card h2 { font-size: 1rem; }
+  :root .play-story .play-card .play-big { font-size: 1.05rem; line-height: 1.4; }
+  :root .play-story .play-card p { font-size: .9rem; line-height: 1.45; margin: .7em 0; }
+  :root .play-story .play-card .step-no { font-size: .8rem; }
+}
+/* the opening card as wide as its longest word needs ("#30DayMapChallenge" overflowed its border at 46 vw, 4:5) */
+.ex-rec-card.is-intro { max-width: 86vw; width: max-content; }
+/* 4:5 (tall, not narrow): the cards' text a little smaller too, a lower card */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 2/3) and (min-width: 600px) {
+  :root .play-story .play-card h2 { font-size: 1.02rem; }
+  :root .play-story .play-card .play-big { font-size: 1.08rem; line-height: 1.4; margin: .1rem 0 .2rem; }
+  :root .play-story .play-card p { font-size: .92rem; line-height: 1.45; margin: .6em 0; }
+  :root .play-story .play-card .step-no { font-size: .8rem; }
+  .ex-low .play-card-inner { padding: 10px 16px; gap: 4px; }
+}
+/* 16:9 (wider than tall): the cards at the left, low, under the menu's edge, not in the middle; the menu a little smaller
+   */
+@media (min-aspect-ratio: 1/1) and (min-width: 600px) {
+  .ex-low .play-list { left: 32px; transform: none; width: min(620px, 38vw); }
+  .ex-low .play-story .play-head { transform: scale(.9); transform-origin: top left; }
+}
+/* the step's figure in its card (the video's big number): the number large, its unit, what it counts */
+.ex-figure { margin: .4rem 0 .2rem !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; }
+.ex-figure strong { font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--sp-key, #5ff0d8); font-variant-numeric: tabular-nums; }
+.ex-figure span { font-size: 1rem; font-weight: 600; }
+.ex-figure small { flex-basis: 100%; font-size: .85rem; color: var(--sp-muted); }
+/* the clip's chart is drawn in the video's colors (cyan and white labels, for a dark frame): in the card it keeps a
+   dark ground, so its text reads on light themes too (contrast) */
+.play-story canvas.ex-chart-clip[data-bare] { box-sizing: border-box; }
+/* on a light theme (the page sets .ex-light from the card's own color) the video's bare chart is turned over: its cyan
+   and white become a dark teal and black on the card's paper, in the theme's ground (no dark box) */
+/* (on a light card the engine draws a bare chart in the card's ink: story-overlay.ts mirror) */
+/* the step's football pitches in its card (day 8): its line, what it measures, a grid of pitch outlines */
+.ex-pitches { margin-top: .5rem; }
+.ex-pitches-head { margin: 0 !important; font-weight: 700; font-size: 1.1rem; color: var(--sp-fg); }
+.ex-pitches-sub { margin: .1rem 0 .4rem !important; font-size: .85rem; color: var(--sp-muted); }
+.ex-pitches-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-pitches-grid span { width: 46px; height: 30px; border: 1.5px solid var(--sp-key, #2e7d32); border-radius: 2px; background: linear-gradient(90deg, transparent calc(50% - .75px), var(--sp-key, #2e7d32) calc(50% - .75px), var(--sp-key, #2e7d32) calc(50% + .75px), transparent calc(50% + .75px)); box-sizing: border-box; }
+.ex-pitches-grid span[style*="--part"] { width: calc(46px * var(--part)); }
+/* the step's own key (from the video) at the top of the legend: its color ramp with its two ends */
+.ex-legend .lg-key + .lg-mod { margin-top: .5rem; }
+.ex-legend .lg-ramp { margin: .2rem 0 .3rem; }
+.ex-legend .lg-ramp-bar { display: block; height: 8px; border-radius: 2px; }
+.ex-legend .lg-ramp-ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--sp-muted); }
+/* the video's source / honesty line under the card's text (frameNote, info, label) */
+.play-story .ex-source-note { margin: .45rem 0 0 !important; font-size: .78rem; line-height: 1.35; color: var(--sp-muted); }
+/* the video's panels with data, in the step's card (card-panels.js) */
+.play-story .ex-panel { margin-top: .55rem; }
+.play-story .ex-panel p { margin: 0 !important; }
+.play-story .ex-panel-head { font-weight: 700; font-size: 1rem; color: var(--sp-fg); }
+.play-story .ex-panel-dek { font-size: .85rem; color: var(--sp-muted); margin-top: .15rem !important; }
+.play-story .ex-hl { background: none; color: var(--sp-key, #5ff0d8); }
+.play-story .ex-panel-figs, .play-story .ex-panel-list { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .85rem; }
+.play-story .ex-panel-figs strong { display: block; font-size: 1.3rem; color: var(--sp-key, #5ff0d8); }
+.play-story .ex-panel-list small { display: block; color: var(--sp-muted); }
+.play-story .ex-panel-table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: .3rem; }
+.play-story .ex-panel-table th { text-align: left; font-weight: 600; padding: .15rem .4rem .15rem 0; }
+.play-story .ex-panel-table td { padding: .15rem .3rem; white-space: nowrap; color: var(--sp-muted); }
+.play-story .ex-mark { display: inline-block; width: 12px; height: 12px; background: var(--c); }
+.play-story .ex-mark-dot { border-radius: 50%; }
+.play-story .ex-mark-triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.play-story .ex-mark-cross { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.play-story .ex-mark-band { height: 5px; }
+.play-story .ex-panel-svg { display: block; width: 100%; max-height: 130px; margin-top: .3rem; color: var(--sp-fg); }
+.play-story .ex-svg-t { font-size: 12.5px; fill: var(--sp-muted); } /* the profile's 320-wide drawing: 12 px or more from a 310 px card up */
+.play-story .ex-svg-fill { fill: var(--sp-key, #5ff0d8); fill-opacity: .25; stroke: var(--sp-key, #5ff0d8); stroke-width: 1.2; }
+.play-story .ex-svg-big { fill-opacity: .12; }
+.play-story .ex-panel-pair { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; }
+.play-story .ex-panel-photo img { display: block; width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; margin-top: .3rem; }
+.play-story .ex-panel-scale { margin: .4rem 0 0 !important; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--sp-muted); }
+.play-story .ex-ask { font-style: italic; }
+.play-story .ex-wf { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; }
+.play-story .ex-wf li { display: grid; grid-template-columns: 9.5em 1fr 4em; align-items: center; gap: .4rem; }
+.play-story .ex-wf strong { text-align: right; font-variant-numeric: tabular-nums; }
+.play-story .ex-wf-track { display: block; height: 12px; }
+.play-story .ex-wf-bar { display: block; height: 100%; border-radius: 2px; }
+.play-story .ex-wf-bar.is-green { background: var(--sp-key, #5ff0d8); }
+.play-story .ex-wf-bar.is-asphalt { background: #6fdc4f; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }   /* the car parks as on the map ("as green", the step key) */
+.play-story .ex-quiz { list-style: none; display: flex; gap: .35rem; margin: .3rem 0 0; padding: 0; }
+.play-story .ex-quiz li { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; border: 1.5px solid var(--sp-muted); color: var(--sp-muted); }
+.play-story .ex-quiz li.is-found { background: var(--sp-key, #5ff0d8); border-color: var(--sp-key, #5ff0d8); color: var(--sp-panel, #111); }
+.play-story .ex-quiz li.is-now { border-color: var(--sp-key, #5ff0d8); color: var(--sp-fg); font-weight: 700; }
+.play-story .ex-panel-year { margin: .45rem 0 0 !important; display: flex; align-items: baseline; gap: .5rem; font-size: .85rem; color: var(--sp-muted); }
+.play-story .ex-panel-year strong { font-size: 1.6rem; color: var(--sp-key, #5ff0d8); font-variant-numeric: tabular-nums; }
+/* the text floor of the engine's small text (charts, labels): 12 px on the page (WCAG rule of the project) */
+:root { --text-floor: 12px; }
+.play-story .ex-chart-head { margin: .55rem 0 0 !important; font-weight: 700; font-size: .95rem; color: var(--sp-fg); }
+.play-story .ex-chart-dek { margin: .1rem 0 .2rem !important; font-size: .8rem; color: var(--sp-muted); }
+/* the trail marks and the profile line keep 3:1 on a light card: an edge in the card's ink (day 21) */
+.play-story .ex-mark { box-shadow: 0 0 0 1px var(--sp-fg); }
+.play-story .ex-mark-triangle, .play-story .ex-mark-cross { filter: drop-shadow(0 0 0.6px var(--sp-fg)) drop-shadow(0 0 0.6px var(--sp-fg)); box-shadow: none; }
+.play-story .ex-panel-svg path:last-of-type { paint-order: stroke; }
+/* the inspiration line at the end of the last card, under the panels added after it (day 16) */
+.play-story .play-card-inner { display: flex; flex-direction: column; }
+/* Day 30 in the reading: the days' drawings of the video's sheet, in their cards (js/day-drawings.js).
+   The video's paper (#fbf6ea) under its ink, the hand lettering of its notes; `?desene=rand` (default) the days of a group
+   side by side, `?desene=lista` each drawing at the card's width. */
+/* the font from the site's fonts/: this sheet sits two folders below it in the examples (vendor/story-page/), and the app's built sheet (assets/) resolves to its root fonts/ as well */
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/caveat/caveat-medium.woff2") format("woff2"); }
+.ex-drawings { display: grid; gap: .6rem; margin: .7rem 0 .2rem; }
+.ex-drawings-rand.is-group { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+.ex-drawing { margin: 0; display: grid; gap: .3rem; }
+.ex-drawing-art { container-type: inline-size; aspect-ratio: 16 / 9; background: #fbf6ea; border: 1px solid #e6dcc6; border-radius: 4px; overflow: hidden; }
+.ex-drawing-art[aria-busy="true"] { background: repeating-linear-gradient(135deg, #fbf6ea 0 10px, #f5eedd 10px 20px); }
+.ex-drawing-svg { display: block; width: 100%; height: 100%; }
+.ex-drawing-art { position: relative; }
+.ex-drawing-words span { position: absolute; white-space: nowrap; font-family: Caveat, "Comic Neue", cursive; font-weight: 500; line-height: 1; color: #2b2420; text-shadow: 0 0 2px #fbf6ea, 0 0 3px #fbf6ea, 0 0 4px #fbf6ea; pointer-events: none; }
+@container (max-width: 340px) { .ex-drawing-words { display: none; } }
+.ex-drawing figcaption { display: grid; gap: .05rem; }
+:root .play-story .play-card .ex-drawing-label { font: 500 1.2rem/1.15 Caveat, "Comic Neue", cursive; color: var(--sp-fg); }
+:root .play-story .play-card .ex-drawing-note { font-size: .85rem; line-height: 1.35; color: var(--sp-muted); }
+:root .play-story .play-card .ex-drawing-missing { margin: .5rem; font-size: .85rem; color: var(--sp-muted); }
+@media (forced-colors: active) { .ex-drawing-art { forced-color-adjust: none; } }

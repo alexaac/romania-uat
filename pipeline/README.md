@@ -46,6 +46,7 @@ python3 pipeline/scripts/verify_checksums.py
 | `06_qa_report.py` | 43 checks, edition diff, QA report; exits with code 1 if a check fails | `qa_report.md`, `uat_changes.csv`, `adjacency_changes.csv` |
 | `07_publish.py` | Parquet copies (`population` and `degurba` as nullable integers), split by licence into `data/<licence>/`, `metadata.json` | `data/`, `metadata.json` |
 | `09_api.py` | static JSON API from the CC BY 4.0 tables: `index.json`, one `uat/<siruta>.json` per unit (population, degree of urbanization, functional urban area and neighbors), `meta.json`; standard library only, deterministic, run by the Pages workflow at every deploy (`--data-dir data --out _site/api/v1`); exits with code 1 if a code, a pair, the population, the Bucharest total or the urbanisation table does not match | `api/v1/` in the site, not versioned |
+| `11_reform_package.py` | neutral derived columns per UAT: population below 1,500 / 2,500 / 3,000 for communes (domicile 2026; RPL 2021 empty unless `reference/rpl2021_resident_population.csv` exists), same-county neighbours (line contact), reach of 2,500 with one neighbour, and straight-line village to seat distances from `ro_localitati_punct`. `--publish` writes into `data/` and `metadata.json`. Runs before step 6 | `reform_package.csv`, `reform_dispersion.csv` |
 | `verify_checksums.py` | checks `data/` against `metadata.json` | |
 
 The checks in `06_qa_report.py` cover: the ANCPI version (file and live service), graph counts and symmetry, the

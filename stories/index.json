@@ -1,0 +1,12 @@
+{
+  "stories": [
+    {
+      "id": "commune",
+      "file": "commune.story.json"
+    },
+    {
+      "id": "below-the-line",
+      "file": "below-the-line.story.json"
+    }
+  ]
+}

@@ -105,6 +105,24 @@
       "href": "./travel_routes_cluj_sample/travel_routes_cluj_sample.json",
       "type": "application/geo+json",
       "title": "Travel routes, Cluj sample"
+    },
+    {
+      "rel": "item",
+      "href": "./travel_times_ro/travel_times_ro.json",
+      "type": "application/geo+json",
+      "title": "Travel times, all of Romania"
+    },
+    {
+      "rel": "item",
+      "href": "./travel_routes_ro_web/travel_routes_ro_web.json",
+      "type": "application/geo+json",
+      "title": "Travel routes, all of Romania"
+    },
+    {
+      "rel": "item",
+      "href": "./roads_cluj_main/roads_cluj_main.json",
+      "type": "application/geo+json",
+      "title": "Main roads, Cluj County"
     }
   ],
   "assets": {

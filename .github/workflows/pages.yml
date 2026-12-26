@@ -33,18 +33,25 @@ jobs:
         run: python3 -I scripts/check_stac.py
       - name: Check app data
         run: python3 app/tests/check_data.py
+      - name: Check the reform package tables
+        run: python3 app/tests/check_reform.py
       - name: Check the SIRUTA normalizer
         run: node app/tests/normalize.mjs
       - name: Check the shared borders of the home map
         run: python3 app/tests/check_ring.py
       - name: Check the steps of the home map and Bucharest as a whole (179132)
         run: node app/tests/ring.test.mjs
+      - name: Check the vendored story library against its published files
+        run: node app/tests/vendor-parity.mjs
+      - name: Check the story files
+        run: node app/tests/story-files.mjs
       - name: Assemble site
         run: |
           mkdir -p _site
           cp -r app _site/app
           rm -rf _site/app/scripts _site/app/tests
           cp -r data _site/data
+          cp -r stories _site/stories
           if [ -f metadata.json ]; then cp metadata.json _site/; fi
           cp -r catalog.json stac DATA-GUIDE.md README.md _site/
           python3 pipeline/scripts/09_api.py --data-dir data --out _site/api/v1

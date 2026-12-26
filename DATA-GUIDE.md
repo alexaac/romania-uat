@@ -40,6 +40,7 @@ Each table exists as `.csv` and `.parquet` unless noted. Columns are the real co
 | `population` | 3,187 | siruta, population, population_year, reference_date, definition, source_url, note |
 | `urbanisation` | 3,187 | siruta, degurba, degurba_label_en, city_id, city_name, fua_id, fua_name, source_year, note |
 | `shared_borders_cluj` (`.geoparquet` only) | 288 | siruta_a, siruta_b, natcode_a, natcode_b, name_a, name_b, both_in_cluj, contact, border_km, via_exclave, geometry |
+| `reform_package` | 3,186 | siruta, name, county, level, threshold_applies, threshold_note, pop_domicile_2026, pop_rpl_2021, below_1500_domicile, below_2500_domicile, below_3000_domicile, below_1500_rpl2021, below_2500_rpl2021, below_3000_rpl2021, n_neighbours_same_county, neighbours_same_county, reach_2500_domicile, reach_2500_rpl2021, reach_2500_commune_only_domicile, reach_2500_commune_only_rpl2021 |
 
 ### `data/cc-by-sa-4.0/` (CC BY-SA 4.0)
 
@@ -48,6 +49,7 @@ Each table exists as `.csv` and `.parquet` unless noted. Columns are the real co
 | `border_status` | 9,362 | siruta_a, siruta_b, contact, border_status, notagreed_km, gso_km, gso_segments, in_gso_line, geometry_changed_since_status, status_version |
 | `missing_in_gso_line` | 14 | siruta_a, siruta_b, name_a, name_b, county_a, county_b, border_km, via_exclave |
 | `gso_segments_cluj` (`.geoparquet` only) | 288 | siruta_a, siruta_b, name_a, name_b, legal_stat, len_km, geometry |
+| `reform_dispersion` | 2,862 | siruta, seat_locality_siruta, n_villages, n_ghost_excluded, mean_km, median_km, max_km, n_villages_over_5km, distance_type, localities_state |
 | `qa_report.md` | | quality report (text) |
 
 ### `data/odbl-1.0/` (ODbL 1.0)
@@ -57,6 +59,9 @@ Each table exists as `.csv` and `.parquet` unless noted. Columns are the real co
 | `seats` | 3,186 | siruta_uat, uat_name, county, level, tip_uat, siruta_seat, seat_name, lon, lat, source, osm_node_id, manual_ref, osm_dup, in_polygon, licence_coord |
 | `travel_times_cluj_sample` | 161 | siruta_from, name_from, seat_from, siruta_to, name_to, county_to, target_type, km, straight_km, detour_ratio, min_freeflow, min_calibrated, avg_kmh, snap_from_m, snap_to_m, profile_version, osm_date |
 | `travel_routes_cluj_sample` (`.geojson` and `.geoparquet`) | 161 | travel-time columns without profile_version, plus geometry |
+| `travel_times_ro` | 6,325 | siruta_from, name_from, county_from, seat_from, siruta_to, name_to, county_to, target_type, km, straight_km, detour_ratio, min_freeflow, avg_kmh, snap_from_m, snap_to_m, via_ferry, ferry_min, note, profile_version, osm_date |
+| `travel_routes_ro_web` (`.geojson` only) | 5,772 | siruta_from, siruta_to, plus geometry |
+| `roads_cluj_main` (`.geojson` only) | 10,362 | c (road class 0 to 3), plus geometry |
 
 Meaning of each column: [README, column dictionary](README.md#column-dictionary). GeoParquet files are GeoParquet
 1.1.0, WKB geometry, EPSG:4326.

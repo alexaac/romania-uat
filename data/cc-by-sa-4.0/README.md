@@ -11,6 +11,7 @@ under the same license.
 | `border_status.csv` / `.parquet` | 9,362 | border status (`agreed`, `notAgreed`, `mixed`) for the same pairs as `adjacency.csv`; empty for 83 pairs (69 point contacts, 14 missing from the line) |
 | `missing_in_gso_line.csv` / `.parquet` | 14 | pairs that are neighbors in the ANCPI polygons but missing from the line |
 | `gso_segments_cluj.geoparquet` | 288 | boundary segments with `legal_stat` that touch Cluj County (EPSG:4326) |
+| `reform_dispersion.csv` / `.parquet` | 2,862 | per commune: distances in a straight line from its inhabited villages to its seat (geo-spatial.org locality points, state 2020-12-31; the locality set carries no license of its own and is treated as CC BY-SA 4.0 like the line) |
 | `qa_report.md` | | the quality report of this edition (quotes figures from the line) |
 
 **The border status reflects the ANCPI 2025-03-24 topology**, not the 2026-07-09 polygons. For the 84 pairs with
@@ -20,6 +21,7 @@ under the same license.
 
 > Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI
 > (2026-07-09), CC BY 4.0.
+> Locality points (for `reform_dispersion`): geo-spatial.org, ro_localitati_punct (state 2020-12-31), CC BY-SA 4.0.
 > SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0.
 
 The full license text is in [LICENSE](LICENSE) (https://creativecommons.org/licenses/by-sa/4.0/).

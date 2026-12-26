@@ -4,8 +4,12 @@ import { seats, travel } from "../data.js";
 
 const d3 = window.d3;
 
+// The travel time map of this page moved to the explorer map, as the
+// layer Travel times (app/js/layers/travel.js, #/?layer=travel). This page keeps the sources of the seat points and
+// the Cluj chart and table, with a link to the layer.
 export default async function (root) {
   root.append(useBox("seats"), el("p", { class: "warn" }, t("seats.disclaimer")));
+  root.append(el("p", { class: "tt-maplink" }, `${t("seats.maplink")} `, el("a", { href: "#/?layer=travel" }, t("seats.maplink.a")), "."));
   const [s, tt] = await Promise.all([seats(), travel()]);
   const src = d3.rollups(s, (v) => v.length, (r) => r.source).sort((a, b) => b[1] - a[1]);
   root.append(table(t("seats.sources"), [{ key: "source", label: t("col.source") }, { key: "n", label: t("col.count"), num: true }],

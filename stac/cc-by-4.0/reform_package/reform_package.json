@@ -1,0 +1,220 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "reform_package",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "Communes and population thresholds",
+    "description": "One row per UAT: population by registered address on 1 January 2026, below 1,500, 2,500 and 3,000 (communes only), same-county neighbors and what one neighbor would reach. Measurements only, no merger scenario.",
+    "datetime": "2026-01-01T00:00:00Z",
+    "romania-uat:reference_date": "2026-01-01",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Population: INS, TEMPO-Online, table POP107D, 1 January 2026, CC BY 4.0; population of the Bucharest sectors: INS, Direcția Regională de Statistică a Municipiului București (DRSMB), Population by domicile on 1 January 2026 by sector, final data, www.bucuresti.insse.ro; table provided on request on 2026-12-08. Degree of urbanisation: Source: Eurostat, Local Administrative Units (LAU) 2024, https://ec.europa.eu/eurostat/web/nuts/local-administrative-units, accessed 2026-12-09; joined on SIRUTA, names respelled with comma below; Eurostat is not responsible for this processing. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-4.0/reform_package.csv",
+      "type": "text/csv",
+      "title": "Communes and population thresholds (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "12205c22d467c380915df0438392724b04cfcafd1a9d61e153cd85e32d9d73eabefb",
+      "file:size": 293421,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "threshold_applies"
+        },
+        {
+          "name": "threshold_note"
+        },
+        {
+          "name": "pop_domicile_2026"
+        },
+        {
+          "name": "pop_rpl_2021"
+        },
+        {
+          "name": "below_1500_domicile"
+        },
+        {
+          "name": "below_2500_domicile"
+        },
+        {
+          "name": "below_3000_domicile"
+        },
+        {
+          "name": "below_1500_rpl2021"
+        },
+        {
+          "name": "below_2500_rpl2021"
+        },
+        {
+          "name": "below_3000_rpl2021"
+        },
+        {
+          "name": "n_neighbours_same_county"
+        },
+        {
+          "name": "neighbours_same_county"
+        },
+        {
+          "name": "reach_2500_domicile"
+        },
+        {
+          "name": "reach_2500_rpl2021"
+        },
+        {
+          "name": "reach_2500_commune_only_domicile"
+        },
+        {
+          "name": "reach_2500_commune_only_rpl2021"
+        }
+      ],
+      "table:row_count": 3186
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-4.0/reform_package.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Communes and population thresholds (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-4.0",
+      "file:checksum": "122020e9544ebfd44a7e198114bb1a5f3d08e056f9f15abac5d3cb132d99c7469492",
+      "file:size": 140912,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "county"
+        },
+        {
+          "name": "level"
+        },
+        {
+          "name": "threshold_applies"
+        },
+        {
+          "name": "threshold_note"
+        },
+        {
+          "name": "pop_domicile_2026"
+        },
+        {
+          "name": "pop_rpl_2021"
+        },
+        {
+          "name": "below_1500_domicile"
+        },
+        {
+          "name": "below_2500_domicile"
+        },
+        {
+          "name": "below_3000_domicile"
+        },
+        {
+          "name": "below_1500_rpl2021"
+        },
+        {
+          "name": "below_2500_rpl2021"
+        },
+        {
+          "name": "below_3000_rpl2021"
+        },
+        {
+          "name": "n_neighbours_same_county"
+        },
+        {
+          "name": "neighbours_same_county"
+        },
+        {
+          "name": "reach_2500_domicile"
+        },
+        {
+          "name": "reach_2500_rpl2021"
+        },
+        {
+          "name": "reach_2500_commune_only_domicile"
+        },
+        {
+          "name": "reach_2500_commune_only_rpl2021"
+        }
+      ],
+      "table:row_count": 3186
+    }
+  },
+  "collection": "romania-uat-cc-by-4.0"
+}

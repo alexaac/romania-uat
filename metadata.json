@@ -581,6 +581,61 @@
       "crs": "EPSG:4326"
     },
     {
+      "file": "data/odbl-1.0/travel_times_ro.csv",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM (local, extract of 2026-10-08); seats from INS SIRUTA",
+      "bytes": 1352129,
+      "sha256": "34f0b90c1f6f6cf64db0b498a720ca1bb6e4db894474e627988dc96cb3ad1428",
+      "rows": 6325,
+      "columns": [
+        "siruta_from",
+        "name_from",
+        "county_from",
+        "seat_from",
+        "siruta_to",
+        "name_to",
+        "county_to",
+        "target_type",
+        "km",
+        "straight_km",
+        "detour_ratio",
+        "min_freeflow",
+        "avg_kmh",
+        "snap_from_m",
+        "snap_to_m",
+        "via_ferry",
+        "ferry_min",
+        "note",
+        "profile_version",
+        "osm_date"
+      ]
+    },
+    {
+      "file": "data/odbl-1.0/travel_routes_ro_web.geojson",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap through OSRM (local, extract of 2026-10-08), simplified for the web",
+      "bytes": 2909153,
+      "sha256": "90165c6feb30961cc03bcfab683edc33c2739b9d5ef2aef86c07e5f3b882d3f2",
+      "rows": 5772,
+      "columns": [
+        "siruta_from",
+        "siruta_to"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
+      "file": "data/odbl-1.0/roads_cluj_main.geojson",
+      "licence": "ODbL 1.0",
+      "provenance": "OpenStreetMap (Geofabrik extract of 2026-10-08), main roads of Cluj County, simplified",
+      "bytes": 1783155,
+      "sha256": "acc825f9e6e0071b6d125ae44b484d28a4de8d6cf96dfc2aec7fcfaded2cfc75",
+      "rows": 10362,
+      "columns": [
+        "c"
+      ],
+      "crs": "EPSG:4326"
+    },
+    {
       "file": "data/cc-by-4.0/population.csv",
       "licence": "CC BY 4.0",
       "provenance": "INS TEMPO-Online POP107D (population by domicile on 1 January) + INS SIRUTA; the six Bucharest sectors from INS DRSMB (www.bucuresti.insse.ro, table provided on request on 2026-12-08)",
@@ -650,6 +705,106 @@
         "fua_name",
         "source_year",
         "note"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/reform_package.csv",
+      "licence": "CC BY 4.0",
+      "provenance": "derived from uat, population (INS TEMPO POP107D) and adjacency (ANCPI + INS SIRUTA); RPL 2021 columns empty, no clear licence",
+      "bytes": 293421,
+      "sha256": "5c22d467c380915df0438392724b04cfcafd1a9d61e153cd85e32d9d73eabefb",
+      "rows": 3186,
+      "columns": [
+        "siruta",
+        "name",
+        "county",
+        "level",
+        "threshold_applies",
+        "threshold_note",
+        "pop_domicile_2026",
+        "pop_rpl_2021",
+        "below_1500_domicile",
+        "below_2500_domicile",
+        "below_3000_domicile",
+        "below_1500_rpl2021",
+        "below_2500_rpl2021",
+        "below_3000_rpl2021",
+        "n_neighbours_same_county",
+        "neighbours_same_county",
+        "reach_2500_domicile",
+        "reach_2500_rpl2021",
+        "reach_2500_commune_only_domicile",
+        "reach_2500_commune_only_rpl2021"
+      ]
+    },
+    {
+      "file": "data/cc-by-4.0/reform_package.parquet",
+      "licence": "CC BY 4.0",
+      "provenance": "derived from uat, population (INS TEMPO POP107D) and adjacency (ANCPI + INS SIRUTA); RPL 2021 columns empty, no clear licence",
+      "bytes": 140912,
+      "sha256": "20e9544ebfd44a7e198114bb1a5f3d08e056f9f15abac5d3cb132d99c7469492",
+      "rows": 3186,
+      "columns": [
+        "siruta",
+        "name",
+        "county",
+        "level",
+        "threshold_applies",
+        "threshold_note",
+        "pop_domicile_2026",
+        "pop_rpl_2021",
+        "below_1500_domicile",
+        "below_2500_domicile",
+        "below_3000_domicile",
+        "below_1500_rpl2021",
+        "below_2500_rpl2021",
+        "below_3000_rpl2021",
+        "n_neighbours_same_county",
+        "neighbours_same_county",
+        "reach_2500_domicile",
+        "reach_2500_rpl2021",
+        "reach_2500_commune_only_domicile",
+        "reach_2500_commune_only_rpl2021"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/reform_dispersion.csv",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "geo-spatial.org ro_localitati_punct (state 2020-12-31) + INS SIRUTA, straight-line distances",
+      "bytes": 164131,
+      "sha256": "fd4527845f30f48c0e2012fb0897203b64987ed45deb69f84ea73ddf1b1bf249",
+      "rows": 2862,
+      "columns": [
+        "siruta",
+        "seat_locality_siruta",
+        "n_villages",
+        "n_ghost_excluded",
+        "mean_km",
+        "median_km",
+        "max_km",
+        "n_villages_over_5km",
+        "distance_type",
+        "localities_state"
+      ]
+    },
+    {
+      "file": "data/cc-by-sa-4.0/reform_dispersion.parquet",
+      "licence": "CC BY-SA 4.0",
+      "provenance": "geo-spatial.org ro_localitati_punct (state 2020-12-31) + INS SIRUTA, straight-line distances",
+      "bytes": 67915,
+      "sha256": "aff1f554f55e73fd766d81094bebcef75b0380f24408286acbfc05f2cab5b137",
+      "rows": 2862,
+      "columns": [
+        "siruta",
+        "seat_locality_siruta",
+        "n_villages",
+        "n_ghost_excluded",
+        "mean_km",
+        "median_km",
+        "max_km",
+        "n_villages_over_5km",
+        "distance_type",
+        "localities_state"
       ]
     }
   ]

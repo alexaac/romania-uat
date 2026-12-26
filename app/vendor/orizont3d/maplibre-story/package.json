@@ -1,0 +1,94 @@
+{
+  "name": "@orizont3d/maplibre-story",
+  "version": "0.1.0",
+  "description": "Chapters with camera, text and layer state, played on any MapLibre GL JS map.",
+  "keywords": [
+    "maplibre",
+    "maplibre-gl",
+    "story",
+    "storytelling",
+    "scrollytelling",
+    "map",
+    "camera",
+    "accessibility",
+    "gis",
+    "webgl",
+    "orizont"
+  ],
+  "homepage": "https://orizont3d.github.io/maplibre-story/",
+  "bugs": {
+    "url": "https://github.com/orizont3d/maplibre-story/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orizont3d/maplibre-story.git"
+  },
+  "license": "MIT",
+  "author": "Alexa Cristina (MapTheClouds)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./record": {
+      "types": "./dist/record/index.d.ts",
+      "import": "./dist/record/index.js"
+    },
+    "./page.css": "./page.css",
+    "./layout/story-page.js": {
+      "types": "./layout/story-page.d.ts",
+      "import": "./layout/story-page.js"
+    },
+    "./layout/story-settings.js": {
+      "types": "./layout/story-settings.d.ts",
+      "import": "./layout/story-settings.js"
+    },
+    "./layout/legend.js": {
+      "types": "./layout/legend.d.ts",
+      "import": "./layout/legend.js"
+    },
+    "./layout/story.css": "./layout/story.css",
+    "./schema/story.v1.json": "./schema/story.v1.json",
+    "./package.json": "./package.json",
+    "./viewer.html": "./viewer.html"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "layout",
+    "schema",
+    "page.css",
+    "THIRD_PARTY.md",
+    "viewer.html"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p demo",
+    "demo": "vite demo",
+    "demo:build": "vite build demo"
+  },
+  "peerDependencies": {
+    "maplibre-gl": ">=5 <7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "jsdom": "^27.0.1",
+    "maplibre-gl": "^6.22.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

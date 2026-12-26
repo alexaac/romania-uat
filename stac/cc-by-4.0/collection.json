@@ -143,6 +143,12 @@
       "href": "./urbanisation/urbanisation.json",
       "type": "application/geo+json",
       "title": "Degree of urbanisation and functional urban area"
+    },
+    {
+      "rel": "item",
+      "href": "./reform_package/reform_package.json",
+      "type": "application/geo+json",
+      "title": "Communes and population thresholds"
     }
   ],
   "assets": {

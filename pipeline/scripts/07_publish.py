@@ -33,10 +33,16 @@ PUBLISH = {  # stem: (licence, provenance, published suffixes)
     "urbanisation": (BY, "Eurostat, Local Administrative Units (LAU) 2024: degree of urbanisation (DEGURBA), city and "
                      "functional urban area (FUA) of each LAU, joined on SIRUTA; names respelled with comma below",
                      [".csv", ".parquet"]),
+    "reform_package": (BY, "derived from uat, population (INS TEMPO POP107D) and adjacency (ANCPI + INS SIRUTA); RPL 2021 "
+                       "columns empty, no clear licence", [".csv", ".parquet"]),
+    "reform_dispersion": (SA, "geo-spatial.org ro_localitati_punct (state 2020-12-31) + INS SIRUTA, straight-line "
+                          "distances", [".csv", ".parquet"]),
 }
-KEYS = {"siruta", "siruta_a", "siruta_b", "siruta_uat", "siruta_seat", "siruta_from", "siruta_to", "natcode", "natcode_a",
+KEYS = {"seat_locality_siruta", "siruta", "siruta_a", "siruta_b", "siruta_uat", "siruta_seat", "siruta_from", "siruta_to", "natcode", "natcode_a",
         "natcode_b", "gisco_id", "county_code", "county_siruta", "siruta_parent", "tip_siruta", "tip_uat", "osm_node_id"}
-INTS = {"population", "degurba"}  # integer counts with empty cells: nullable Int64 in Parquet, never a float or a zero
+INTS = {"population", "degurba", "pop_domicile_2026", "pop_rpl_2021", "threshold_applies", "n_neighbours_same_county",
+        "n_villages", "n_ghost_excluded", "n_villages_over_5km"}
+INTS_PREFIX = ("below_", "reach_")  # integer counts with empty cells: nullable Int64 in Parquet, never a float or a zero
 
 
 def sha256(p):
@@ -52,7 +58,7 @@ for p in sorted(C.OUT.glob("*.parquet")) + sorted(C.OUT.glob("*.geoparquet")):
     p.unlink()
 for p in sorted(C.OUT.glob("*.csv")):
     head = pd.read_csv(p, nrows=0).columns
-    d = pd.read_csv(p, dtype={**{c: "string" for c in head if c in KEYS}, **{c: "Int64" for c in head if c in INTS}},
+    d = pd.read_csv(p, dtype={**{c: "string" for c in head if c in KEYS}, **{c: "Int64" for c in head if c in INTS or c.startswith(INTS_PREFIX)}},
                     keep_default_na=True)
     d.to_parquet(p.with_suffix(".parquet"), index=False)
 for p in sorted(C.OUT.glob("*.geojson")):

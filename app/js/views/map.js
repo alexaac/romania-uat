@@ -7,6 +7,11 @@
 //   sources and six filters; between steps only feature states, paint opacities and the camera change.
 // - every step is a pure state (ring.js stateAt): opening a step directly shows the frame Play ends on.
 // - the story as text and the table under the map carry the same content without the map or the animation.
+// - This is the only interactive map of the app. A layer selector
+//   above it switches between Population (the ring story), Travel times and Communes below the line
+//   (app/js/layers/*.js, one interface). Every source and layer of every layer is created here, at mount; choosing a
+//   layer changes only paint, feature states, filters, visibility, the legend, the card and the notes.
+//   Address: #/?layer=travel&target=cj&siruta=X, #/?layer=threshold&t=2500&siruta=X; no layer = Population.
 import { t, tip, lang } from "../i18n.js";
 import { el, fmt, table, combobox, announce, reducedMotion } from "../ui.js";
 import { uat, geo, labelPoints, neighborIndex, population, urbanisation, siruta, TIP, BUCHAREST } from "../data.js";
@@ -16,6 +21,12 @@ import { stepText, stepFigure, pointsText } from "../ring/steps.js";
 import { borderBars } from "../charts/sharedborder.js";
 import { multiples } from "../charts/multiples.js";
 import overview from "./home.js";
+import populationLayer from "../layers/population.js";
+import { addFrame } from "../layers/frame.js";
+import { HomeControl } from "../layers/home-control.js";
+import travelLayer from "../layers/travel.js";
+import thresholdLayer from "../layers/threshold.js";
+import { foldCredits } from "../map-credits.js";
 
 const maplibregl = window.maplibregl, d3 = window.d3;
 // Romanian texts for the MapLibre controls, so the Romanian page has no English labels.
@@ -23,6 +34,7 @@ const LOCALE_RO = {
   "NavigationControl.ZoomIn": "Mărește", "NavigationControl.ZoomOut": "Micșorează",
   "NavigationControl.ResetBearing": "Readu nordul în sus", "AttributionControl.ToggleAttribution": "Arată sau ascunde atribuirea",
   "AttributionControl.MapFeedback": "Semnalează o problemă a hărții", "Map.Title": "Hartă",
+  "FullscreenControl.Enter": "Ecran complet", "FullscreenControl.Exit": "Ieși din ecranul complet",
   "CooperativeGesturesHandler.WindowsHelpText": "Ține apăsat Ctrl și derulează ca să faci zoom pe hartă",
   "CooperativeGesturesHandler.MacHelpText": "Ține apăsat ⌘ și derulează ca să faci zoom pe hartă",
   "CooperativeGesturesHandler.MobileHelpText": "Mută harta cu două degete",
@@ -56,9 +68,9 @@ export default async function (root, params) {
   const items = [{ id: BUCHAREST, label: t("map.bucharest"), alias: "București Bucharest", hint: `${t("map.bucharest.county")}, ${BUCHAREST}` },
     ...u.map((r) => ({ id: r.siruta, label: r.name, hint: `${tip(TIP, r.tip_siruta)}, ${r.county}, ${r.siruta}` }))];
   const box = combobox({ id: "map-pick", label: t("map.pick"), placeholder: t("map.placeholder"), items,
-    onSelect: (it) => { msg.replaceChildren(); select(it.id, { push: true }).then(() => bPlay.focus()); },
+    onSelect: (it) => { msg.replaceChildren(); if (layerId !== "population") { layerPick(it.id, { push: true, fly: true }); return; } select(it.id, { push: true }).then(() => bPlay.focus()); },
     // Nothing in the list: try the text as a code written by a spreadsheet (054975, 5.4975E+04), else say so.
-    onNoMatch: (q) => { const { code } = normalizeSiruta(q); if (code && known(code)) { msg.replaceChildren(); select(code, { push: true }).then(() => bPlay.focus()); } else bad(q, code); } });
+    onNoMatch: (q) => { const { code } = normalizeSiruta(q); if (code && known(code)) { msg.replaceChildren(); if (layerId !== "population") layerPick(code, { push: true, fly: true }); else select(code, { push: true }).then(() => bPlay.focus()); } else bad(q, code); } });
   box.querySelector("input").addEventListener("input", () => msg.replaceChildren());
 
   const btn = (cls, text, label, on) => el("button", { type: "button", class: cls, "aria-label": label, disabled: true, onclick: on }, text);
@@ -75,6 +87,10 @@ export default async function (root, params) {
     try { localStorage.setItem("uat-noanim", noAnim ? "1" : "0"); } catch (e) { /* storage blocked */ }
     if (noAnim && ring) go(stepIdx);
   });
+  // the layer selector: native radio buttons (one tab stop, arrow keys move and choose)
+  const layerBox = el("fieldset", { class: "ring-layers" }, el("legend", {}, t("map.layer")));
+  const layerZone = el("div", { class: "ring-zone ring-layerzone", hidden: true, role: "group", "aria-label": t("map.layer.panel") });
+  const layerAlt = el("div", { class: "ring-layeralt", hidden: true });
   const bar = el("div", { class: "ring-bar", role: "group", "aria-label": t("map.controls") },
     bPrev, bPlay, bNext, bRestart, el("ol", { class: "ring-dots" }, dots.map((d) => el("li", {}, d))), counter,
     el("label", { class: "ring-noanim", for: "ring-noanim" }, noAnimBox, t("map.noanim")));
@@ -97,12 +113,14 @@ export default async function (root, params) {
   const altHead = el("h2", { id: "ring-alt-title" }, t("map.alt.title"));
   const altInfo = el("p", { class: "note" }, t("map.alt.none"));
   const altBody = el("div");
-  sect.append(el("div", { class: "ring-head" }, el("p", { class: "ring-intro" }, t("map.lead")), el("div", { class: "controls ring-search" }, box)), msg, bar,
-    el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, labelsEl, chooser), story, figure, chart), perfNote, keys);
-  const alt = el("section", { class: "ring-alt", "aria-labelledby": "ring-alt-title" }, altHead, altInfo, altBody,
-    el("div", { class: "ring-notes" }, el("p", { class: "note" }, t("map.note.names")), el("p", { class: "note" }, t("map.note.length")), el("p", { class: "note" }, t("map.note.pop")),
+  // the map with its boxes (legend, story, figure, chart): what the fullscreen button enlarges
+  const ringWrap = el("div", { class: "ring-wrap" }, el("div", { class: "ring-mapbox" }, mapEl, labelsEl, chooser), story, figure, chart, layerZone);
+  sect.append(el("div", { class: "ring-head" }, el("p", { class: "ring-intro" }, t("map.lead")), el("div", { class: "controls ring-search" }, box)), layerBox, msg, bar,
+    ringWrap, perfNote, keys);
+  const ringNotes = el("div", { class: "ring-notes" }, el("p", { class: "note" }, t("map.note.names")), el("p", { class: "note" }, t("map.note.length")), el("p", { class: "note" }, t("map.note.pop")),
       el("p", { class: "note" }, t("map.note.urb", { year: urb.year })),
-      el("p", { class: "note" }, t("map.status_note")), el("p", { class: "note" }, t("edition"))));
+      el("p", { class: "note" }, t("map.status_note")), el("p", { class: "note" }, t("edition")));
+  const alt = el("section", { class: "ring-alt", "aria-labelledby": "ring-alt-title" }, altHead, altInfo, altBody, layerAlt, ringNotes);
   const over = el("section", { class: "ring-overview", "aria-labelledby": "use-home" });
   root.querySelector("h1")?.classList.add("ring-h1");
   root.append(sect, alt, over);
@@ -112,6 +130,7 @@ export default async function (root, params) {
   let T = css();
   const map = new maplibregl.Map({
     container: mapEl, attributionControl: false, bounds: COUNTRY, fitBoundsOptions: { padding: 16 }, maxZoom: 12.5, minZoom: 4,
+    maxBounds: [[13.5, 39.5], [36.5, 52.0]],  // the box the geographic frame fills: the map never shows past it
     fadeDuration: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false,
     cooperativeGestures: window.matchMedia("(pointer: coarse)").matches,
     locale: lang() === "ro" ? LOCALE_RO : undefined,
@@ -120,10 +139,13 @@ export default async function (root, params) {
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  map.addControl(new maplibregl.FullscreenControl({ container: ringWrap }), "top-right");
+  map.addControl(new HomeControl({ label: lang() === "ro" ? "Toată țara" : "Whole country", onClick: () => fitCountry(true) }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: t("map.attribution") }), "bottom-right");
   let alive = true;
   await new Promise((res) => map.on("load", res));
+  foldCredits(mapEl);
   const fs = (k) => ["*", ["coalesce", ["feature-state", "a"], 0], k];
   const none = ["boolean", false];
   const kmWidth = ["interpolate", ["linear"], ["get", "km"], 0, 2.5, 24, 5.5];
@@ -136,7 +158,19 @@ export default async function (root, params) {
   map.addSource("ring-trace", { type: "geojson", data: EMPTY });
   map.addLayer({ id: "uat-fill", type: "fill", source: "uat", paint: { "fill-color": T("--ring-paper") } });
   map.addLayer({ id: "uat-line", type: "line", source: "uat", paint: { "line-color": T("--ring-mesh"), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.3, 9, 0.8] } });
+  // the same geographic frame as the story page (relief, rivers, borders and names outside the border; rivers and
+  // physical names inside from zoom 7): js/layers/frame.js; it follows the theme in repaint()
+  const geoFrame = await addFrame(map, { bg: T("--ring-sea"), halo: T("--ring-paper"), names: lang() === "en" ? "name_en" : "name_ro" }).catch(() => null);
+  geoFrame?.setColors({ dark: matchMedia("(prefers-color-scheme: dark)").matches }); // names readable on a dark sea from the start
   map.addLayer({ id: "bands", type: "fill", source: "ring-bands", paint: { "fill-color": ramp(), "fill-opacity": fs(1) } });
+  // the layers other than Population: their own sources and layers, empty and hidden, under the ring layers; and the
+  // outline of the unit chosen on them
+  const ctx = { map, mapEl, T: (v) => T(v), codes: [...feat.keys()] };
+  const LAYERS = Object.fromEntries([populationLayer(ctx), travelLayer(ctx), thresholdLayer(ctx)].map((l) => [l.id, l]));
+  for (const l of Object.values(LAYERS)) l.setup("bands");
+  let layerId = "population", layerSel = null, layerToken = 0;
+  const layerOpts = Object.fromEntries(Object.values(LAYERS).map((l) => [l.id, l.readParams(new URLSearchParams())]));
+  map.addLayer({ id: "lyr-sel", type: "line", source: "uat", filter: none, layout: { visibility: "none", "line-join": "round" }, paint: { "line-color": "#b3006b", "line-width": 3.5 } }, "bands");
   // paper under every ink line that crosses the bands, so the line keeps its contrast on the strong end of the ramp
   map.addLayer({ id: "nb-casing", type: "line", source: "uat", filter: none, layout: { "line-join": "round" }, paint: { "line-color": T("--ring-paper"), "line-width": 3, "line-opacity": fs(0.9) } });
   map.addLayer({ id: "nb-line", type: "line", source: "uat", filter: none, paint: { "line-color": T("--ring-ink"), "line-width": 1, "line-opacity": fs(1) } });
@@ -173,15 +207,15 @@ export default async function (root, params) {
   const SERIF = ["Georgia", "Noto Serif", "serif"];
   const NAMES = [ // id, rank, minzoom (desktop), size px, font
     ["names-0", 0, 0, 17, ["Bold", ...SERIF]], ["names-1", 1, 0, 15, ["Semibold", ...SERIF]], ["names-2", 2, 7.5, 13.5, SERIF],
-    ["names-3", 3, 8.5, 12.5, SERIF], ["names-4", 4, 10, 11.5, ["Italic", ...SERIF]]];
+    ["names-3", 3, 8, 12.5, SERIF], ["names-4", 4, 8.5, 11.5, ["Italic", ...SERIF]]];  // communes from 8.5 (was 10), towns from 8 (was 8.5), the same on the reform maps
   const NAME_LAYERS = ["names-sel", ...NAMES.map((n) => n[0])];
   const nameLayout = (size, font, extra = {}) => ({ "text-field": ["get", "n"], "text-font": font, "text-size": size, "text-padding": 6, "text-max-width": 30,
     "text-letter-spacing": 0.01, "symbol-sort-key": ["-", ["get", "p"]], ...extra });
-  const halo = () => ({ "text-halo-color": T("--ring-paper"), "text-halo-width": 1.6, "text-halo-blur": 0.4 });
+  const halo = () => ({ "text-halo-color": T("--ring-paper"), "text-halo-width": 1.1, "text-halo-blur": 0.2 });
   map.addSource("names", { type: "geojson", data: lbl });
   const nameColor = (rank, picked = false) => T(rank === 4 || picked ? "--ring-muted" : "--ring-ink");
   for (const [id, rank, z, size, font] of [...NAMES].reverse()) {
-    map.addLayer({ id, type: "symbol", source: "names", minzoom: z ? z + (wide() ? 0 : PHONE) : 0, filter: ["==", ["get", "r"], rank], layout: nameLayout(size, font, rank === 4 ? { "text-padding": 10 } : {}),
+    map.addLayer({ id, type: "symbol", source: "names", minzoom: z ? z + (wide() ? 0 : PHONE) : 0, filter: ["==", ["get", "r"], rank], layout: nameLayout(size, font, rank === 4 ? { "text-padding": ["interpolate", ["linear"], ["zoom"], 8.5, 44, 9.5, 24, 10.5, 10] } : rank === 3 ? { "text-padding": ["interpolate", ["linear"], ["zoom"], 8, 18, 9.5, 6] } : {}), // 14 Dec: names earlier, but sparse at first (the caps per band stay)
       paint: { "text-color": nameColor(rank), ...halo() } });
   }
   map.addLayer({ id: "names-ring", type: "symbol", source: "names", filter: none, layout: nameLayout(13, ["Italic", ...SERIF]), paint: { "text-opacity": 0 } });
@@ -195,7 +229,8 @@ export default async function (root, params) {
   };
   const repaint = () => {
     T = css();
-    map.setPaintProperty("bg", "background-color", T("--ring-sea"));
+    if (layerId !== "population") { layerRepaint(); return; }
+    map.setPaintProperty("bg", "background-color", T("--ring-sea")); geoFrame?.setColors({ bg: T("--ring-sea"), halo: T("--ring-paper"), dark: matchMedia("(prefers-color-scheme: dark)").matches });
     map.setPaintProperty("uat-fill", "fill-color", T("--ring-paper"));
     map.setPaintProperty("uat-line", "line-color", T("--ring-mesh"));
     map.setPaintProperty("bands", "fill-color", ramp());
@@ -203,15 +238,34 @@ export default async function (root, params) {
     for (const id of ["borders-casing", "nb-casing"]) map.setPaintProperty(id, "line-color", T("--ring-paper"));
     for (const id of ["nb-line", "nb-hl", "fua-line", "county-line", "context-line", "borders", "trace", "city-line"]) map.setPaintProperty(id, "line-color", T("--ring-ink"));
     map.updateImage("fua-hatch", hatch());
-    for (const [id, rank] of NAMES) { map.setPaintProperty(id, "text-color", nameColor(rank, !!ring)); map.setPaintProperty(id, "text-halo-color", T("--ring-paper")); }
+    for (const [id, rank] of NAMES) { map.setPaintProperty(id, "text-color", nameColor(rank, !!ring)); map.setPaintProperty(id, "text-halo-color", T("--ring-paper")); map.setPaintProperty(id, "text-halo-width", 1.1); }
     map.setPaintProperty("names-sel", "text-color", T("--ring-ink")); map.setPaintProperty("names-sel", "text-halo-color", T("--ring-paper"));
   };
+  // the same colors of the base, the outline, the names, on another layer (its fill comes from the layer)
+  // the names on a colored layer, two kinds: on a dark fill near-white with no halo, on a light fill near-black with a thin
+  // halo (5:1 or more on every fill of the three layers; the 12 px minimum stays). Population keeps the ink of its theme.
+  function paintNames() {
+    const L = LAYERS[layerId], dark = L && L.darkCodes ? L.darkCodes(layerOpts[layerId]) : null;
+    if (!dark) return;
+    const isDark = ["in", ["get", "s"], ["literal", dark]];
+    for (const [id] of NAMES) {
+      map.setPaintProperty(id, "text-color", ["case", isDark, "#f4f6f9", "#0a0907"]);
+      map.setPaintProperty(id, "text-halo-width", ["case", isDark, 0, 0.6]);
+    }
+  }
+  function layerRepaint() {
+    map.setPaintProperty("bg", "background-color", T("--ring-sea")); geoFrame?.setColors({ bg: T("--ring-sea"), halo: T("--ring-paper"), dark: matchMedia("(prefers-color-scheme: dark)").matches });
+    for (const [id, rank] of NAMES) { map.setPaintProperty(id, "text-color", nameColor(rank, false)); map.setPaintProperty(id, "text-halo-color", T("--ring-paper")); }
+    map.setPaintProperty("names-sel", "text-color", T("--ring-ink")); map.setPaintProperty("names-sel", "text-halo-color", T("--ring-paper"));
+    LAYERS[layerId].show(true, layerOpts[layerId]); paintNames();
+  }
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
   scheme.addEventListener("change", repaint);
   map.getCanvas().setAttribute("aria-label", t("map.region"));
   map.on("click", "uat-fill", (e) => {
     const s = e.features?.[0]?.properties.s;
     if (!s || !byCode.has(s)) return;
+    if (layerId !== "population") { msg.replaceChildren(); layerPick(s, { push: true }); return; }
     if (sectors.includes(s)) { openChooser(s, e.lngLat); return; }
     closeChooser();
     if (s !== ring?.code) { msg.replaceChildren(); select(s, { push: true }); }
@@ -285,6 +339,8 @@ export default async function (root, params) {
   const states = new Map(), paints = new Map();
   const put = (src, id, a) => { const k = `${src}/${id}`, q = q32(a); if (states.get(k) === q) return; states.set(k, q); map.setFeatureState({ source: src, id }, { a: q }); };
   const paint = (layer, prop, a) => { const k = `${layer}/${prop}`, q = q32(a); if (paints.get(k) === q) return; paints.set(k, q); map.setPaintProperty(layer, prop, q); };
+  // the units keep the values of the other layers as feature states too: only the ring's own key is removed
+  const clearRingStates = () => { for (const k of states.keys()) if (k.startsWith("uat/")) map.removeFeatureState({ source: "uat", id: k.slice(4) }, "a"); };
   const url = (code, step) => `${location.pathname}${location.search}#/${code ? `?siruta=${code}${step === undefined ? "" : `&step=${step}`}` : ""}`;
 
   // Everything the texts, the charts and the table need about one city, from the published tables.
@@ -343,7 +399,7 @@ export default async function (root, params) {
     meta.neighbors.forEach((n, i) => Object.assign(n, { lines: built.neighbors[i].lines, bands: built.neighbors[i].bands, label: built.neighbors[i].label }));
     ring = { ...meta, bandsPer: meta.neighbors.map((n) => n.bands), bounds: built.bounds, edge: built.edgeKm > 0.2, ms: built.ms,
       countyBounds: bboxOf(meta.county.map((r) => r.siruta)), fuaBounds: meta.fua.codes.length ? bboxOf([...meta.fua.codes, ...meta.codes]) : null };
-    map.removeFeatureState({ source: "uat" }); map.removeFeatureState({ source: "ring-bands" }); map.removeFeatureState({ source: "ring-borders" });
+    clearRingStates(); map.removeFeatureState({ source: "ring-bands" }); map.removeFeatureState({ source: "ring-borders" });
     states.clear();
     map.getSource("ring-bands").setData(built.bandsFC);
     map.getSource("ring-borders").setData(built.bordersFC);
@@ -381,14 +437,15 @@ export default async function (root, params) {
   }
 
   // The whole country, clear of the text zone that sits over the bottom of the map from 700 px up.
-  function fitCountry() {
-    map.fitBounds(COUNTRY, { padding: wide() ? { top: 16, left: 16, right: 16, bottom: Math.min(story.offsetHeight + 56, mapEl.clientHeight * 0.4) } : 16, duration: 0 });
+  function fitCountry(animate = false) {
+    map.fitBounds(COUNTRY, { padding: wide() ? { top: 16, left: 16, right: 16, bottom: Math.min(story.offsetHeight + 56, mapEl.clientHeight * 0.4) } : 16,
+      duration: animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? 800 : 0 });
   }
   function deselect() {
     token++; stop(); closeChooser();
     ring = null; camKey = "";
     nameFilters([]);
-    map.removeFeatureState({ source: "uat" }); states.clear();
+    clearRingStates(); states.clear();
     for (const s of ["ring-bands", "ring-borders", "ring-lines", "ring-trace"]) map.getSource(s).setData(EMPTY);
     for (const l of ["nb-casing", "nb-line", "nb-hl", "city-fill", "fua-hatch"]) map.setFilter(l, none);
     for (const l of ["names-sel", "names-ring"]) map.setFilter(l, none);
@@ -405,6 +462,7 @@ export default async function (root, params) {
   const tryLinks = (codes) => codes.flatMap((c, i) => [i === 0 ? " " : i === codes.length - 1 ? ` ${t("map.or")} ` : ", ",
     el("a", { href: `#/?siruta=${c}` }, c === BUCHAREST ? "București" : byCode.get(c).name)]);
   function texts() {
+    if (layerId !== "population") { layerTexts(); return; }
     bPlay.textContent = playing ? t("map.pause") : t("map.play");
     if (!ring) {
       title.textContent = t("map.none.title"); text.textContent = t("map.none.text");
@@ -567,7 +625,7 @@ export default async function (root, params) {
 
   // ---------- keyboard ----------
   sect.addEventListener("keydown", (e) => {
-    if (!ring || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".combo") || e.target.closest(".ring-choose")) return;
+    if (layerId !== "population" || !ring || e.altKey || e.ctrlKey || e.metaKey || e.target.closest(".combo") || e.target.closest(".ring-choose")) return;
     const inBar = e.target.closest(".ring-bar") && e.target.type !== "checkbox", onMap = e.target.closest(".maplibregl-canvas");
     const dot = e.target.classList.contains("ring-dot");
     const to = (i) => { e.preventDefault(); go(i); if (dot) dots[stepIdx].focus(); };
@@ -581,7 +639,7 @@ export default async function (root, params) {
 
   // ---------- address: #/?siruta=54975&step=3 ----------
   async function bad(q, code) {
-    deselect();
+    if (layerId !== "population") layerPick(null); else deselect();
     let note = el("p", { class: "warn" }, t("map.badcode", { q }));
     if (code) {
       const row = (await siruta()).byCode.get(code);
@@ -590,9 +648,34 @@ export default async function (root, params) {
     }
     if (alive) msg.replaceChildren(note);
   }
+  let shown = false;  // the first update() opens the page; later ones come from the reader
   async function update(p) {
-    const raw = p.get("siruta"), rawStep = p.get("step");
+    const asked = p.get("layer"), want = asked && LAYERS[asked] ? asked : "population";
+    const opts = LAYERS[want].readParams(p);
+    // changing the layer keeps the view: the chosen unit stays outlined, the map does not zoom to it (only a new unit,
+    // or opening the page with a unit in the address, moves the camera)
+    const switching = shown && layerId !== want;
+    shown = true;
     msg.replaceChildren();
+    await useLayer(want, opts);
+    if (layerId !== want || !alive) return;
+    const warns = [];
+    if (asked !== null && !LAYERS[asked]) warns.push(t("map.layer.bad", { q: asked, list: Object.keys(LAYERS).join(", ") }));
+    if (opts.bad) warns.push(t(want === "travel" ? "map.layer.badtarget" : "map.layer.badline", { q: opts.bad }));
+    const warn = () => { if (warns.length) msg.append(...warns.map((w) => el("p", { class: "warn" }, w))); };
+    if (want !== "population") {
+      const raw = p.get("siruta");
+      if (raw === null || raw === "") { layerPick(null); warn(); return; }
+      const { code } = normalizeSiruta(raw);
+      if (!code || !known(code)) { await bad(raw, code); warn(); return; }
+      layerPick(code, { fly: !switching && layerSel !== code }); warn();
+      return;
+    }
+    warn();
+    await updateRing(p);
+  }
+  async function updateRing(p) {
+    const raw = p.get("siruta"), rawStep = p.get("step");
     if (raw === null || raw === "") { if (ring) deselect(); else texts(); return; }
     const { code } = normalizeSiruta(raw);
     if (!code || !known(code)) { await bad(raw, code); return; }
@@ -605,9 +688,106 @@ export default async function (root, params) {
     await select(code, { step });
   }
 
+
+  // ---------- layers: Population (the ring), Travel times, Communes below the line ----------
+  const RING_ONLY = ["bands", "nb-casing", "nb-line", "nb-hl", "fua-hatch", "fua-line", "city-fill", "county-line", "context-line", "borders-casing", "borders", "trace", "city-line", "names-ring"];
+  const layerUrl = (id, o, code) => {
+    const q = new URLSearchParams();
+    if (id !== "population") { q.set("layer", id); LAYERS[id].writeParams(q, o); }
+    if (code) q.set("siruta", code);
+    if (id === "population" && code && ring?.code === code) q.set("step", stepIdx);
+    return `${location.pathname}${location.search}#/${q.toString() ? `?${q}` : ""}`;
+  };
+  const radios = Object.values(LAYERS).map((l) => {
+    const r = el("input", { type: "radio", name: "ring-layer", value: l.id, id: `ring-layer-${l.id}`, checked: l.id === layerId });
+    r.addEventListener("change", () => { if (r.checked) chooseLayer(l.id); });
+    layerBox.append(el("label", { class: "ring-layer", for: r.id }, r, l.label()));
+    return r;
+  });
+  // from the selector: the unit chosen stays chosen on the new layer
+  function chooseLayer(id) {
+    // the unit of the address (on Population the ring may still be building it)
+    const asked = normalizeSiruta(new URLSearchParams(location.hash.split("?")[1] || "").get("siruta") || "").code;
+    const code = layerId === "population" ? (asked && known(asked) ? asked : ring?.code ?? null) : layerSel;
+    const u = layerUrl(id, layerOpts[id], code);
+    history.pushState(null, "", u);
+    update(new URLSearchParams(u.split("#")[1].split("?")[1] || ""));
+  }
+  async function useLayer(id, opts) {
+    const L = LAYERS[id], same = id === layerId, my = ++layerToken;
+    layerOpts[id] = { ...opts, bad: null };
+    radios.forEach((r) => { r.checked = r.value === id; });
+    if (same && id === "population") return;
+    if (!same) {
+      const pop = id === "population";
+      if (!pop) { stop(); closeChooser(); }
+      layerId = id;
+      sect.dataset.layer = id;
+      for (const l of RING_ONLY) map.setLayoutProperty(l, "visibility", pop ? "visible" : "none");
+      map.setLayoutProperty("lyr-sel", "visibility", pop ? "none" : "visible");
+      labelsEl.hidden = !pop;
+      for (const b of [figure, chart, keys]) b.hidden = !pop;
+      // the step bar keeps its place on every layer (hidden, not removed), so the map sits at the same place and height
+      bar.hidden = false; bar.style.visibility = pop ? "" : "hidden";
+      layerZone.hidden = pop; layerAlt.hidden = pop; altInfo.hidden = !pop; altBody.hidden = !pop; ringNotes.hidden = !pop;
+      for (const l of Object.values(LAYERS)) if (l.id !== id) l.show(false);
+      if (pop) {
+        T = css(); repaint();
+        nameFilters(ring ? [ring.code, ...ring.codes, ...ring.neighbors.map((n) => n.siruta)] : []);
+        map.setFilter("names-sel", ring ? ["in", ["get", "s"], ["literal", [ring.code]]] : none);
+        map.setFilter("uat-line", ring?.whole ? ["!", ["in", ["get", "s"], ["literal", ring.codes]]] : null);
+        camKey = "";
+        layerSel = null;
+        return;
+      }
+      nameFilters([]);
+      map.setFilter("uat-line", null);
+      if (L.selColor) map.setPaintProperty("lyr-sel", "line-color", L.selColor);
+      title.textContent = L.label(); text.textContent = t("loading"); tryEl.hidden = true; coming.hidden = true;
+      layerZone.replaceChildren(); layerAlt.replaceChildren();
+    }
+    await L.load();
+    if (my !== layerToken || !alive) return;
+    L.show(true, layerOpts[id]); paintNames();
+    layerTexts();
+  }
+  // the controls and the legend over the map, the card in the story zone, the notes under the map
+  function layerTexts() {
+    const L = LAYERS[layerId], o = layerOpts[layerId];
+    layerZone.replaceChildren();
+    L.controls(layerZone, o, (next) => {
+      layerOpts[layerId] = next; L.show(true, next); paintNames();
+      if (layerSel) L.pick(layerSel, next);
+      history.replaceState(history.state, "", layerUrl(layerId, next, layerSel));
+      layerTexts();
+      layerZone.querySelector('[aria-pressed="true"]')?.focus();
+      announce(`${title.textContent}. ${text.textContent}`);
+    });
+    L.legend(layerZone, o);
+    const c = L.card(layerSel, o, layerSel === BUCHAREST ? "București" : byCode.get(layerSel)?.name);
+    title.textContent = c.title; text.innerHTML = c.html; tryEl.hidden = true; coming.hidden = true;
+    layerAlt.replaceChildren(); L.notes(layerAlt, o);
+  }
+  // one unit on a layer other than Population: its outline, its route (travel), its card; null clears it
+  function layerPick(code, { push = false, fly = false } = {}) {
+    const L = LAYERS[layerId], o = layerOpts[layerId];
+    layerSel = code;
+    const codes = !code ? [] : code === BUCHAREST ? sectors : [code];
+    map.setFilter("lyr-sel", codes.length ? ["in", ["get", "s"], ["literal", codes]] : none);
+    map.setFilter("names-sel", code ? ["in", ["get", "s"], ["literal", [code]]] : none);
+    box.setValue(!code ? "" : code === BUCHAREST ? t("map.bucharest") : byCode.get(code).name);
+    const b = L.pick(code, o);
+    if (push) history.pushState(null, "", layerUrl(layerId, o, code));
+    else history.replaceState(history.state, "", layerUrl(layerId, o, code));
+    layerTexts();
+    if (code && fly) map.fitBounds(b || bboxOf(codes), { padding: wide() ? { top: 40, bottom: Math.min(story.offsetHeight + 40, mapEl.clientHeight * 0.45), left: Math.min(layerZone.offsetWidth + 40, mapEl.clientWidth * 0.5), right: 50 } : 30,
+      maxZoom: 10, duration: still() ? 0 : 800 });
+    if (code) announce(`${title.textContent}. ${text.textContent}`);
+  }
   // for app/tests (map.mjs, perf.mjs): read-only view of the state, and the ring builder for the all-units run
   window.__uatMap = { map, geo: new Map([...feat].map(([s, f]) => [s, f.geometry])), names: () => { const seen = new Map(); for (const f of map.queryRenderedFeatures({ layers: NAME_LAYERS })) if (!seen.has(f.properties.s)) seen.set(f.properties.s, { code: f.properties.s, name: f.properties.n, rank: f.layer.id === "names-sel" ? -1 : f.properties.r, pop: f.properties.p, layer: f.layer.id }); return [...seen.values()]; }, labelAt: (c) => labelAt.get(c),
     state: () => ({ code: ring?.code ?? null, step: stepIdx, playing, into, whole, n: ring?.n ?? 0, ms: ring?.ms ?? null, worker: workerOk }),
+    layer: () => ({ id: layerId, opts: layerOpts[layerId], sel: layerSel }), layers: LAYERS, pick: (code) => layerPick(code),
     build: (code) => { const m = describe(code); return local({ cityRings: m.codes.flatMap((c) => ringsOf(feat.get(c).geometry)), neighbors: m.neighbors.map((n) => ({ siruta: n.siruta, km: n.km, rings: ringsOf(feat.get(n.siruta).geometry) })) }); } };
 
   texts();

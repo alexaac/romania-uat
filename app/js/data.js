@@ -26,6 +26,8 @@ export const uatChanges = () => csv("cc-by-4.0/uat_changes.csv");
 export const adjChanges = () => csv("cc-by-4.0/adjacency_changes.csv");
 export const seats = () => csv("odbl-1.0/seats.csv");
 export const travel = () => csv("odbl-1.0/travel_times_cluj_sample.csv");
+// All of Romania (14 Dec 2026): 6,325 rows; the four Delta units have empty minutes (no road), never 0.
+export const travelRo = () => csv("odbl-1.0/travel_times_ro.csv");
 // Population by domicile on 1 January: siruta -> row. Empty figures stay null, never 0. UATs from INS TEMPO POP107D;
 // the six Bucharest sectors from INS DRSMB (official, same definition and date). The Bucharest
 // total is the extra row 179132, equal to the sum of the six sectors: never add it to them.

@@ -53,6 +53,10 @@ $PY scripts/08_population.py
 #     Eurostat has replaced the file (fixed SHA-256) or a count differs. Runs before step 6, which checks every source
 $PY scripts/10_urbanisation.py
 
+# 11. neutral derived columns on commune size (thresholds, same-county neighbours, village dispersion); reads the
+#     tables built above and ro_localitati_punct
+$PY scripts/11_reform_package.py
+
 # 6. QA report + diff against the previous edition, 7. Parquet, publication and metadata.json (SHA-256)
 $PY scripts/06_qa_report.py
 if [[ "${1:-}" == "check" ]]; then $PY scripts/07_publish.py --check; else $PY scripts/07_publish.py; fi

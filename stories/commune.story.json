@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "id": "commune",
+  "title": {
+    "en": "Below the line",
+    "ro": "Sub linie"
+  },
+  "lang": [
+    "en",
+    "ro"
+  ],
+  "x-template": "commune",
+  "x-uat": {
+    "example": "17771",
+    "layers": "thresholds"
+  },
+  "x-pad": 20,
+  "x-layers": "after-flight",
+  "x-intro": {
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "note": {
+      "en": "The steps that are the same for every commune: Romania, the three lines, who is counted, the groups.",
+      "ro": "Pașii care sunt la fel pentru fiecare comună: România, cele trei praguri, cine e numărat, grupurile."
+    }
+  },
+  "x-alt": {
+    "en": "A map story of Romania's communes and three population lines, for any commune.",
+    "ro": "O poveste pe hartă despre comunele României și trei praguri de populație, pentru orice comună."
+  },
+  "steps": [
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 6,
+      "title": {
+        "en": "Romania",
+        "ro": "România"
+      },
+      "text": {
+        "en": "Counted by registered address (domicile), INS, 1 January 2026. Towns, cities and Bucharest sectors are gray.",
+        "ro": "Numărate după domiciliu, INS, 1 ianuarie 2026. Orașele, municipiile și sectoarele Bucureștiului sunt gri."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "{below} of Romania's {communes} communes have fewer than 1,500 inhabitants.",
+            "ro": "{below} din cele {communes} de comune ale României au sub 1.500 de locuitori."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 6,
+      "title": {
+        "en": "Few people, many places",
+        "ro": "Puțini oameni, multe locuri"
+      },
+      "text": {
+        "en": "Same count, same date. A commune's size says nothing yet about its services or budget.",
+        "ro": "Aceeași numărătoare, aceeași dată. Mărimea unei comune nu spune încă nimic despre servicii sau buget."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 1
+        },
+        "st-dots": {
+          "visible": true
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "These communes are home to about {belowPop} people, about {pctPeople} in every 100 Romanians, in {pctCommunes} in every 100 communes.",
+            "ro": "În aceste comune trăiesc în jur de {belowPop} de oameni, cam {pctPeople} din 100 de români, în {pctCommunes} din 100 de comune."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 7,
+      "title": {
+        "en": "Where the line falls",
+        "ro": "Unde cade linia"
+      },
+      "text": {
+        "en": "Three of the lines mentioned in public proposals since 2023. The data does not choose between them.",
+        "ro": "Trei dintre pragurile din propunerile publice din 2023 încoace. Datele nu aleg între ele."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 1
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "Move the line to 2,500 and the count is {n2500}; at 3,000 it is {n3000}{half}.",
+            "ro": "Mută linia la 2.500 și sunt {n2500}; la 3.000 sunt {n3000}{half}."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ],
+      "x-choices": [
+        {
+          "label": {
+            "en": "1,500",
+            "ro": "1.500"
+          },
+          "layers": {
+            "st-2500": {
+              "opacity": 0
+            },
+            "st-3000": {
+              "opacity": 0
+            }
+          }
+        },
+        {
+          "label": {
+            "en": "2,500",
+            "ro": "2.500"
+          },
+          "layers": {
+            "st-2500": {
+              "opacity": 1
+            },
+            "st-3000": {
+              "opacity": 0
+            }
+          },
+          "default": true
+        },
+        {
+          "label": {
+            "en": "3,000",
+            "ro": "3.000"
+          },
+          "layers": {
+            "st-2500": {
+              "opacity": 1
+            },
+            "st-3000": {
+              "opacity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 6,
+      "title": {
+        "en": "Who is counted",
+        "ro": "Cine e numărat"
+      },
+      "text": {
+        "en": "A registered address includes people who moved away and kept it. The 2021 census count (residents) stays empty here until its reuse terms are clear.",
+        "ro": "Domiciliul îi include și pe cei plecați care l-au păstrat. Numărul de la recensământul din 2021 (rezidenți) rămâne gol aici până când condițiile de reutilizare sunt clare."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "The count depends on who you count: people with a registered address there, or people who actually live there.",
+            "ro": "Numărul depinde de cine e numărat: oamenii cu domiciliul acolo sau oamenii care chiar locuiesc acolo."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026; the 2021 census count is not included",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026; numărul de la recensământul din 2021 nu e inclus"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 6,
+      "title": {
+        "en": "Small next to small",
+        "ro": "Mic lângă mic"
+      },
+      "text": {
+        "en": "Dark blue: communes in a group. Green: a commune below 1,500 with no such neighbor. The largest group has {largestGroup} communes; every group is listed under Explore the map, after the story.",
+        "ro": "Albastru închis: comune într-un grup. Verde: o comună sub 1.500 fără un astfel de vecin. Cel mai mare grup are {largestGroup} comune; toate grupurile sunt în lista din Explorează harta, după poveste."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 1
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "{inGroups} of the {below} sit next to another commune below the line in the same county, in {groups} groups; {alone} have none.",
+            "ro": "{inGroups} din cele {below} se învecinează în același județ cu altă comună sub linie, în {groups} de grupuri; {alone} nu au niciuna."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026; borders: ANCPI, 9 July 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026; hotare: ANCPI, 9 iulie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.county}",
+      "duration": 6,
+      "title": {
+        "en": "{county} County",
+        "ro": "Județul {county}"
+      },
+      "text": {
+        "en": "The county of the commune in this story; choose another commune at the top to see its county.",
+        "ro": "Județul comunei din această poveste; alege altă comună sus ca să-i vezi județul."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0.8
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "In {county} County, {cBelow} of {cComm} communes have fewer than 1,500 inhabitants.",
+            "ro": "În județul {county}, {cBelow} din {cComm} comune au sub 1.500 de locuitori."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ],
+      "flight": 2.5
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.focus}",
+      "duration": 6,
+      "title": {
+        "en": "{name}",
+        "ro": "{name}"
+      },
+      "text": {
+        "en": "{also} Choose another commune at the top.",
+        "ro": "{also} Alege altă comună sus."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0.8
+        },
+        "st-sel-plain": {
+          "visible": true
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "{name} has {pop} inhabitants by registered address, {side} the 1,500 line.",
+            "ro": "{name} are {popDe} locuitori după domiciliu, {side} pragul de 1.500."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ],
+      "flight": 2
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.focus}",
+      "duration": 6,
+      "title": {
+        "en": "Neighbors",
+        "ro": "Vecini"
+      },
+      "text": {
+        "en": "{nbBody}",
+        "ro": "{nbBody}"
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": true
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0.8
+        },
+        "st-sel-plain": {
+          "visible": true
+        },
+        "st-nb-line": {
+          "visible": true
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "{nbHead}",
+            "ro": "{nbHead}"
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026; borders: ANCPI, 9 July 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026; hotare: ANCPI, 9 iulie 2026"
+          }
+        }
+      ],
+      "x-tags": true,
+      "x-motion": [
+        {
+          "type": "outline",
+          "layer": "st-nb-line",
+          "color": "#d9822b",
+          "start": 0.2,
+          "end": 1.4
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": "{box.ro}",
+      "duration": 6,
+      "flight": 2,
+      "title": {
+        "en": "Explore the map",
+        "ro": "Explorează harta"
+      },
+      "text": {
+        "en": "The line you draw decides the count: {below}, {n2500} or {n3000} communes. These are measurements of population by registered address on 1 January 2026; they say nothing about distances, services, budgets or what comes next.\n\nA click on a unit shows its figures and a link to its story. The Explore the map page has the lists, the groups and every commune.",
+        "ro": "Pragul ales decide numărul: {below}, {n2500} sau {n3000} de comune. Sunt măsurători ale populației după domiciliu la 1 ianuarie 2026; nu spun nimic despre distanțe, servicii, bugete sau ce urmează.\n\nUn clic pe o unitate arată cifrele ei și un link spre povestea ei. Pe pagina Explorează harta găsești listele, grupurile și fiecare comună."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-circles": {
+          "visible": false
+        },
+        "st-alone": {
+          "opacity": 0
+        },
+        "st-dim": {
+          "opacity": 0
+        },
+        "st-sel-plain": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        },
+        "st-plain": {
+          "opacity": 0
+        },
+        "st-dots": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "Click the map to choose another story.",
+            "ro": "Apasă pe hartă ca să alegi altă poveste."
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Source: INS, population by registered address, 1 January 2026",
+            "ro": "Sursa: INS, populația după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ],
+      "x-explore": true,
+      "x-actions": [
+        {
+          "label": {
+            "en": "Open Communes below the line",
+            "ro": "Deschide Comunele sub linie"
+          },
+          "href": "index.html?lang={lang}#/?layer=threshold&siruta={siruta}",
+          "kind": "button"
+        },
+        {
+          "label": {
+            "en": "Next story: {next.name}, {county} County",
+            "ro": "Povestea următoare: {next.name}, județul {county}"
+          },
+          "href": "story.html?id=commune&lang={lang}&siruta={next.siruta}#step-6"
+        },
+        {
+          "label": {
+            "en": "Data and methodology",
+            "ro": "Date și metodologie"
+          },
+          "href": "https://github.com/alexaac/romania-uat/blob/main/docs/METHODOLOGY.md"
+        }
+      ]
+    }
+  ]
+}

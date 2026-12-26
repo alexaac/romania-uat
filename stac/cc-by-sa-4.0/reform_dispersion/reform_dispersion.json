@@ -1,0 +1,159 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "id": "reform_dispersion",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          20.262,
+          43.619
+        ],
+        [
+          29.7153,
+          43.619
+        ],
+        [
+          29.7153,
+          48.265
+        ],
+        [
+          20.262,
+          48.265
+        ],
+        [
+          20.262,
+          43.619
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    20.262,
+    43.619,
+    29.7153,
+    48.265
+  ],
+  "properties": {
+    "title": "Village dispersion of communes",
+    "description": "Per commune: straight-line distances from its inhabited villages to its seat (geo-spatial.org locality points, state 2020-12-31).",
+    "datetime": "2026-07-09T00:00:00Z",
+    "created": "2026-12-09T00:00:00Z",
+    "license": "CC-BY-SA-4.0",
+    "romania-uat:edition": "2026-07-09",
+    "romania-uat:attribution": "Border status: geo-spatial.org, ro_admin_lau_line (ANCPI topology 2025-03-24), CC BY-SA 4.0. UAT boundaries: ANCPI (2026-07-09), CC BY 4.0. SIRUTA: INS, CC BY 4.0. Processing: Cristina Alexa / MapTheClouds, romania-uat, CC BY-SA 4.0."
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    }
+  ],
+  "assets": {
+    "csv": {
+      "href": "../../../data/cc-by-sa-4.0/reform_dispersion.csv",
+      "type": "text/csv",
+      "title": "Village dispersion of communes (CSV)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "1220fd4527845f30f48c0e2012fb0897203b64987ed45deb69f84ea73ddf1b1bf249",
+      "file:size": 164131,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "seat_locality_siruta"
+        },
+        {
+          "name": "n_villages"
+        },
+        {
+          "name": "n_ghost_excluded"
+        },
+        {
+          "name": "mean_km"
+        },
+        {
+          "name": "median_km"
+        },
+        {
+          "name": "max_km"
+        },
+        {
+          "name": "n_villages_over_5km"
+        },
+        {
+          "name": "distance_type"
+        },
+        {
+          "name": "localities_state"
+        }
+      ],
+      "table:row_count": 2862
+    },
+    "parquet": {
+      "href": "../../../data/cc-by-sa-4.0/reform_dispersion.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Village dispersion of communes (PARQUET)",
+      "roles": [
+        "data"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "file:checksum": "1220aff1f554f55e73fd766d81094bebcef75b0380f24408286acbfc05f2cab5b137",
+      "file:size": 67915,
+      "table:columns": [
+        {
+          "name": "siruta"
+        },
+        {
+          "name": "seat_locality_siruta"
+        },
+        {
+          "name": "n_villages"
+        },
+        {
+          "name": "n_ghost_excluded"
+        },
+        {
+          "name": "mean_km"
+        },
+        {
+          "name": "median_km"
+        },
+        {
+          "name": "max_km"
+        },
+        {
+          "name": "n_villages_over_5km"
+        },
+        {
+          "name": "distance_type"
+        },
+        {
+          "name": "localities_state"
+        }
+      ],
+      "table:row_count": 2862
+    }
+  },
+  "collection": "romania-uat-cc-by-sa-4.0"
+}

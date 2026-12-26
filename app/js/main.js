@@ -5,7 +5,7 @@ import { el } from "./ui.js";
 // The home route #/ is the map ("What's around a city?"), with the overview below it on the same page.
 const VIEWS = [
   ["", "map"], ["charts", "charts"], ["county", "county"], ["bucharest", "bucharest"],
-  ["changes", "changes"], ["seats", "seats"], ["join", "join"], ["lookup", "lookup"], ["downloads", "downloads"],
+  ["changes", "changes"], ["stories", "stories"], ["seats", "seats"], ["join", "join"], ["lookup", "lookup"], ["downloads", "downloads"],
   ["credits", "credits"],
 ];
 // Old addresses that now open the map: #/neighbors?siruta=X (the neighbors page merged into it) and #/map.
@@ -43,7 +43,9 @@ function chrome() {
   const ul = document.getElementById("nav-list");
   // 12 Dec 2026: the API page is in the menu too (a separate page, in the same language).
   ul.replaceChildren(...VIEWS.map(([r, k]) => el("li", {}, el("a", { href: `#/${r}`, "data-route": r }, t(`nav.${k}`)))),
-    el("li", {}, el("a", { href: `api.html?lang=${lang()}` }, t("nav.api"))));
+    el("li", {}, el("a", { href: `api.html?lang=${lang()}` }, t("nav.api"))),
+    // the communes story, in the Map Stories format, in the page's language (its free map, Explore the map, is linked from it)
+    el("li", {}, el("a", { href: `story.html?id=commune&lang=${lang()}` }, t("nav.reform"))));
 }
 
 function parse() {

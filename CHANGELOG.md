@@ -4,6 +4,21 @@ Editions are named after the version of the ANCPI UAT boundaries they are built 
 
 ## 2026-07-09 (published 2026-12-10)
 
+### Communes below the line (December 2026)
+
+- New tables: [`reform_package`](data/cc-by-4.0/) (every unit's population by registered address on 1 January 2026
+  against the 1,500, 2,500 and 3,000 lines, communes only, with its same-county neighbors) and
+  [`reform_dispersion`](data/cc-by-sa-4.0/) (how far each commune's villages are from its seat). Measurements only, no
+  merger scenario.
+- Travel times for all of Romania: [`travel_times_ro`](data/odbl-1.0/) (seat to the nearest town and to the county
+  seat), with the routes and a crosscheck report in [docs/crosscheck/](docs/crosscheck/).
+- Map stories in the app (Stories tab): **Below the line**, for any commune, and a 30 second version, each with Play
+  (the story as a video), the steps as text, in English and Romanian, on the page of the Map Stories examples
+  (`@orizont3d/maplibre-story` 0.1.0, vendored unchanged).
+- The explorer map has layers for population, travel times and communes below the line; every commune links to its
+  story.
+- The STAC catalog and DATA-GUIDE.md list the new files.
+
 ### App updates since publication (no data file changed)
 
 - 2026-12-12: a static STAC catalog ([`catalog.json`](catalog.json)) and an [`DATA-GUIDE.md`](DATA-GUIDE.md) describe the files, with the

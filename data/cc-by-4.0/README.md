@@ -15,6 +15,7 @@ files can be used for any purpose, including commercially, with attribution.
 | `uat_changes.csv` / `.parquet` | 57 | UATs whose geometry changed between the two editions |
 | `population.csv` / `.parquet` | 3,187 | population by domicile on 1 January 2026 for each UAT, the six sectors included, plus one row for the Bucharest total (179132), which equals the sum of the six sectors |
 | `urbanisation.csv` / `.parquet` | 3,187 | Eurostat degree of urbanisation (1 cities, 2 towns and suburbs, 3 rural areas), city and functional urban area of each UAT, 2024, plus one row for Bucharest as a whole (179132); the six sector rows are empty, because Eurostat classifies Bucharest only as a whole |
+| `reform_package.csv` / `.parquet` | 3,186 | one row per UAT: population below 1,500 / 2,500 / 3,000 (communes), same-county neighbours, reach of 2,500 with one neighbour; derived from the files above, the 2021 census columns are empty |
 | `shared_borders_cluj.geoparquet` | 288 | shared border lines for the pairs that touch Cluj County (EPSG:4326) |
 
 Column dictionary: see the main [README](../../README.md#column-dictionary).

@@ -1,0 +1,28 @@
+/* The story page's look is the map stories' own (vendor/orizont3d/maplibre-story/page.css and layout/story.css, as in the
+   examples); here only what this repository adds to it (js/stories/uat-page.js), in the page's own tokens: the links and
+   "The story of" in the story's top, the sizes of the circles in "Layers and legend", the popup of a unit and the name
+   tags of the commune story. */
+.play-links { margin: 0; font-size: .9rem; }
+.play-links a { color: var(--sp-link); }
+.play-pick { display: grid; gap: .25rem; }
+.play-pick label { font-size: .85rem; color: var(--sp-muted); }
+.play-pick-row { display: flex; align-items: center; gap: .5rem; }
+.play-pick input { flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 .6rem; font: inherit; border: 1px solid #6b7280; border-radius: 4px; background: #fff; color: #1c1b22; }
+.play-pick button.play-action { flex: none; min-height: 44px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.play-pick-note { margin: 0; font-size: .8rem; color: var(--sp-muted); }
+.play-pick-msg { margin: 0; font-size: .85rem; color: var(--sp-muted); }
+.play-pick-msg:empty { display: none; }
+.play-story.is-sheet.is-compact .play-links, .play-story.is-sheet.is-compact .play-pick { display: none; }
+
+/* the circles' sizes under their part of "Layers and legend": the radii the map draws */
+.ex-legend .lg-size { margin: .3rem 0 0; color: var(--sp-fg); }
+.ex-legend .lg-size svg { display: block; }
+
+/* the popup of a unit clicked on the map */
+.uatpop { font-size: .9rem; line-height: 1.5; color: #1c1b22; }
+.uatpop p { margin: 0 0 .4rem; }
+.uatpop a { display: inline-block; min-height: 24px; line-height: 24px; font-weight: 600; color: #1f4fb8; }
+
+/* the neighbors' name tags of the commune story (x-tags) */
+.uat-tag { font-size: 12px; line-height: 1.2; padding: 2px 5px; border-radius: 4px; background: rgba(255, 255, 255, .94); color: #1c1b22; white-space: nowrap; pointer-events: none; }
+.uat-tag[hidden] { display: none; }

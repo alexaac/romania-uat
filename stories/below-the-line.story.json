@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "id": "below-the-line",
+  "title": {
+    "en": "Below the line",
+    "ro": "Sub linie"
+  },
+  "lang": [
+    "en",
+    "ro"
+  ],
+  "x-uat": {
+    "example": "88216",
+    "layers": "thresholds",
+    "storyOf": "commune"
+  },
+  "x-alt": {
+    "en": "Animated map of Romania's 2,862 communes. As the population line moves from 1,500 to 2,500 and 3,000 inhabitants, the communes below it turn dark: 437, then 1,257, then 1,558. The map then zooms to Bătrâna in Hunedoara County, the smallest commune, with 109 people, and its neighbors.",
+    "ro": "Hartă animată a celor 2.862 de comune ale României. Pe măsură ce linia de populație trece de la 1.500 la 2.500 și 3.000 de locuitori, comunele de sub ea se întunecă: 437, apoi 1.257, apoi 1.558. Harta se apropie apoi de Bătrâna, în județul Hunedoara, cea mai mică comună, cu 109 locuitori, și de vecinii ei."
+  },
+  "steps": [
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": [
+        [
+          20.2,
+          43.6
+        ],
+        [
+          29.8,
+          48.3
+        ]
+      ],
+      "duration": 5,
+      "title": {
+        "en": "Romania",
+        "ro": "România"
+      },
+      "text": {
+        "en": "Counted by registered address (domicile), INS, 1 January 2026. Towns, municipalities and Bucharest sectors are gray.",
+        "ro": "Numărate după domiciliu, INS, 1 ianuarie 2026. Orașele, municipiile și sectoarele Bucureștiului sunt gri."
+      },
+      "layers": {
+        "st-1500": {
+          "opacity": 1
+        },
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-sel-line": {
+          "visible": false
+        },
+        "st-nb-labels": {
+          "opacity": 0
+        },
+        "st-sel-casing": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "437 of 2,862 communes",
+            "ro": "437 din 2.862 de comune"
+          }
+        },
+        {
+          "text": {
+            "en": "have fewer than 1,500 people",
+            "ro": "au sub 1.500 de locuitori"
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "INS, registered address, 1 January 2026",
+            "ro": "INS, după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": [
+        [
+          20.2,
+          43.6
+        ],
+        [
+          29.8,
+          48.3
+        ]
+      ],
+      "duration": 5,
+      "title": {
+        "en": "Where the line falls: 2,500",
+        "ro": "Unde cade linia: 2.500"
+      },
+      "text": {
+        "en": "If the line moves to 2,500 inhabitants, 820 more communes fall below it, in the same dark color.",
+        "ro": "Dacă linia trece la 2.500 de locuitori, sub ea ajung încă 820 de comune, în aceeași culoare închisă."
+      },
+      "layers": {
+        "st-2500": {
+          "opacity": 0
+        }
+      },
+      "x-motion": [
+        {
+          "type": "fade",
+          "layer": "st-2500",
+          "property": "fill-opacity",
+          "from": 0,
+          "to": 1,
+          "start": 0.4,
+          "end": 3.6
+        },
+        {
+          "type": "count",
+          "zone": 0,
+          "from": 437,
+          "to": 1257,
+          "start": 0.4,
+          "end": 3.6
+        }
+      ],
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "At 2,500: {n}",
+            "ro": "La 2.500: {n}"
+          }
+        },
+        {
+          "text": {
+            "en": "communes below the line",
+            "ro": "comune sub linie"
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "INS, registered address, 1 January 2026",
+            "ro": "INS, după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": [
+        [
+          20.2,
+          43.6
+        ],
+        [
+          29.8,
+          48.3
+        ]
+      ],
+      "duration": 5,
+      "title": {
+        "en": "Where the line falls: 3,000",
+        "ro": "Unde cade linia: 3.000"
+      },
+      "text": {
+        "en": "At 3,000 inhabitants, 301 more join them: more than half of the 2,862 communes.",
+        "ro": "La 3.000 de locuitori se mai adaugă 301: peste jumătate din cele 2.862 de comune."
+      },
+      "layers": {
+        "st-2500": {
+          "opacity": 1
+        },
+        "st-3000": {
+          "opacity": 0
+        }
+      },
+      "x-motion": [
+        {
+          "type": "fade",
+          "layer": "st-3000",
+          "property": "fill-opacity",
+          "from": 0,
+          "to": 1,
+          "start": 0.4,
+          "end": 3.6
+        },
+        {
+          "type": "count",
+          "zone": 0,
+          "from": 1257,
+          "to": 1558,
+          "start": 0.4,
+          "end": 3.6
+        }
+      ],
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "At 3,000: {n}",
+            "ro": "La 3.000: {n}"
+          }
+        },
+        {
+          "text": {
+            "en": "more than half of all communes",
+            "ro": "peste jumătate din comune"
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "INS, registered address, 1 January 2026",
+            "ro": "INS, după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          22.62,
+          45.815
+        ],
+        "zoom": 10
+      },
+      "x-fit": [
+        [
+          22.3679,
+          45.6895
+        ],
+        [
+          22.8736,
+          45.941
+        ]
+      ],
+      "duration": 7,
+      "flight": 2.5,
+      "title": {
+        "en": "The smallest commune",
+        "ro": "Cea mai mică comună"
+      },
+      "text": {
+        "en": "Two of its four neighbors in the same county are below 1,500 too: Cerbăl (388) and Lăpugiu de Jos (1,403).",
+        "ro": "Doi dintre cei patru vecini din același județ sunt și ei sub 1.500: Cerbăl (388) și Lăpugiu de Jos (1.403)."
+      },
+      "layers": {
+        "st-2500": {
+          "opacity": 1
+        },
+        "st-3000": {
+          "opacity": 1
+        },
+        "st-sel-line": {
+          "visible": true
+        },
+        "st-nb-labels": {
+          "opacity": 0
+        },
+        "st-sel-casing": {
+          "visible": true
+        },
+        "st-nb-line": {
+          "visible": true
+        }
+      },
+      "x-motion": [
+        {
+          "type": "fade",
+          "layer": "st-3000",
+          "property": "fill-opacity",
+          "from": 1,
+          "to": 0,
+          "start": 0,
+          "end": 1.2
+        },
+        {
+          "type": "fade",
+          "layer": "st-2500",
+          "property": "fill-opacity",
+          "from": 1,
+          "to": 0,
+          "start": 0,
+          "end": 1.2
+        },
+        {
+          "type": "outline",
+          "layer": "st-sel-casing",
+          "color": "#ffffff",
+          "start": 2.6,
+          "end": 4.6
+        },
+        {
+          "type": "outline",
+          "layer": "st-sel-line",
+          "color": "#b3006b",
+          "start": 2.6,
+          "end": 4.6
+        },
+        {
+          "type": "reveal",
+          "layer": "st-nb-labels",
+          "property": "text-opacity",
+          "key": "d",
+          "max": 20,
+          "fade": 3,
+          "start": 4.2,
+          "end": 6.4
+        }
+      ],
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "The smallest: Bătrâna, 109 people",
+            "ro": "Cea mai mică: Bătrâna, 109 locuitori"
+          }
+        },
+        {
+          "text": {
+            "en": "Hunedoara County, by registered address",
+            "ro": "Județul Hunedoara, după domiciliu"
+          }
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "INS, registered address, 1 January 2026",
+            "ro": "INS, după domiciliu, 1 ianuarie 2026"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": [
+        [
+          20.2,
+          43.6
+        ],
+        [
+          29.8,
+          48.3
+        ]
+      ],
+      "duration": 4,
+      "flight": 2,
+      "title": {
+        "en": "Measured, not judged",
+        "ro": "Măsurat, nu judecat"
+      },
+      "text": {
+        "en": "These are measurements only, with no merger scenario: what the data shows, not what should be done.",
+        "ro": "Sunt doar măsurători, fără vreun scenariu de comasare: ce arată datele, nu ce ar trebui făcut."
+      },
+      "layers": {
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-sel-line": {
+          "visible": true
+        },
+        "st-nb-labels": {
+          "opacity": 0
+        },
+        "st-sel-casing": {
+          "visible": true
+        },
+        "st-nb-line": {
+          "visible": true
+        }
+      },
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "Measured, not judged",
+            "ro": "Măsurat, nu judecat"
+          }
+        },
+        {
+          "text": {
+            "en": "Open data, CC BY 4.0",
+            "ro": "Date deschise, CC BY 4.0"
+          }
+        }
+      ]
+    },
+    {
+      "camera": {
+        "center": [
+          25.0,
+          45.95
+        ],
+        "zoom": 5.6
+      },
+      "x-fit": [
+        [
+          20.2,
+          43.6
+        ],
+        [
+          29.8,
+          48.3
+        ]
+      ],
+      "duration": 4,
+      "title": {
+        "en": "Romania, unit by unit",
+        "ro": "România, unitate cu unitate"
+      },
+      "text": {
+        "en": "Every one of the 3,186 units on the map, to explore.",
+        "ro": "Fiecare dintre cele 3.186 de unități pe hartă, de explorat."
+      },
+      "layers": {
+        "st-2500": {
+          "opacity": 0
+        },
+        "st-3000": {
+          "opacity": 0
+        },
+        "st-sel-line": {
+          "visible": false
+        },
+        "st-nb-labels": {
+          "opacity": 0
+        },
+        "st-sel-casing": {
+          "visible": false
+        },
+        "st-nb-line": {
+          "visible": false
+        }
+      },
+      "x-end": true,
+      "x-overlay": [
+        {
+          "kind": "headline",
+          "text": {
+            "en": "Romania, unit by unit",
+            "ro": "România, unitate cu unitate"
+          }
+        },
+        {
+          "text": "alexaac.github.io/romania-uat"
+        },
+        {
+          "kind": "source",
+          "text": {
+            "en": "Map: MapTheClouds",
+            "ro": "Hartă: MapTheClouds"
+          }
+        }
+      ]
+    }
+  ]
+}
