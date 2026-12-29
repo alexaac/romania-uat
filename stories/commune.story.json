@@ -182,10 +182,6 @@
         "en": "Where the line falls",
         "ro": "Unde cade linia"
       },
-      "text": {
-        "en": "Three of the lines mentioned in public proposals since 2023. The data does not choose between them.",
-        "ro": "Trei dintre pragurile din propunerile publice din 2023 încoace. Datele nu aleg între ele."
-      },
       "layers": {
         "st-1500": {
           "opacity": 1
@@ -222,8 +218,8 @@
         {
           "kind": "headline",
           "text": {
-            "en": "Move the line to 2,500 and the count is {n2500}; at 3,000 it is {n3000}{half}.",
-            "ro": "Mută linia la 2.500 și sunt {n2500}; la 3.000 sunt {n3000}{half}."
+            "en": "At 2,500 it is {n2500} communes; at 3,000 it is {n3000}.",
+            "ro": "La 2.500 sunt {n2500} de comune; la 3.000, {n3000}."
           }
         },
         {
